@@ -1,0 +1,52 @@
+{
+ "id": "japan",
+ "envId": "suburb",
+ "name": "Japanese shopping district",
+ "manifestPrefix": "JP",
+ "look": {
+  "sky": {
+   "sun": [
+    0.62,
+    0.42,
+    0.42
+   ],
+   "sunI": 3,
+   "sunC": 16767144,
+   "zen": [
+    0.16,
+    0.3,
+    0.6
+   ],
+   "hor": [
+    0.9,
+    0.78,
+    0.66
+   ],
+   "gnd": [
+    0.28,
+    0.25,
+    0.22
+   ],
+   "cloud": 0.25,
+   "fog": [
+    0.78,
+    0.7,
+    0.62
+   ],
+   "fogD": 0.0075,
+   "exp": 1,
+   "hemi": 0.4,
+   "shadowR": 42
+  },
+  "weather": [
+   "clear",
+   "fair",
+   "overcast",
+   "rain"
+  ]
+ },
+ "uses": {
+  "materials": {},
+  "models": {}
+ }
+}

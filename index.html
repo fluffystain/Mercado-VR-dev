@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>El Mercado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;600&family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a modern open-world game — sun-drenched, cinematic, confident
+   IDEA: the loading screen and mission HUD of a big-budget open-world title set in a Mexican market town
+   PICTURE: the live, shadowed, tone-mapped 3D plaza behind everything
+   COLOUR and TYPE: white condensed type with hard shadows, mission yellow #ffc93c, danger red; Anton titles, Oswald HUD, Rubik text
+   LAYOUT: full-bleed render, minimap bottom-left, list top-left, mission text bottom-centre, menu as a dark glass card */
+html,body{margin:0;height:100%;overflow:hidden;background:#0d0a07;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body{font:15px/1.45 Rubik,system-ui,sans-serif;color:#fff}
+#game canvas{display:block}
+#touch{position:fixed;inset:0;z-index:5}
+.hud{position:fixed;z-index:10;pointer-events:none;display:none;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.45)}
+body.playing .hud{display:block}
+body.cb .hud,body.xr .hud{display:none!important}
+#list{top:max(12px,env(safe-area-inset-top));left:12px;font:600 13px/1.4 Oswald,sans-serif;letter-spacing:.3px;background:linear-gradient(90deg,rgba(0,0,0,.6),rgba(0,0,0,0));padding:8px 34px 9px 11px;border-left:3px solid #ffc93c;max-width:64vw}
+#list .t{font:17px Anton,sans-serif;color:#ffc93c;letter-spacing:.6px}
+#list div{white-space:nowrap}
+#list .done{color:#8be36b;text-decoration:line-through}
+#list .en{font:12px Rubik,sans-serif;opacity:.75}
+#mapW{left:14px;bottom:max(14px,env(safe-area-inset-bottom));width:132px}
+#map{width:132px;height:132px;border-radius:50%;box-shadow:0 0 0 3px rgba(0,0,0,.65),0 6px 16px rgba(0,0,0,.5);display:block}
+#heat{margin-top:8px;height:8px;background:rgba(0,0,0,.6);border-radius:4px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+#heatF{height:100%;width:0;background:#ffc93c;transition:width .15s,background .2s}
+#heatL{font:600 11px Oswald,sans-serif;letter-spacing:1px;margin-top:3px;display:flex;justify-content:space-between}
+#hint{left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));font:600 15px Rubik,sans-serif;text-align:center;width:min(52vw,440px)}
+#hint.bad{color:#ff8a65}
+#cross{left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:#fff;border-radius:50%;opacity:.7;box-shadow:0 0 3px #000}
+#cross.hot{width:16px;height:16px;margin:-8px 0 0 -8px;background:transparent;border:2px solid #4fe3ff;opacity:1;box-shadow:0 0 6px #000}
+#tag{position:fixed;z-index:11;right:max(16px,env(safe-area-inset-right));bottom:184px;display:none;font:600 16px Oswald,sans-serif;letter-spacing:.5px;color:#03222a;background:#4fe3ff;border:0;border-radius:8px;padding:12px 20px;min-height:50px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+#tag:active{transform:translateY(2px)}
+.res{text-align:left;font-size:14px}.res h4{font:600 15px Oswald,sans-serif;letter-spacing:.8px;color:#ffc93c;margin:14px 0 4px}.res .sc{font:46px/1 Anton,sans-serif}.res ul{margin:6px 0;padding-left:18px}.res li{margin:2px 0}.res .ok{color:#8be36b}.res .no{color:#ff9a7a}
+#police{right:14px;top:max(64px,calc(env(safe-area-inset-top) + 56px));font:600 12px Oswald,sans-serif;text-align:right;letter-spacing:.6px}
+#police b{color:#86b8ff;font-weight:600}
+#tip{left:50%;transform:translateX(-50%);top:max(14px,env(safe-area-inset-top));font:12px Rubik,sans-serif;opacity:.85;white-space:nowrap;transition:opacity 1.2s}
+#vig{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:0;box-shadow:inset 0 0 140px 50px rgba(190,10,0,.8);transition:opacity .25s}
+#toast{position:fixed;z-index:12;left:50%;top:20%;transform:translateX(-50%);font:600 16px/1.35 Oswald,sans-serif;letter-spacing:.3px;background:rgba(0,0,0,.62);border-left:3px solid #ffc93c;color:#fff;padding:9px 16px;max-width:84vw;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none}
+#buy{position:fixed;z-index:11;right:max(16px,env(safe-area-inset-right));bottom:118px;display:none;font:600 16px Oswald,sans-serif;letter-spacing:.5px;color:#1b1406;background:#ffc93c;border:0;border-radius:8px;padding:13px 18px;min-height:50px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+#buy:active{transform:translateY(2px)}
+#pausebtn{position:fixed;z-index:11;top:max(10px,env(safe-area-inset-top));right:10px;display:none;width:46px;height:46px;font:18px Anton,sans-serif;background:rgba(0,0,0,.5);color:#fff;border:2px solid rgba(255,255,255,.7);border-radius:50%}
+#progbtn{position:fixed;z-index:11;top:max(10px,env(safe-area-inset-top));right:64px;display:none;height:46px;padding:0 14px;font:600 14px Oswald,sans-serif;letter-spacing:.6px;background:rgba(0,0,0,.5);color:#fff;border:2px solid rgba(255,255,255,.7);border-radius:23px}
+#mapbtn{position:fixed;z-index:11;top:max(10px,env(safe-area-inset-top));right:190px;display:none;height:46px;padding:0 14px;font:600 14px Oswald,sans-serif;letter-spacing:.6px;background:rgba(0,0,0,.5);color:#fff;border:2px solid rgba(255,255,255,.7);border-radius:23px}
+#camtag{left:50%;transform:translateX(-50%);top:max(40px,calc(env(safe-area-inset-top) + 32px));font:600 13px Oswald,sans-serif;letter-spacing:1px;color:#fff;background:#c62828;padding:4px 10px;border-radius:4px;visibility:hidden}
+#flash{position:fixed;inset:0;z-index:13;background:#fff;opacity:0;pointer-events:none;transition:opacity .35s}
+body.playing #pausebtn{display:block}body.cb #pausebtn,body.xr #pausebtn{display:none}
+#joyB,#joyK{position:fixed;z-index:9;border-radius:50%;pointer-events:none;display:none}
+#joyB{width:120px;height:120px;margin:-60px 0 0 -60px;border:2px solid rgba(255,255,255,.55);background:rgba(0,0,0,.18)}
+#joyK{width:52px;height:52px;margin:-26px 0 0 -26px;background:rgba(255,255,255,.75)}
+.ov{position:fixed;inset:0;z-index:20;overflow-y:auto;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.72) 55%,rgba(0,0,0,.88));display:flex;align-items:flex-start;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 14px 26px;box-sizing:border-box;touch-action:pan-y}
+.ov[hidden]{display:none}
+.card{width:min(580px,100%);margin:auto 0}
+h1{font:clamp(54px,16vw,104px)/.88 Anton,Impact,sans-serif;color:#fff;margin:4px 0 6px;letter-spacing:1px;text-shadow:0 5px 0 #000,0 0 40px rgba(0,0,0,.6)}
+.sub{font:600 17px Oswald,sans-serif;letter-spacing:.4px;margin:0 0 12px;color:#ffc93c;text-shadow:0 2px 3px #000}
+.box{background:rgba(10,8,6,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-left:3px solid #ffc93c;padding:11px 14px;margin:10px 0;border-radius:3px}
+.box h3{margin:0 0 5px;font:600 14px Oswald,sans-serif;letter-spacing:1px;color:#ffc93c}
+.box p,.box li{margin:4px 0;font-size:14px}
+.box ul{margin:0;padding-left:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{flex:1 1 150px;min-height:50px;font:600 16px Oswald,sans-serif;letter-spacing:.6px;border-radius:6px;border:2px solid rgba(255,255,255,.8);background:rgba(0,0,0,.45);color:#fff;padding:10px 12px;cursor:pointer}
+.btn.pri{background:#ffc93c;border-color:#ffc93c;color:#1b1406}
+.btn.sel{background:#fff;color:#111;border-color:#fff}
+.btn.q{flex:1 1 60px;min-height:44px;font-size:14px}
+.btn:focus-visible{outline:3px solid #ffc93c;outline-offset:2px}
+.btn[hidden]{display:none}
+.small{font-size:12px;opacity:.8;margin-top:8px}
+#loading{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 50% 40%,#3a2614,#0d0a07 70%);padding:20px;text-align:center}
+#loading .lt{font:clamp(48px,14vw,90px)/.9 Anton,Impact,sans-serif;text-shadow:0 5px 0 #000}
+#loadBar{width:min(320px,70vw);height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+#loadF{height:100%;width:3%;background:#ffc93c;transition:width .2s}
+#loadTxt{font:600 14px Oswald,sans-serif;letter-spacing:.6px;color:#e8dcc8;max-width:90vw}
+.big{font:clamp(40px,12vw,72px)/.95 Anton,sans-serif;color:#fff;margin:8px 0;text-shadow:0 4px 0 #000}
+.win .big{color:#8be36b}.lose .big{color:#ff5a3c}
+@media (orientation:landscape) and (max-height:520px){.card{width:min(780px,100%)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}h1{font-size:58px}#mapW{width:110px}#map{width:110px;height:110px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="loading"><div class="lt">EL MERCADO</div><div id="loadBar"><div id="loadF"></div></div><div id="loadTxt">Loading the 3D engine…</div></div>
+<script>setTimeout(function(){if(!window.__mercadoReady){var t=document.getElementById('loadTxt');if(t&&/engine/.test(t.textContent))t.textContent='Still loading the 3D engine… if this never finishes, the network blocked it.';}},15000);</script>
+<div id="game"></div>
+<div id="touch"></div>
+<div id="vig"></div>
+<div id="joyB"></div><div id="joyK"></div>
+<div class="hud" id="list"></div>
+<div class="hud" id="mapW"><canvas id="map" width="264" height="264"></canvas><div id="heat"><div id="heatF"></div></div><div id="heatL"><span>SUSPICION</span><span id="watchN">0 watching</span></div></div>
+<div class="hud" id="police"><span id="copName">POLICÍA</span><br><b id="polst">patrolling</b></div>
+<div class="hud" id="hint"></div>
+<div class="hud" id="cross"></div>
+<div class="hud" id="tip">Left thumb: walk (push far = run) · Right thumb: look</div>
+<div id="toast"></div>
+<button id="buy">Buy</button>
+<button id="tag">TAG</button>
+<button id="pausebtn" aria-label="Menu">II</button>
+<button id="progbtn">PROGRESS</button>
+<button id="mapbtn">MAP</button>
+<div class="hud" id="camtag">ON CAMERA</div>
+<div id="flash"></div>
+
+<div class="ov" id="menu" hidden>
+ <div class="card">
+  <h1 id="title">EL MERCADO</h1>
+  <p class="sub" id="sub">Blend in. Buy your things. Walk out unnoticed.</p>
+  <div class="box"><h3>LOCATION</h3>
+   <div class="row"><button class="btn q" data-env="mercado">Mexican market</button><button class="btn q" data-env="city">London high street</button><button class="btn q" data-env="woods">Woodland walk</button><button class="btn q" data-env="suburb">Japanese suburb</button><button class="btn q" data-env="town">Market town (large)</button></div>
+   <p class="small" id="envNote"></p>
+  </div>
+  <div class="cols">
+  <div class="box"><h3>THE JOB</h3>
+   <p id="jobText"></p>
+  </div>
+  <div class="box"><h3>FIT THE BASELINE</h3>
+   <ul>
+    <li id="runLi"></li>
+    <li>Stop at stalls. Browsing is normal; standing about aimlessly isn't.</li>
+    <li>Don't stare at people, and don't whip your head around.</li>
+    <li>Stay out from behind the counters.</li>
+    <li id="copLi"></li>
+    <li>At the end you get a score for how much you stood out.</li>
+   </ul>
+  </div>
+  </div>
+  <div class="box"><h3>YOUR CLOTHES</h3>
+   <div class="row">
+    <button class="btn sel" data-outfit="local" aria-pressed="true">Local clothes</button>
+    <button class="btn" data-outfit="tourist" aria-pressed="false">Tourist (hard)</button>
+   </div>
+   <p class="small" id="outfitNote">Work shirt, jeans and a palm hat. You fit right in.</p>
+  </div>
+  <div class="box"><h3>SURVEILLANCE ON YOU</h3>
+   <div class="row"><button class="btn q" data-sv="none">None</button><button class="btn q" data-sv="amateur">Amateurs</button><button class="btn q" data-sv="team">Team</button><button class="btn q" data-sv="pro">Pros</button><button class="btn q" data-sv="unknown">Unknown</button></div>
+   <p class="small" id="svNote"></p>
+   <p class="small"><b>Spot them:</b> put the centre dot on a person (or the drone) and press <b>TAG</b>. Press it again to untag. On a keyboard it's T; in a headset, squeeze the grip; in Cardboard, tap. Wrong tags cost points.</p>
+   <p class="small"><b>Progress checks:</b> during a run you can peek at how you're doing, but each peek costs 5 counter-surveillance points. Not available against the Pros or Unknown.</p>
+  </div>
+  <div class="box"><h3>WEATHER</h3>
+   <div class="row"><button class="btn q" data-wx="auto">Changing</button><button class="btn q" data-wx="clear">Always dry</button><button class="btn q" data-wx="rain">Rainy</button></div>
+   <p class="small" id="wxNote"></p>
+  </div>
+  <div class="box"><h3>GRAPHICS</h3>
+   <div class="row">
+    <button class="btn q" data-q="vr">VR</button><button class="btn q" data-q="low">Low</button><button class="btn q" data-q="medium">Medium</button><button class="btn q" data-q="high">High</button><button class="btn q" data-q="ultra">Ultra</button>
+   </div>
+   <p class="small" id="qNote"></p>
+  </div>
+  <div class="row">
+   <button class="btn pri" id="playTouch">PLAY</button>
+   <button class="btn" id="playCB">PHONE VR (CARDBOARD)</button>
+   <button class="btn" id="playXR" hidden>HEADSET VR</button>
+  </div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="endRun" hidden>END RUN &amp; SEE RESULTS</button><button class="btn" id="sound" aria-pressed="true">Sound: on</button></div>
+  <p class="small"><b>Phone:</b> left thumb walks (push far to run), right thumb looks, tap BUY at a stall. <b>Cardboard:</b> look around, tap the screen to start or stop walking, tap at a stall to buy. <b>Quest / headset:</b> left stick moves, right stick snap-turns. Point your right controller at a stall (the ray turns green) and pull the trigger or press A to buy; a sign above the stall says what you'll get. Numbered markers float over the stalls you still need, and your list is on your left wrist. The trigger or A also takes photos; grip or B tags (point with your right controller), X shows the map, Y pauses (resume, progress check, end run). <b>Keyboard:</b> WASD, Shift, mouse, E (buy / photo), T (tag), M (map), P (progress).</p>
+ </div>
+</div>
+
+<div class="ov" id="mapov" hidden><div class="card" style="width:min(760px,100%)"><div class="box"><h3>MAP</h3><canvas id="bigmap" width="900" height="900" style="width:100%;height:auto;display:block;border-radius:6px"></canvas>
+ <p class="small">Numbers mark your tasks (green when done) and the yellow diamond is where you finish. Red wedges are CCTV cameras you've spotted. The map doesn't pause the world around you for long, so plan quickly.</p><button class="btn pri" id="mapClose" style="width:100%">BACK TO THE GAME</button></div></div></div>
+<div class="ov" id="peek" hidden><div class="card"><div class="box"><h3>SPOILER ALERT</h3><div id="peekWarn"><p>Checking your progress tells you how well you're spotting the team, which real operators never get to know. Leaning on it defeats the point of the exercise.</p><p><b>Each peek costs 5 counter-surveillance points.</b></p></div>
+ <div id="peekRes" class="res"></div><div class="row" style="margin-top:10px"><button class="btn pri" id="peekYes">SHOW ME (−5)</button><button class="btn" id="peekNo">BACK TO THE GAME</button></div></div></div></div>
+<div class="ov" id="end" hidden><div class="card"><div class="box" style="text-align:center"><div class="big" id="endT"></div><div id="endP" class="res"></div><button class="btn pri" id="again" style="width:100%">BACK TO MAIN MENU</button></div></div></div>
+
+<script type="module" src="./src/boot.js"></script>
+</body>
+</html>

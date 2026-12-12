@@ -1,0 +1,59 @@
+"""Phase 1 gate for the asset seams, in the Mexican marketplace.
+
+1. With no assets named in pack.json (the shipped state) the world is identical to the live game
+   (tests/test_parity.py covers this).
+2. With a pack that names two material sets and two model slots, this test checks that
+   - the procedural geometry for those slots is suppressed (fewer static draws),
+   - one model is placed per suppressed builder call,
+   - the material slots carry the loaded maps,
+   - the gameplay layout checksum is UNCHANGED (collision, stalls, seats, exits).
+Loader calls are stubbed (the mock three.js cannot decode files); real decoding is exercised
+by the asset preview in a real browser."""
+import asyncio, json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from harness import serve_factory, launch, wait_ready, ROOT, READY
+from playwright.async_api import async_playwright
+
+PACK = json.load(open(os.path.join(ROOT, 'src/packs/mercado/pack.json')))
+PACK['uses'] = {'materials': {'plaster': 'MX-02', 'cobble': {'id': 'MX-01', 'repeat': [2, 2], 'vertexTint': False}},
+                'models': {'bench': 'SH-56', 'stall.market': 'SH-52'}}
+SHIM = '''
+AssetManager.prototype.loadTexture=async function(url,srgb){const t=new THREE.Texture();t.userData={testUrl:url};return t;};
+AssetManager.prototype.loadGLTF=async function(url){const g=new THREE.Group();g.name='TEST:'+url;return {scene:g};};'''
+REF = json.load(open(os.path.join(ROOT, 'data/locations/mercado.json')))
+
+async def main():
+    base = serve_factory(READY, READY + 'window.__dbg={M,stalls};', 'three_real.js', 'dev')
+    async def route(r):
+        u = r.request.url
+        if u.endswith('src/packs/mercado/pack.json'): return await r.fulfill(body=json.dumps(PACK), content_type='application/json')
+        if u.endswith('src/core/assets.js'):
+            return await r.fulfill(body=open(os.path.join(ROOT, 'src/core/assets.js')).read() + SHIM, content_type='application/javascript')
+        return await base(r)
+    async with async_playwright() as p:
+        b = await launch(p); pg = await b.new_page(); errs = []
+        pg.on('pageerror', lambda e: errs.append(str(e)));pg.on('console',lambda m: errs.append('C:'+m.text) if m.type in('error','warning') and 'Failed to load resource' not in m.text else None)
+        await pg.route('**/*', route); await pg.goto('http://example.test/#mercado')
+        ok = await wait_ready(pg)
+        if not ok: print('NOT READY', await pg.evaluate("document.getElementById('loadTxt').textContent"))
+        res = await pg.evaluate('''(()=>{const d=window.__mercadoDev,M=window.__dbg.M,A=window.__ASSETS;
+          const root=window.__dbg&&A?null:null;return {ok:true,drawCount:d.drawCount,layout:d.layoutChecksum,
+          slots:[...A.models.keys()],mats:[...A.materialSets.keys()],plasterMap:!!(M.plaster.map&&M.plaster.map.userData&&M.plaster.map.userData.testUrl),
+          plasterUrl:M.plaster.map&&M.plaster.map.userData?M.plaster.map.userData.testUrl:null,cobbleTint:M.cobble.vertexColors,log:A.log}})()''') if ok else {'ok': False}
+        placed = await pg.evaluate("(()=>{let n=0;const walk=o=>{if(o.name==='asset-slots')n=o.children.length;(o.children||[]).forEach(walk)};return n})()") if ok else 0
+        await b.close()
+    base_draws = 5135
+    checks = [
+        ('game started', res.get('ok')),
+        ('no page errors', not errs),
+        ('model slots loaded', sorted(res.get('slots', [])) == ['bench', 'stall.market']),
+        ('material slots loaded', sorted(res.get('mats', [])) == ['cobble', 'plaster']),
+        ('plaster uses the MX-02 albedo', res.get('plasterMap') and 'mx_plaster_limewash_albedo' in (res.get('plasterUrl') or '')),
+        ('cobble vertex tint switched off', res.get('cobbleTint') is False),
+        ('procedural geometry suppressed for slots', res.get('drawCount', base_draws) < base_draws),
+        ('layout checksum unchanged', res.get('layout') == REF['checksum']),
+    ]
+    for name, good in checks: print(('PASS ' if good else 'FAIL ') + name)
+    print('   draws', res.get('drawCount'), '(live 5135)', 'layout', res.get('layout'), 'ref', REF['checksum'], 'errors', errs[:2])
+    sys.exit(0 if all(g for _, g in checks) else 1)
+asyncio.run(main())

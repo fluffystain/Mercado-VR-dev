@@ -1,0 +1,9 @@
+# Processed texture maps are rebuilt from art-src recipes (tools/textures/build_all.py) and
+# compressed to KTX2 in CI, so they are not committed.
+public/assets/**/*_albedo*.png
+public/assets/**/*_normal.png
+public/assets/**/*_orm.png
+public/assets/**/*.ktx2
+__pycache__/
+.DS_Store
+node_modules/

@@ -1,0 +1,52 @@
+{
+ "id": "mercado",
+ "envId": "mercado",
+ "name": "Mexican marketplace",
+ "manifestPrefix": "MX",
+ "look": {
+  "sky": {
+   "sun": [
+    -0.62,
+    0.5,
+    0.6
+   ],
+   "sunI": 3.4,
+   "sunC": 16769205,
+   "zen": [
+    0.1,
+    0.25,
+    0.6
+   ],
+   "hor": [
+    0.86,
+    0.72,
+    0.54
+   ],
+   "gnd": [
+    0.3,
+    0.25,
+    0.2
+   ],
+   "cloud": 0.15,
+   "fog": [
+    0.74,
+    0.63,
+    0.5
+   ],
+   "fogD": 0.0062,
+   "exp": 1,
+   "hemi": 0.35,
+   "shadowR": 40
+  },
+  "weather": [
+   "clear",
+   "fair",
+   "overcast",
+   "downpour"
+  ]
+ },
+ "uses": {
+  "materials": {},
+  "models": {}
+ }
+}

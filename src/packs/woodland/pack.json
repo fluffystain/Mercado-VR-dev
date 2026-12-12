@@ -1,0 +1,54 @@
+{
+ "id": "woodland",
+ "envId": "woods",
+ "name": "European woodland walk",
+ "manifestPrefix": "WD",
+ "look": {
+  "sky": {
+   "sun": [
+    -0.42,
+    0.74,
+    0.36
+   ],
+   "sunI": 3.1,
+   "sunC": 16773588,
+   "zen": [
+    0.13,
+    0.3,
+    0.64
+   ],
+   "hor": [
+    0.72,
+    0.78,
+    0.78
+   ],
+   "gnd": [
+    0.18,
+    0.2,
+    0.13
+   ],
+   "cloud": 0.4,
+   "fog": [
+    0.52,
+    0.6,
+    0.55
+   ],
+   "fogD": 0.02,
+   "exp": 1,
+   "hemi": 0.45,
+   "shadowR": 50
+  },
+  "weather": [
+   "fair",
+   "overcast",
+   "mist",
+   "drizzle",
+   "rain",
+   "clear"
+  ]
+ },
+ "uses": {
+  "materials": {},
+  "models": {}
+ }
+}

@@ -1,0 +1,22 @@
+/* Fragment of the game module. Loaded by src/boot.js in the order of src/game-files.json
+   and run as one module together with the other fragments: do not import it directly. */
+ENVS.mercado={title:'EL MERCADO',name:'Mexican market',sub:'Blend in. Buy your things. Walk out unnoticed.',lang:'es-MX',style:'mx',win:'TE MEZCLASTE',
+  sky:__PACKS.mercado.look.sky,
+  bounds:[-22.5,34.5,-24.5,36.5],walk:{rects:[[-22,22,-24,24],[-2.5,2.5,23,36],[21,34,-2,2]]},
+  start:{x:0,z:21},exit:{x0:30.5,x1:40,z0:-2.3,z1:2.3},exitMarker:{x:32,z:0},exitLabel:'the east alley',npcExits:[{x:0,z:35.2},{x:33.2,z:0}],
+  patrol:[[-11.5,-17],[-11.5,0],[-11.5,17],[-4,20],[4,20],[11.5,17],[11.5,0],[11.5,-17],[0,-14],[-5.5,2],[0,7],[5.5,2]],
+  lookSpot:{x:0,z:-21.7,yaw:Math.PI,r:3.5,w:1.5},exitPost:{x0:19.4,x1:20.6,z0:-3.4,z1:3.4,yaw:-Math.PI/2},
+  items:{mangos:['mangos','mangoes','¡Mangos, mangos dulces!'],limones:['limones','limes','¡Limones, a diez el kilo!'],jitomates:['jitomates','tomatoes','¡Jitomate bueno, bonito!'],
+   chiles:['chiles secos','dried chiles','¡Chile guajillo, chile ancho!'],aguacates:['aguacates','avocados','¡Aguacates para hoy!'],flores:['flores de cempasúchil','marigolds','¡Flores, flores, flores!'],
+   tortillas:['tortillas','tortillas','¡Tortillas recién hechas!'],pan:['pan dulce','sweet bread','¡Pan calientito!'],barro:['una olla de barro','a clay pot','¡Ollas de barro, cazuelas!'],
+   rebozos:['un rebozo','a woven shawl','¡Rebozos, pásele a ver!'],pinatas:['una piñata','a piñata','¡Piñatas, piñatas!'],aguas:['agua de jamaica','hibiscus drink','¡Aguas frescas!'],
+   sandias:['una sandía','a watermelon','¡Sandía dulce!'],especias:['especias','spices','¡Canela, pimienta, comino!'],dulces:['dulces','sweets','¡Dulces de leche, de tamarindo!'],
+   nopales:['nopales','cactus paddles','¡Nopales limpiecitos!'],quesos:['queso fresco','fresh cheese','¡Queso fresco, quesillo!'],cafe:['café de olla','coffee','¡Café de Veracruz!'],
+   canastas:['una canasta','a basket','¡Canastas, sombreros!'],tacos:['tacos al pastor','tacos','¡Pásele, tacos al pastor!'],elotes:['un elote','corn on the cob','¡Elotes calientitos!']},
+  generic:['¡Pásele, pásele!','¿Qué va a llevar?','¡A la orden!','¡Bara, bara, bara!','¡Pruebe sin compromiso!','¿Qué le damos, marchante?'],
+  ask:['¿Cuántos le doy?','¿Qué le damos?','Pruébelo, marchante','¿Algo más?'],startBuy:['¿Qué le damos?','¿Cuánto quiere?','Claro que sí','A ver, ¿cuánto?'],thanks:['¡Gracias, marchante!','Son treinta pesos','Que le vaya bien','¡Ándele pues!'],
+  alerts:['¡Oiga! ¿Y ése quién es?','¡Oiga, usted!','¡Poli, mire a ése!','Ése anda muy raro…'],
+  cop:{name:'policía',investigate:'¿Qué pasa aquí?',stop:'Buenas tardes. ¿Qué anda haciendo?',release:'Ándele, pues. Siga.'},bark:'¡Guau! ¡Guau!',
+  runTol:0,offPath:false,crowd:{shoppers:22,joggers:0,dogWalkers:0,talk:[[-2.6,13.2],[2.8,-8.6]]},birds:{kind:'pigeon',x:0,z:0,r0:3,r1:8,n:9},strayDog:true,fountain:true,audio:'crowd',
+  job:'Your contact waits beyond the <b>callejón</b> (alley) on the east side of the plaza. Buy the <b>3 things on your list</b> so you look like any other shopper, then walk out through the alley.',
+  runNote:'Walk at the crowd\'s pace. Nobody runs.',note:'A sunny Mexican plaza: food stalls, a church, a fountain and a busy crowd.'};

@@ -1,0 +1,53 @@
+{
+ "id": "london",
+ "envId": "city",
+ "name": "London city",
+ "manifestPrefix": "LN",
+ "look": {
+  "sky": {
+   "sun": [
+    0.35,
+    0.62,
+    0.55
+   ],
+   "sunI": 1.8,
+   "sunC": 16773860,
+   "zen": [
+    0.34,
+    0.4,
+    0.5
+   ],
+   "hor": [
+    0.7,
+    0.72,
+    0.74
+   ],
+   "gnd": [
+    0.24,
+    0.24,
+    0.25
+   ],
+   "cloud": 0.85,
+   "fog": [
+    0.6,
+    0.63,
+    0.66
+   ],
+   "fogD": 0.011,
+   "exp": 1.15,
+   "hemi": 0.8,
+   "shadowR": 44
+  },
+  "weather": [
+   "fair",
+   "overcast",
+   "drizzle",
+   "rain",
+   "clear"
+  ]
+ },
+ "uses": {
+  "materials": {},
+  "models": {}
+ }
+}

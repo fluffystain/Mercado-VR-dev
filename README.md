@@ -1,0 +1,30 @@
+# El Mercado: development repository
+
+This is the development home of the El Mercado graphics overhaul. **It is separate from the live game**
+([fluffystain/Mercado-VR](https://github.com/fluffystain/Mercado-VR)), which nothing here changes.
+
+| What | Where |
+| --- | --- |
+| Game (dev build, same gameplay as live v6) | `index.html` → `src/boot.js` |
+| Asset preview (inspect textures and models under the game's lighting and weather) | `preview/index.html` |
+| Asset manifest (149 assets, prompts, sizes, budgets) | `public/assets/manifest.json`, `docs/asset-manifest.csv` |
+| Source artwork as delivered | `art-src/` |
+| Art direction references (not shipped in the game) | `art-direction/` |
+| Texture pipeline | `tools/textures/` (see `docs/ASSET_PIPELINE.md`) |
+| Architecture | `docs/ARCHITECTURE.md` |
+| Phase 0 and 1 report | `docs/PHASE0-1_REPORT.md` |
+
+## Run locally
+Any static server from the repo root, for example `python3 -m http.server 8000`, then open
+`http://localhost:8000/` (game) or `http://localhost:8000/preview/` (asset preview).
+Pick a location with `#mercado`, `#suburb`, `#city`, `#woods` or `#town`.
+
+## Tests
+Python 3 + Playwright + Chrome. three.js is mocked, so no GPU or network is needed.
+```
+TARGET=live python3 tests/test_parity.py   # writes the reference layouts
+TARGET=dev  python3 tests/test_parity.py   # dev must match live exactly
+TARGET=dev  python3 tests/test_runs.py      # and test_layout, test_winflow, test_xr, test_weather
+python3 tests/test_assets.py                # asset slots replace visuals only
+python3 tests/test_preview.py               # asset preview smoke test
+```

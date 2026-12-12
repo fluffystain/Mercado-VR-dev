@@ -1,0 +1,7 @@
+{
+ "id": "MX-02",
+ "source": "art-src/packs/mercado/textures/mx_plaster_limewash_source_v1.png",
+ "material": "plaster",
+ "neutral": true,
+ "notes": "v1 from ChatGPT, 1254 px. Passed with warnings: upscaled x1.63. Replace with a 2048 px (or larger) source when available."
+}

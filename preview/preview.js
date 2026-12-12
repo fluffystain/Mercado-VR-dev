@@ -1,0 +1,374 @@
+/* El Mercado asset preview.
+ * Same sky shader, weather lighting (weatherLook), tone mapping, pack looks and AssetManager as the
+ * game, so an asset that looks right here looks right in a level. Nothing here changes the game. */
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import * as LOOK from '../src/core/look.js';
+import { AssetManager, applySet } from '../src/core/assets.js';
+
+const ROOT = new URL('../', import.meta.url);
+const $ = id => document.getElementById(id);
+const PACK_IDS = ['mercado', 'japan', 'london', 'woodland', 'town'];
+const TIERS = { vr: { pr: 1, shadow: 1024 }, low: { pr: 1, shadow: 1024 }, medium: { pr: 1.5, shadow: 2048 }, high: { pr: 2, shadow: 2048 } };
+const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
+const status = t => { $('status').textContent = t; };
+
+/* ---------------- renderer and scene ---------------- */
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+$('view').appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0xcccccc, 0.01);
+const camera = new THREE.PerspectiveCamera(55, 1, 0.05, 600);
+camera.position.set(3.2, 2.1, 5.2);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(0, 1, 0); controls.enableDamping = true;
+
+const sunDir = new THREE.Vector3(0, 1, 0);
+const sun = new THREE.DirectionalLight(0xffffff, 3);
+sun.castShadow = true;
+Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 80 });
+sun.shadow.bias = -0.00035; sun.shadow.normalBias = 0.035;
+scene.add(sun, sun.target);
+const hemi = new THREE.HemisphereLight(0xcfe0ff, 0x7a5c40, 0.4); scene.add(hemi);
+let skyMat = null, skyMesh = null, hdrEnv = null;
+
+/* test surfaces: the same kinds of surface the game textures */
+const mk = (c = 0xcfcac2) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 });
+const mats = { ground: mk(0xb9b2a6), wall: mk(), ball: mk() };
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), mats.ground); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
+const wall = new THREE.Mesh(new THREE.BoxGeometry(8, 3.2, 0.3), mats.wall); wall.position.set(0, 1.6, -3); wall.castShadow = wall.receiveShadow = true;
+const ball = new THREE.Mesh(new THREE.SphereGeometry(0.6, 64, 32), mats.ball); ball.position.set(2.4, 0.6, 0.4); ball.castShadow = ball.receiveShadow = true;
+const human = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 1.31, 6, 16), new THREE.MeshStandardMaterial({ color: 0x8a8f99, roughness: 0.7 }));
+human.position.set(-2.4, 0.875, 0.6); human.castShadow = true;
+const puddle = new THREE.Mesh(new THREE.CircleGeometry(1.1, 40), new THREE.MeshStandardMaterial({ color: 0x15181b, roughness: 0.03, metalness: 0.1, transparent: true, opacity: 0 }));
+puddle.rotation.x = -Math.PI / 2; puddle.position.set(1.2, 0.01, 2.2);
+const stage = new THREE.Group(); scene.add(ground, wall, ball, human, puddle, stage);
+for (const k in mats) mats[k].userData.r0 = mats[k].roughness;
+
+/* rain streaks: the game's shader */
+function makeRain(N) {
+  const seed = new Float32Array(N * 16), cor = new Float32Array(N * 8), idx = new Uint32Array(N * 6);
+  for (let i = 0; i < N; i++) { const s = [Math.random(), Math.random(), Math.random(), Math.random()];
+    for (let k = 0; k < 4; k++) { const v = i * 4 + k; seed.set(s, v * 4); cor[v * 2] = k & 1 ? 1 : -1; cor[v * 2 + 1] = k >> 1; }
+    idx.set([i * 4, i * 4 + 1, i * 4 + 2, i * 4 + 1, i * 4 + 3, i * 4 + 2], i * 6); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 12), 3));
+  g.setAttribute('seed', new THREE.BufferAttribute(seed, 4)); g.setAttribute('cor', new THREE.BufferAttribute(cor, 2)); g.setIndex(new THREE.BufferAttribute(idx, 1));
+  const m = new THREE.ShaderMaterial({ uniforms: { time: { value: 0 }, cpos: { value: new THREE.Vector3() }, rain: { value: 0 }, wind: { value: new THREE.Vector2() }, col: { value: new THREE.Color(.62, .66, .72) } },
+    vertexShader: LOOK.RAIN_VS, fragmentShader: LOOK.RAIN_FS, transparent: true, depthWrite: false, fog: false });
+  const me = new THREE.Mesh(g, m); me.frustumCulled = false; me.visible = false; scene.add(me); return me;
+}
+const rain = makeRain(5000);
+
+/* ---------------- data ---------------- */
+const packs = {};
+const assets = new AssetManager({ base: new URL('public/assets/', ROOT).href });
+assets.renderer = renderer;
+let manifest = [];
+
+/* ---------------- conditions ---------------- */
+let envDirty = true, envRT = null;
+function currentPack() { return packs[$('loc').value]; }
+function applyConditions() {
+  const p = currentPack(); if (!p) return;
+  const sky = p.look.sky, ws = LOOK.WSTATES[$('wx').value] || LOOK.WSTATES.fair;
+  const look = LOOK.weatherLook(sky, { c: ws.c, r: ws.r, f: ws.f, w: ws.w });
+  const el = rad(+$('sun').value), az = rad(+$('sunAz').value);
+  sunDir.set(Math.cos(el) * Math.sin(az), Math.sin(el), Math.cos(el) * Math.cos(az)).normalize();
+  sun.position.copy(sunDir).multiplyScalar(40); sun.color.set(sky.sunC); sun.intensity = look.sunIntensity;
+  hemi.intensity = look.hemiIntensity;
+  if (!skyMat) { skyMat = LOOK.makeSkyMaterial(THREE, sky, sunDir); skyMesh = new THREE.Mesh(new THREE.SphereGeometry(400, 32, 16), skyMat); skyMesh.renderOrder = -1; skyMesh.frustumCulled = false; scene.add(skyMesh); }
+  const U = skyMat.uniforms; U.cloud.value = look.cloud; U.zen.value.set(...look.zen); U.hor.value.set(...look.hor); U.gnd.value.set(...sky.gnd);
+  scene.fog.density = look.fogDensity; scene.fog.color.setRGB(...look.fog); renderer.setClearColor(scene.fog.color);
+  renderer.toneMappingExposure = sky.exp * (+$('exp').value / 100);
+  for (const k in mats) { const m = mats[k]; m.roughness = look.roughness(m.userData.r0 ?? 0.85); }
+  puddle.material.opacity = look.puddleOpacity;
+  rain.visible = look.rain > 0.01; rain.material.uniforms.rain.value = look.rain; rain.material.uniforms.wind.value.set(...look.wind);
+  applyTint();
+  const tier = TIERS[$('tier').value];
+  renderer.setPixelRatio(Math.min(devicePixelRatio, tier.pr));
+  if (sun.shadow.mapSize.x !== tier.shadow) { sun.shadow.mapSize.set(tier.shadow, tier.shadow); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
+  envDirty = true; resize();
+}
+function rebuildEnv() {
+  if (hdrEnv) { scene.environment = hdrEnv; return; }
+  const pm = new THREE.PMREMGenerator(renderer), es = new THREE.Scene();
+  const em = skyMat.clone(); em.uniforms = THREE.UniformsUtils.clone(skyMat.uniforms); em.uniforms.envMode.value = 1; em.uniforms.sunDir.value = sunDir;
+  es.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), em));
+  const rt = pm.fromScene(es, 0.03); scene.environment = rt.texture; if (envRT) envRT.dispose(); envRT = rt; pm.dispose();
+}
+
+/* ---------------- textures ---------------- */
+let texSet = null;          // { map, normalMap, orm, neutral }
+const report = { id: null, checks: [], notes: [] };
+function targets() { const t = $('target').value; return t === 'all' ? ['wall', 'ground', 'ball'] : [t]; }
+function applyTextures() {
+  if (!texSet) return;
+  const size = +$('tile').value;
+  const reps = { ground: [16 / size, 16 / size], wall: [8 / size, 3.2 / size], ball: [Math.max(1, 3.8 / size), Math.max(.5, 1.9 / size)] };
+  for (const k of ['wall', 'ground', 'ball']) {
+    const m = mats[k];
+    if (!targets().includes(k)) { m.map = m.normalMap = m.aoMap = m.roughnessMap = m.metalnessMap = null; m.roughness = m.userData.r0 = 0.85; m.metalness = 0; m.needsUpdate = true; continue; }
+    const set = { map: $('neutral').checked && texSet.neutral ? texSet.neutral : texSet.map, normalMap: texSet.normalMap, orm: texSet.orm };
+    // each surface gets its own texture objects so it can have its own repeat
+    const own = {}; for (const k2 in set) if (set[k2]) { own[k2] = set[k2].clone(); own[k2].needsUpdate = true; }
+    applySet(m, own, { repeat: reps[k] });
+    m.userData.r0 = m.roughness;
+  }
+  applyConditions();
+}
+function applyTint() {
+  let c; try { c = new THREE.Color($('tint').value); } catch (e) { c = new THREE.Color(1, 1, 1); }
+  for (const k of ['wall', 'ball']) if (mats[k].map) mats[k].color.copy(c);
+}
+function classify(name) {
+  const n = name.toLowerCase();
+  if (/_albedo_neutral|_neutral/.test(n)) return 'neutral';
+  if (/_normal|_nrm|_nor\b/.test(n)) return 'normalMap';
+  if (/_orm/.test(n)) return 'orm';
+  if (/_albedo|_basecolor|_base_color|_diffuse|_color|_col\b/.test(n)) return 'map';
+  return 'map';
+}
+async function textureFromFile(file, srgb) {
+  const url = URL.createObjectURL(file);
+  let tex;
+  if (/\.ktx2$/i.test(file.name)) tex = await (await assets._ktx2()).loadAsync(url);
+  else tex = await new THREE.TextureLoader().loadAsync(url);
+  tex.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  tex.userData.fileName = file.name; tex.userData.bytes = file.size;
+  return tex;
+}
+
+/* ---------------- validation ---------------- */
+function entryFor(nameOrId) {
+  const byId = manifest.find(e => e.id.toLowerCase() === String(nameOrId).toLowerCase());
+  if (byId) return byId;
+  const base = String(nameOrId).split('/').pop().toLowerCase().replace(/\.(png|jpe?g|webp|ktx2|glb|gltf|hdr|svg)$/, '');
+  return manifest.find(e => { const s = e.file.split('/').pop().split('{')[0].replace(/\.[a-z0-9]+$/, '').toLowerCase(); return s && (base === s || base.startsWith(s.replace(/_$/, '') + '_') || base.startsWith(s)); }) || null;
+}
+function showSpec(e) {
+  $('spec').textContent = e ? `${e.id} · ${e.category} · ${e.priority}\nFile: ${e.file}\nSize: ${e.size}\nFormat: ${e.format}\nAlpha: ${e.alpha}\nLOD: ${e.lod}\nSource: ${e.source}\nUsed by: ${e.usedBy}\n\nPrompt: ${e.prompt}` : 'No matching manifest entry.';
+}
+function addCheck(name, result, detail) { report.checks.push({ name, result, detail }); renderChecks(); }
+function renderChecks() {
+  $('hudT').textContent = report.id ? `${report.id}${report.title ? ' · ' + report.title : ''}` : (report.title || 'Unlisted asset');
+  $('checks').innerHTML = report.checks.map(c => `<div class="${c.result}">${c.result === 'pass' ? '✓' : c.result === 'warn' ? '!' : '✗'} ${c.name}: <span style="color:var(--dim)">${c.detail}</span></div>`).join('');
+}
+function verdict() {
+  if (!report.checks.length) return 'Not checked';
+  if (report.checks.some(c => c.result === 'fail')) return 'Failed';
+  return report.checks.some(c => c.result === 'warn') ? 'Passed with warnings' : 'Passed';
+}
+async function checkImage(file, entry, role) {
+  const bmp = await createImageBitmap(file);
+  const w = bmp.width, h = bmp.height, pow2 = n => (n & (n - 1)) === 0;
+  const label = `${role} ${file.name}`;
+  if (entry && entry.width) {
+    const up = Math.max(entry.width / w, entry.height / h);
+    addCheck(label + ' size', up <= 1 ? 'pass' : up <= 1.7 ? 'warn' : 'fail', `${w}x${h}, manifest ${entry.width}x${entry.height}` + (up > 1 ? `, needs upscaling x${up.toFixed(2)}` : ''));
+  }
+  addCheck(label + ' power of two', pow2(w) && pow2(h) ? 'pass' : 'warn', `${w}x${h}`);
+  const c = new OffscreenCanvas(256, 256), g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(bmp, 0, 0, 256, 256); const d = g.getImageData(0, 0, 256, 256).data;
+  let minA = 255; for (let i = 3; i < d.length; i += 4) minA = Math.min(minA, d[i]);
+  const wantAlpha = entry ? /^(yes|alpha)/i.test(entry.alpha) : null;
+  if (wantAlpha !== null) addCheck(label + ' transparency', (minA < 255) === wantAlpha || (!wantAlpha && minA === 255) ? 'pass' : (wantAlpha ? 'fail' : 'warn'), `has transparency: ${minA < 255}, manifest: ${entry.alpha}`);
+  if (role !== 'model texture' && (!entry || /Material|Facade|Vegetation|Character/.test(entry.category))) {
+    const px = (x, y) => { const i = (y * 256 + x) * 4; return [d[i], d[i + 1], d[i + 2]]; };
+    const diff = (a, b) => (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2])) / 3;
+    let edge = 0, inner = 0;
+    for (let y = 0; y < 256; y++) { edge += diff(px(0, y), px(255, y)); inner += diff(px(127, y), px(128, y)); }
+    for (let x = 0; x < 256; x++) { edge += diff(px(x, 0), px(x, 255)); inner += diff(px(x, 127), px(x, 128)); }
+    const ratio = edge / Math.max(1, inner);
+    if (!entry || /Material|tileable|swatch/i.test(entry.category + entry.prompt)) addCheck(label + ' seamless tiling', ratio < 1.6 ? 'pass' : ratio < 2.4 ? 'warn' : 'fail', `edge/interior ${ratio.toFixed(2)} (1.0 is perfect)`);
+  }
+  if (entry) {
+    const stem = entry.file.split('/').pop().split('{')[0].replace(/\.[a-z0-9]+$/, '');
+    addCheck(label + ' file name', file.name.toLowerCase().startsWith(stem.toLowerCase()) ? 'pass' : 'warn', `expected to start with ${stem}`);
+  }
+}
+function modelStats(root) {
+  let tris = 0, meshes = 0, skinned = false; const texs = new Set(), mtls = new Set(), lods = [];
+  root.traverse(o => {
+    if (/^LOD\d/i.test(o.name)) lods.push(o.name);
+    if (!o.isMesh) return; meshes++; if (o.isSkinnedMesh) skinned = true;
+    const g = o.geometry; tris += (g.index ? g.index.count : g.attributes.position.count) / 3;
+    [].concat(o.material).forEach(m => { mtls.add(m); for (const k in m) if (m[k] && m[k].isTexture) texs.add(m[k]); });
+  });
+  const box = new THREE.Box3().setFromObject(root), size = box.getSize(new THREE.Vector3());
+  let maxTex = 0; texs.forEach(t => { const im = t.image; if (im && im.width) maxTex = Math.max(maxTex, im.width, im.height); });
+  return { tris: Math.round(tris), meshes, materials: mtls.size, textures: texs.size, maxTex, size, skinned, lods };
+}
+function checkModel(gltf, entry, name) {
+  const s = modelStats(gltf.scene);
+  report.stats = s;
+  const n = (entry && /Set of (\d+)/i.exec(entry.size)) ? +RegExp.$1 : 1;
+  const budget = entry && entry.trisBudget ? entry.trisBudget * (/each/i.test(entry.size) ? n : 1) : null;
+  if (budget) addCheck('triangles', s.tris <= budget * 1.1 ? 'pass' : s.tris <= budget * 1.5 ? 'warn' : 'fail', `${s.tris.toLocaleString()} vs budget ${budget.toLocaleString()}`);
+  else addCheck('triangles', 'pass', s.tris.toLocaleString());
+  addCheck('size in metres', s.size.y > 0.05 && s.size.y < 40 ? 'pass' : 'fail', `${s.size.x.toFixed(2)} x ${s.size.y.toFixed(2)} x ${s.size.z.toFixed(2)} m (check the scale against the 1.75 m person)`);
+  addCheck('draw calls', s.meshes * Math.max(1, s.materials) <= 12 ? 'pass' : 'warn', `${s.meshes} meshes, ${s.materials} materials`);
+  addCheck('textures', s.maxTex <= 2048 ? 'pass' : 'warn', `${s.textures} textures, largest ${s.maxTex || '?'} px`);
+  if (entry && /LOD/.test(entry.lod)) addCheck('LOD levels', s.lods.length >= 2 ? 'pass' : 'warn', s.lods.length ? s.lods.join(', ') : 'no LOD0/LOD1 nodes found');
+  if (entry && entry.category === 'Character') addCheck('rigged', s.skinned ? 'pass' : 'fail', s.skinned ? 'skinned mesh found' : 'no skinned mesh');
+  const clips = gltf.animations || [];
+  if (clips.length) report.notes.push('animations: ' + clips.map(c => c.name).join(', '));
+  if (name && entry) { const stem = entry.file.split('/').pop().replace(/\.[a-z0-9]+$/, ''); addCheck('file name', name.toLowerCase().startsWith(stem.toLowerCase()) ? 'pass' : 'warn', `expected ${stem}.glb`); }
+}
+
+/* ---------------- loading ---------------- */
+let mixer = null;
+function resetReport(id, title) { report.id = id; report.title = title; report.checks = []; report.notes = []; report.stats = null; renderChecks(); }
+function showModel(gltf) {
+  stage.clear(); mixer = null;
+  const root = gltf.scene; root.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
+  const box = new THREE.Box3().setFromObject(root); root.position.y -= box.min.y; stage.add(root);
+  if (gltf.animations && gltf.animations.length) { mixer = new THREE.AnimationMixer(root); mixer.clipAction(gltf.animations[0]).play(); }
+  updateStats();
+}
+async function loadFiles(files) {
+  files = [...files];
+  const models = files.filter(f => /\.(glb|gltf)$/i.test(f.name)), imgs = files.filter(f => /\.(png|jpe?g|webp|ktx2)$/i.test(f.name)), hdrs = files.filter(f => /\.hdr$/i.test(f.name));
+  const entry = entryFor((models[0] || imgs[0] || hdrs[0] || {}).name || '');
+  resetReport(entry && entry.id, (models[0] || imgs[0] || hdrs[0] || {}).name); showSpec(entry);
+  if (entry) $('assetId').value = entry.id;
+  if (hdrs.length) {
+    const { RGBELoader } = await import('three/addons/loaders/RGBELoader.js');
+    const t = await new RGBELoader().loadAsync(URL.createObjectURL(hdrs[0])); t.mapping = THREE.EquirectangularReflectionMapping;
+    const pm = new THREE.PMREMGenerator(renderer); hdrEnv = pm.fromEquirectangular(t).texture; pm.dispose(); scene.background = t;
+    addCheck('HDR sky', t.image && t.image.width >= 2048 ? 'pass' : 'warn', `${t.image.width}x${t.image.height}; lighting now comes from this HDR (choose a location to return)`);
+    envDirty = true;
+  }
+  if (imgs.length) {
+    const set = texSet || {};
+    for (const f of imgs) {
+      const role = classify(f.name);
+      set[role] = await textureFromFile(f, role === 'map' || role === 'neutral');
+      if (!/\.ktx2$/i.test(f.name)) await checkImage(f, entry, role === 'normalMap' ? 'normal' : role);
+      if (role === 'normalMap') await checkNormal(f);
+    }
+    texSet = set;
+    if (entry && entry.width) $('tile').value = Math.min(8, entry.width / 512);   // 512 px per metre
+    applyTextures();
+  }
+  if (models.length) {
+    const main = models.find(f => /\.glb$/i.test(f.name)) || models[0];
+    const urls = new Map(files.map(f => [f.name, URL.createObjectURL(f)]));
+    const loader = await assets._gltf();
+    loader.manager.setURLModifier(u => { const n = decodeURIComponent(u.split('/').pop()); return urls.get(n) || u; });
+    const gltf = await loader.loadAsync(urls.get(main.name));
+    loader.manager.setURLModifier(null);
+    showModel(gltf); checkModel(gltf, entry, main.name);
+  }
+  status('Loaded ' + files.map(f => f.name).join(', '));
+}
+async function checkNormal(file) {
+  const bmp = await createImageBitmap(file), c = new OffscreenCanvas(128, 128), g = c.getContext('2d');
+  g.drawImage(bmp, 0, 0, 128, 128); const d = g.getImageData(0, 0, 128, 128).data;
+  let b = 0, gsum = 0; for (let i = 0; i < d.length; i += 4) { b += d[i + 2]; gsum += d[i + 1]; }
+  const n = d.length / 4;
+  addCheck('normal map encoding', b / n > 180 ? 'pass' : 'fail', `average blue ${(b / n).toFixed(0)} (tangent-space maps are mostly blue)`);
+  addCheck('normal map green channel', Math.abs(gsum / n - 128) < 18 ? 'pass' : 'warn', `average green ${(gsum / n).toFixed(0)}; glTF expects OpenGL (green up). If bumps look inverted, flip green.`);
+}
+async function loadId(id) {
+  const e = entryFor(id); showSpec(e);
+  if (!e) { status('No manifest entry ' + id); return; }
+  resetReport(e.id, e.replaces);
+  status('Loading ' + e.id + ' from the repository…');
+  if (/\{/.test(e.file)) {
+    const set = await assets.loadMaterialSet(e.id);
+    if (!set) { status(`${e.id}: no files yet at public/assets/${e.file.replace(/\{.*\}/, '…')} (KTX2 or PNG)`); addCheck('files present', 'fail', 'nothing found in the repository'); return; }
+    const f = assets.files(e);
+    const neutral = f.albedo ? await assets.loadTexture(f.albedo.replace('_albedo.', '_albedo_neutral.'), true) : null;
+    texSet = { map: set.map, normalMap: set.normalMap, orm: set.orm, neutral };
+    addCheck('files present', set.map && set.normalMap && set.orm ? 'pass' : 'warn', ['albedo', 'normal', 'orm'].filter((k, i) => [set.map, set.normalMap, set.orm][i]).join(', ') + (neutral ? ', neutral albedo' : ''));
+    for (const [role, url] of Object.entries(f)) {           // validate the PNGs when they are there
+      const png = url.replace(/\.ktx2$/, '.png');
+      try { const r = await fetch(png); if (r.ok) { const b = await r.blob(); const file = new File([b], png.split('/').pop()); await checkImage(file, e, role); if (role === 'normal') await checkNormal(file); } } catch (err) { /* KTX2 only */ }
+    }
+    if (e.width) $('tile').value = Math.min(8, e.width / 512);
+    applyTextures();
+  } else if (/\.(glb|gltf)$/i.test(e.file)) {
+    const g = await assets.loadModel(e.id);
+    if (!g) { status(`${e.id}: no model yet at public/assets/${e.file}`); addCheck('files present', 'fail', 'nothing found in the repository'); return; }
+    showModel(g); checkModel(g, e);
+  } else if (/\.hdr$/i.test(e.file)) {
+    const t = await assets.loadTexture(assets.files(e).main, false);
+    if (!t) { status(`${e.id}: no HDR yet`); addCheck('files present', 'fail', 'nothing found'); return; }
+    const pm = new THREE.PMREMGenerator(renderer); hdrEnv = pm.fromEquirectangular(t).texture; pm.dispose(); scene.background = t; envDirty = true;
+    addCheck('HDR sky', 'pass', 'lighting now comes from this HDR');
+  } else {
+    const t = await assets.loadTexture(assets.files(e).main, true);
+    if (!t) { status(`${e.id}: no file yet`); return; }
+    texSet = { map: t }; $('target').value = 'wall'; applyTextures();
+  }
+  status('Loaded ' + e.id);
+}
+
+/* ---------------- UI ---------------- */
+function updateStats() {
+  const i = renderer.info.render, s = report.stats;
+  $('stats').textContent = `${i.calls} draw calls · ${i.triangles.toLocaleString()} triangles on screen` + (s ? ` · model ${s.tris.toLocaleString()} tris` : '') + (report.notes.length ? ' · ' + report.notes.join(' · ') : '');
+}
+$('copyRow').onclick = async () => {
+  const notes = report.checks.filter(c => c.result !== 'pass').map(c => `${c.name}: ${c.detail}`).join('; ') || 'all checks passed';
+  const row = [report.id || '', verdict(), notes, new Date().toISOString().slice(0, 10)].join('\t');
+  try { await navigator.clipboard.writeText(row); status('Copied: ID, validation status, notes, date (paste into the register row)'); }
+  catch (e) { prompt('Copy this row:', row); }
+};
+const dz = $('drop');
+['dragenter', 'dragover'].forEach(t => addEventListener(t, e => { e.preventDefault(); dz.classList.add('on'); }));
+['dragleave', 'drop'].forEach(t => addEventListener(t, e => { e.preventDefault(); dz.classList.remove('on'); }));
+addEventListener('drop', e => { texSet = null; loadFiles(e.dataTransfer.files).catch(err => status('Could not load: ' + err.message)); });
+dz.onclick = () => { const i = document.createElement('input'); i.type = 'file'; i.multiple = true; i.onchange = () => { texSet = null; loadFiles(i.files).catch(err => status('Could not load: ' + err.message)); }; i.click(); };
+$('loadId').onclick = () => { texSet = null; loadId($('assetId').value.trim()).catch(err => status('Could not load: ' + err.message)); };
+$('assetId').onkeydown = e => { if (e.key === 'Enter') $('loadId').click(); };
+$('loc').onchange = () => {
+  const p = currentPack(); hdrEnv = null; scene.background = null;
+  const s = new THREE.Vector3(...p.look.sky.sun).normalize();
+  $('sun').value = Math.round(deg(Math.asin(s.y))); $('sunAz').value = Math.round((deg(Math.atan2(s.x, s.z)) + 360) % 360);
+  $('wx').innerHTML = Object.keys(LOOK.WSTATES).map(k => `<option value="${k}"${p.look.weather.includes(k) ? '' : ' style="color:#777"'}>${k}${p.look.weather.includes(k) ? '' : ' (not used here)'}</option>`).join('');
+  $('wx').value = p.look.weather.includes('fair') ? 'fair' : p.look.weather[0];
+  applyConditions();
+};
+for (const id of ['wx', 'sun', 'sunAz', 'tier', 'exp']) $(id).oninput = applyConditions;
+for (const id of ['target', 'tile', 'neutral']) $(id).oninput = applyTextures;
+$('tint').onchange = applyTint;
+$('wire').onchange = () => { scene.traverse(o => { if (o.isMesh && o !== skyMesh) [].concat(o.material).forEach(m => { m.wireframe = $('wire').checked; }); }); };
+$('human').onchange = () => { human.visible = $('human').checked; };
+
+function resize() {
+  const v = $('view'), w = v.clientWidth, h = v.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+
+/* ---------------- start ---------------- */
+async function start() {
+  await Promise.all(PACK_IDS.map(async id => { packs[id] = await (await fetch(new URL(`src/packs/${id}/pack.json`, ROOT))).json(); }));
+  await assets.init(null);
+  manifest = assets.manifest.assets || [];
+  $('ids').innerHTML = manifest.map(e => `<option value="${e.id}">${e.id} · ${e.replaces}</option>`).join('');
+  $('loc').innerHTML = PACK_IDS.map(id => `<option value="${id}">${packs[id].name}</option>`).join('');
+  $('loc').onchange();
+  const q = new URLSearchParams(location.search).get('id');
+  if (q) { $('assetId').value = q; $('loadId').click(); }
+  status(`${manifest.length} manifest entries · drop files or load an ID`);
+  const clock = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    const dt = clock.getDelta(), t = clock.elapsedTime;
+    if (envDirty) { envDirty = false; rebuildEnv(); }
+    if ($('turn').checked) stage.rotation.y += dt * 0.35;
+    if (mixer) mixer.update(dt);
+    skyMat.uniforms.time.value = t;
+    rain.material.uniforms.time.value = t; camera.getWorldPosition(rain.material.uniforms.cpos.value);
+    controls.update(); renderer.render(scene, camera);
+    if ((t * 4 | 0) !== ((t - dt) * 4 | 0)) updateStats();
+  });
+}
+resize();
+start().catch(e => { console.error(e); status('Could not start: ' + e.message); });

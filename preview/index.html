@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Mercado · Asset preview</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+ :root{--bg:#14161a;--panel:#1d2026;--line:#2c3038;--ink:#eceae4;--dim:#9aa0a8;--amber:#ffc93c;--ok:#7bd88f;--warn:#ffc93c;--bad:#ff6b5b}
+ *{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:13px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+ #app{display:grid;grid-template-columns:300px 1fr;height:100%}
+ #side{background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:12px 14px 40px}
+ h1{font-size:15px;margin:0 0 2px;letter-spacing:.3px}h1 b{color:var(--amber)}
+ .sub{color:var(--dim);font-size:12px;margin-bottom:10px}
+ h2{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--dim);margin:16px 0 6px;font-weight:600}
+ label{display:block;margin:6px 0 2px;color:var(--dim);font-size:12px}
+ select,input[type=text],input[type=search]{width:100%;background:#111317;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit}
+ input[type=range]{width:100%}
+ .row{display:flex;gap:6px}.row>*{flex:1}
+ button{background:#2a2e36;color:var(--ink);border:1px solid #3a3f49;border-radius:6px;padding:6px 8px;font:inherit;cursor:pointer}
+ button.pri{background:var(--amber);color:#111;border-color:var(--amber);font-weight:600}
+ button:hover{filter:brightness(1.1)}
+ #drop{border:1.5px dashed #4a505b;border-radius:8px;padding:12px;text-align:center;color:var(--dim);margin-top:6px}
+ #drop.on{border-color:var(--amber);color:var(--ink)}
+ #spec{background:#111317;border:1px solid var(--line);border-radius:6px;padding:8px;font-size:12px;color:var(--dim);white-space:pre-wrap;max-height:180px;overflow:auto}
+ #view{position:relative;overflow:hidden}
+ #view canvas{display:block;width:100%;height:100%}
+ #hud{position:absolute;left:10px;top:10px;background:rgba(10,11,14,.72);border-radius:8px;padding:8px 10px;font-size:12px;min-width:240px;max-width:420px}
+ #hud .t{color:var(--amber);font-weight:600;margin-bottom:4px}
+ #checks div{margin:2px 0}.pass{color:var(--ok)}.warn{color:var(--warn)}.fail{color:var(--bad)}
+ #stats{color:var(--dim);margin-top:6px}
+ #status{position:absolute;right:10px;bottom:10px;background:rgba(10,11,14,.72);border-radius:6px;padding:5px 8px;font-size:12px;color:var(--dim)}
+ .chk{display:flex;align-items:center;gap:6px;margin:4px 0;color:var(--ink)}.chk input{margin:0}
+ @media (max-width:760px){#app{grid-template-columns:1fr;grid-template-rows:auto 60vh}#side{max-height:45vh}}
+</style>
+</head>
+<body>
+<div id="app">
+ <aside id="side">
+  <h1>El Mercado <b>asset preview</b></h1>
+  <div class="sub">Inspect textures and models under the game's own lighting and weather before they go into a level.</div>
+
+  <h2>Conditions</h2>
+  <label for="loc">Location look</label><select id="loc"></select>
+  <label for="wx">Weather</label><select id="wx"></select>
+  <label for="sun">Sun height</label><input id="sun" type="range" min="5" max="85" value="45">
+  <label for="sunAz">Sun direction</label><input id="sunAz" type="range" min="0" max="360" value="135">
+  <div class="row"><div><label for="tier">Quality tier</label><select id="tier"><option value="vr">VR (Quest)</option><option value="low">Low</option><option value="medium">Medium</option><option value="high" selected>High</option></select></div>
+   <div><label for="exp">Exposure</label><input id="exp" type="range" min="40" max="180" value="100"></div></div>
+
+  <h2>Asset</h2>
+  <label for="assetId">Manifest ID</label>
+  <div class="row"><input id="assetId" type="search" list="ids" placeholder="e.g. MX-02"><button id="loadId" class="pri" style="flex:0 0 auto">Load</button></div>
+  <datalist id="ids"></datalist>
+  <div id="drop">Drop files here: PNG / JPG / WebP / KTX2 maps (<code>_albedo</code>, <code>_normal</code>, <code>_orm</code>), GLB / glTF models, or an HDR sky.</div>
+  <label for="target">Apply texture to</label>
+  <select id="target"><option value="all">Wall, ground and ball</option><option value="wall">Wall</option><option value="ground">Ground</option><option value="ball">Ball</option></select>
+  <div class="row"><div><label for="tile">Tile size (m)</label><input id="tile" type="range" min="0.5" max="8" step="0.25" value="4"></div>
+   <div><label for="tint">Game tint</label><input id="tint" type="text" value="#ffffff" title="The game multiplies tintable materials by a colour per building"></div></div>
+  <label class="chk"><input id="neutral" type="checkbox"> Use the neutral (tintable) albedo if present</label>
+  <label class="chk"><input id="turn" type="checkbox" checked> Turntable</label>
+  <label class="chk"><input id="wire" type="checkbox"> Wireframe</label>
+  <label class="chk"><input id="human" type="checkbox" checked> 1.75 m person for scale</label>
+  <h2>Spec from the manifest</h2>
+  <div id="spec">Pick an ID or drop a file named after one.</div>
+  <h2>Register</h2>
+  <button id="copyRow" style="width:100%">Copy validation result for the asset register</button>
+ </aside>
+ <main id="view">
+  <div id="hud"><div class="t" id="hudT">No asset loaded</div><div id="checks"></div><div id="stats"></div></div>
+  <div id="status">Loading…</div>
+ </main>
+</div>
+<script type="module" src="./preview.js"></script>
+</body>
+</html>

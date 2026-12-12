@@ -1,0 +1,54 @@
+{
+ "id": "town",
+ "envId": "town",
+ "name": "British town, residential area and park",
+ "manifestPrefix": "TN",
+ "look": {
+  "sky": {
+   "sun": [
+    0.45,
+    0.6,
+    0.5
+   ],
+   "sunI": 2.6,
+   "sunC": 16773340,
+   "zen": [
+    0.2,
+    0.34,
+    0.6
+   ],
+   "hor": [
+    0.76,
+    0.78,
+    0.78
+   ],
+   "gnd": [
+    0.24,
+    0.24,
+    0.22
+   ],
+   "cloud": 0.5,
+   "fog": [
+    0.66,
+    0.69,
+    0.7
+   ],
+   "fogD": 0.0085,
+   "exp": 1.05,
+   "hemi": 0.6,
+   "shadowR": 42
+  },
+  "weather": [
+   "fair",
+   "overcast",
+   "drizzle",
+   "rain",
+   "clear",
+   "mist"
+  ]
+ },
+ "uses": {
+  "materials": {},
+  "models": {}
+ }
+}
