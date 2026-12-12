@@ -34,7 +34,7 @@ artwork (ChatGPT or a person) is the section **Delivery rules**.
 | --- | --- | --- | --- |
 | Albedo | ETC1S, quality 224, mipmaps | sRGB | Smallest files; colour tolerates ETC1S |
 | ORM | ETC1S, quality 192, mipmaps | Linear | Data, low detail |
-| Normal | UASTC + zstd, mipmaps | Linear | ETC1S blocks show on normals |
+| Normal | UASTC (RDO 1.25) + zstd, mipmaps | Linear | ETC1S blocks show on normals |
 
 ## Delivery rules (brief for asset production)
 **Textures (materials, facades, ground)**
