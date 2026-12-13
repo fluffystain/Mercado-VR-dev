@@ -1,0 +1,14 @@
+{
+ "sun": [
+  0.591,
+  0.6817,
+  0.4313
+ ],
+ "elevation_deg": 43.0,
+ "azimuth_deg": 36.1,
+ "sky_mean": 0.3867,
+ "intensity": 1.422,
+ "slug": "kloofendal_43d_clear_puresky",
+ "licence": "CC0 1.0 (public domain)",
+ "source_url": "https://polyhaven.com/a/kloofendal_43d_clear_puresky"
+}

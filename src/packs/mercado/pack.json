@@ -1,0 +1,421 @@
+{
+ "id": "mercado",
+ "envId": "mercado",
+ "name": "Mexican marketplace",
+ "manifestPrefix": "MX",
+ "look": {
+  "sky": {
+   "sun": [
+    -0.62,
+    0.5,
+    0.6
+   ],
+   "sunI": 3.4,
+   "sunC": 16769205,
+   "zen": [
+    0.1,
+    0.25,
+    0.6
+   ],
+   "hor": [
+    0.86,
+    0.72,
+    0.54
+   ],
+   "gnd": [
+    0.3,
+    0.25,
+    0.2
+   ],
+   "cloud": 0.15,
+   "fog": [
+    0.74,
+    0.63,
+    0.5
+   ],
+   "fogD": 0.0062,
+   "exp": 1,
+   "hemi": 0.35,
+   "shadowR": 40
+  },
+  "weather": [
+   "clear",
+   "fair",
+   "overcast",
+   "downpour"
+  ],
+  "cameras": [
+   {
+    "name": "church",
+    "pos": [
+     0,
+     1.62,
+     13
+    ],
+    "yaw": 0,
+    "pitch": 0.05,
+    "note": "Across the fountain to the church"
+   },
+   {
+    "name": "fountain",
+    "pos": [
+     4.2,
+     1.62,
+     5.4
+    ],
+    "yaw": 0.66,
+    "pitch": -0.12,
+    "note": "Fountain and benches up close"
+   },
+   {
+    "name": "fountain_close",
+    "pos": [
+     2.5,
+     2.05,
+     3.0
+    ],
+    "yaw": 0.69,
+    "pitch": -0.32,
+    "note": "Into the fountain bowls (water fit, stone)"
+   },
+   {
+    "name": "stalls",
+    "pos": [
+     -6,
+     1.62,
+     2
+    ],
+    "yaw": 1.1,
+    "pitch": -0.05,
+    "note": "Market stalls and vendors"
+   },
+   {
+    "name": "shade",
+    "pos": [
+     -1.5,
+     1.62,
+     8
+    ],
+    "yaw": 1.0,
+    "pitch": -0.08,
+    "note": "Tree shade with people (shadow detail)"
+   }
+  ]
+ },
+ "uses": {
+  "materials": {
+   "plaster": {
+    "id": "MX-02",
+    "neutral": "MX-02-N",
+    "repeat": [
+     1.5,
+     1.5
+    ],
+    "palette": [
+     {
+      "key": "coral",
+      "id": "MX-02",
+      "name": "Coral pink",
+      "match": [
+       "#d77091",
+       "#b84a6b"
+      ]
+     },
+     {
+      "key": "ochre",
+      "id": "MX-02-OC",
+      "name": "Golden ochre",
+      "match": [
+       "#d9a441",
+       "#f0c75a",
+       "#e2b54e"
+      ],
+      "ownMaps": true,
+      "source": "ChatGPT v1 (delivered as a new wall, so it has its own normal and ORM maps)"
+     },
+     {
+      "key": "terracotta",
+      "id": "MX-02-TC",
+      "name": "Weathered terracotta",
+      "match": [
+       "#c9563e",
+       "#e58a3a"
+      ]
+     },
+     {
+      "key": "turquoise",
+      "id": "MX-02-TQ",
+      "name": "Faded turquoise",
+      "match": [
+       "#3f8f8a",
+       "#8fb6a8"
+      ],
+      "ownMaps": true,
+      "source": "ChatGPT v1 (delivered as a new wall, so it has its own normal and ORM maps)"
+     },
+     {
+      "key": "limestone",
+      "id": "MX-02-LS",
+      "name": "Warm limestone",
+      "match": [
+       "#e9d3a6"
+      ]
+     },
+     {
+      "key": "limewash",
+      "id": "MX-02-LW",
+      "name": "Neutral limewash",
+      "match": [
+       "#ece6d6",
+       "#efe7d6",
+       "#f1e9d6",
+       "#f4f1ea",
+       "#f6f4ee",
+       "#f0ece2"
+      ]
+     }
+    ],
+    "maxDistance": 26,
+    "minShade": 0.62,
+    "hero": {
+     "church": {
+      "id": null,
+      "fallback": "ochre",
+      "note": "Bespoke church plaster from MX-07 when delivered; until then the church uses the ochre palette colour as its own material."
+     }
+    },
+    "modes": {
+     "default": "palette",
+     "tiers": {
+      "low": "neutral"
+     }
+    },
+    "notes": "Hybrid material: regional pre-coloured plaster where a building colour matches the palette, neutral tinted plaster elsewhere (blue and green stucco, dark plinths, painted food counters, listed in exclude). Low tier uses neutral only; VR and Low prefer the 1K builds.",
+    "exclude": [
+     "#c62828",
+     "#1565c0",
+     "#2e7d32"
+    ]
+   },
+   "cobble": {
+    "id": "MX-01",
+    "notes": "Plaza floor. UVs: 1 tile = 2.5 m. Pre-coloured; the floor has no game tint.",
+    "alternate": {
+     "source": "polyhaven",
+     "slug": "cobblestone_floor_001"
+    }
+   },
+   "stone": {
+    "id": "MX-03",
+    "tint": "lightness",
+    "refTint": "#e8dfcc",
+    "notes": "Cornices, sills, columns, church dressings. UVs: 1 tile = 3 m. Pre-coloured cantera: the game cream tints only shade it."
+   },
+   "tarp": {
+    "id": "SH-03",
+    "repeat": [
+     3.9,
+     3.2
+    ],
+    "notes": "Stall canopies and back sheets. Neutral tintable: each stall keeps its tarp colour. Repeat gives a 1 m weave tile on the 3.9 x 3.2 m canopy."
+   }
+  },
+  "models": {
+   "fountain": {
+    "id": "MX-08",
+    "lod1": 14,
+    "lod2": 32,
+    "default": "hybrid",
+    "notes": "MX-08 under review: ?fountain=hybrid (default) | meshy | procedural. Hybrid = the Meshy carved column, bowls and finial (trimmed out of its compact basin) in a procedural moulded octagonal basin at the original 5.12 m footprint and water level. Meshy = the whole model at 2.8 m on a cantera plinth. Water levels measured with tools/models/inspect_mesh.py.",
+    "variants": {
+     "hybrid": {
+      "material": {
+       "type": "triplanar",
+       "ashlar": "MX-03",
+       "plain": "MX-03-P",
+       "scale": 1.8,
+       "plainScale": 1.2,
+       "tint": "#f4efe6",
+       "zone": {
+        "rMin": 1.95,
+        "yMax": 0.7
+       }
+      },
+      "trim": {
+       "rKeep": 1.2,
+       "footR": 0.5,
+       "yMin": 0.4
+      },
+      "basin": {
+       "profile": [
+        [
+         2.6,
+         0
+        ],
+        [
+         2.6,
+         0.08
+        ],
+        [
+         2.5,
+         0.12
+        ],
+        [
+         2.48,
+         0.46
+        ],
+        [
+         2.54,
+         0.5
+        ],
+        [
+         2.6,
+         0.55
+        ],
+        [
+         2.6,
+         0.6
+        ],
+        [
+         2.56,
+         0.63
+        ],
+        [
+         2.12,
+         0.63
+        ],
+        [
+         2.1,
+         0.6
+        ],
+        [
+         2.14,
+         0.56
+        ],
+        [
+         2.14,
+         0.3
+        ],
+        [
+         0.0,
+         0.3
+        ]
+       ]
+      },
+      "water": {
+       "basin": {
+        "y": 0.5,
+        "r": 2.3,
+        "rot": 0
+       },
+       "bowl": {
+        "y": 1.64,
+        "r": 0.71
+       },
+       "upper": {
+        "y": 2.32,
+        "r": 0.35
+       },
+       "sheet": {
+        "top": 1.66,
+        "bottom": 0.5,
+        "rTop": 0.96,
+        "rBottom": 1.06
+       },
+       "upperSheet": {
+        "top": 2.36,
+        "bottom": 1.64,
+        "rTop": 0.41,
+        "rBottom": 0.47
+       },
+       "ring": 1.03,
+       "spray": {
+        "r": 0.96,
+        "y": 1.62,
+        "spread": 0.32
+       }
+      }
+     },
+     "meshy": {
+      "material": {
+       "type": "triplanar",
+       "ashlar": "MX-03",
+       "plain": "MX-03-P",
+       "scale": 1.8,
+       "plainScale": 1.2,
+       "tint": "#f4efe6",
+       "zone": {
+        "rMin": 1.25,
+        "yMax": 0.78
+       }
+      },
+      "plinth": {
+       "apothem": 2.35,
+       "height": 0.17,
+       "chamfer": 0.04
+      },
+      "water": {
+       "basin": {
+        "y": 0.62,
+        "r": 1.43
+       },
+       "bowl": {
+        "y": 1.64,
+        "r": 0.71
+       },
+       "upper": {
+        "y": 2.32,
+        "r": 0.35
+       },
+       "sheet": {
+        "top": 1.66,
+        "bottom": 0.62,
+        "rTop": 0.96,
+        "rBottom": 1.06
+       },
+       "upperSheet": {
+        "top": 2.36,
+        "bottom": 1.64,
+        "rTop": 0.41,
+        "rBottom": 0.47
+       },
+       "ring": 1.03,
+       "spray": {
+        "r": 0.96,
+        "y": 1.62,
+        "spread": 0.32
+       }
+      }
+     }
+    }
+   }
+  },
+  "environment": {
+   "id": "MX-14",
+   "maxCloud": 0.6,
+   "source": "polyhaven",
+   "slug": "kloofendal_43d_clear_puresky",
+   "status": "provisional",
+   "alternates": {
+    "qwantani": {
+     "id": "MX-14-QN",
+     "source": "polyhaven",
+     "slug": "qwantani_noon_puresky",
+     "status": "approved",
+     "sun": [
+      0.521,
+      0.7642,
+      0.3802
+     ],
+     "intensity": 3.431
+    }
+   },
+   "sun": [
+    0.591,
+    0.6817,
+    0.4313
+   ],
+   "intensity": 1.422
+  }
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "sun": [
+  0.521,
+  0.7642,
+  0.3802
+ ],
+ "elevation_deg": 49.8,
+ "azimuth_deg": 36.1,
+ "sky_mean": 0.1603,
+ "intensity": 3.431,
+ "slug": "qwantani_noon_puresky",
+ "licence": "CC0 1.0 (public domain)",
+ "source_url": "https://polyhaven.com/a/qwantani_noon_puresky"
+}
