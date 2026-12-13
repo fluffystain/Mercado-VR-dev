@@ -9,6 +9,7 @@ Recipe kinds (all paths relative to the repo root):
   derive              {"kind":"derive", "id", "base", "colour", "chroma"?}          -> provisional colour variant
   model               {"kind":"model", "id", "source", "spec", "licence"}         -> validated, optimised GLB + LODs (skipped until the source exists)
   dejoint             {"kind":"dejoint", "id", "base_prefix", "mask", "out_prefix"} -> joint-free stone from masonry
+derived            already-committed models (tools/models/derive_props.py); nothing to do here
 Any recipe may add "upscale": "x2" (Real-ESRGAN, seam-safe, cached; Lanczos when PyTorch is missing).
 Materials are built first, then delivered variants, then derived ones (which need the base albedo).
 A delivered variant recipe for an ID replaces its derive recipe."""
@@ -36,8 +37,9 @@ def upscaled(src, r):
     if p.returncode == 0 and p.stdout.strip(): return p.stdout.strip().splitlines()[-1], ['--upscaled-from', src]
     return src, ['--upscale-note', 'AI upscaling not available in this build; Lanczos used (CI builds use Real-ESRGAN)']
 
-for rp, r in sorted(recipes, key=lambda x: order[x[1].get('kind', 'material')]):
+for rp, r in sorted(recipes, key=lambda x: order.get(x[1].get('kind', 'material'), 9)):
     kind = r.get('kind', 'material'); A = lambda k: os.path.join(ROOT, r[k])
+    if kind == 'derived': continue  # provenance only: built and committed by tools/models/derive_props.py
     if kind == 'derive' and r['id'] in delivered: print('== skip', r['id'], '(delivered artwork replaces the derived version)'); continue
     if kind == 'material':
         src = A('source')

@@ -444,6 +444,87 @@
      }
     },
     "notes": "MX-11B woven basket; same."
+   },
+   "bench": {
+    "id": "MX-25",
+    "lod1": 12,
+    "lod2": 28,
+    "materials": {
+     "wood": {
+      "color": "#ffffff",
+      "roughness": 0.82,
+      "variation": 0.001
+     },
+     "metal": {
+      "color": "#ffffff",
+      "roughness": 0.55,
+      "metalness": 0.45,
+      "variation": 0.001
+     }
+    }
+   },
+   "displayMango": {
+    "id": "MX-26",
+    "lod1": 9,
+    "lod2": 22,
+    "materials": {
+     "wood": {
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "variation": 0.001
+     },
+     "fruit": {
+      "color": "#ffffff",
+      "roughness": 0.48,
+      "variation": 0.001
+     }
+    }
+   },
+   "displayWatermelon": {
+    "id": "MX-27",
+    "lod1": 9,
+    "lod2": 22,
+    "materials": {
+     "wood": {
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "variation": 0.001
+     },
+     "fruit": {
+      "color": "#ffffff",
+      "roughness": 0.38,
+      "variation": 0.001
+     }
+    }
+   },
+   "displayCorn": {
+    "id": "MX-28",
+    "lod1": 9,
+    "lod2": 22,
+    "materials": {
+     "wood": {
+      "color": "#ffffff",
+      "roughness": 0.9,
+      "variation": 0.001
+     },
+     "fruit": {
+      "color": "#ffffff",
+      "roughness": 0.6,
+      "variation": 0.001
+     }
+    }
+   },
+   "pigeon": {
+    "id": "MX-29",
+    "lod1": 6,
+    "lod2": 15,
+    "materials": {
+     "feather": {
+      "color": "#ffffff",
+      "roughness": 0.72,
+      "variation": 0.001
+     }
+    }
    }
   },
   "environment": {

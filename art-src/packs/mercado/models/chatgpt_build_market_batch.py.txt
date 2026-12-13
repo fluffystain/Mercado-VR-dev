@@ -1,0 +1,58 @@
+import trimesh as t, numpy as np, pathlib, zipfile
+from trimesh.transformations import rotation_matrix
+P=pathlib.Path('/mnt/data'); s=t.Scene(); rng=np.random.default_rng(42)
+def add(m,n,c,p=(0,0,0),rot=None):
+ m.visual=t.visual.TextureVisuals(material=t.visual.material.PBRMaterial(name=n.split('__')[0],baseColorFactor=c,roughnessFactor=.85)); T=np.eye(4) if rot is None else rot.copy(); T[:3,3]=p; s.add_geometry(m,node_name=n,geom_name=n,transform=T)
+def box(n,c,p,d): add(t.creation.box(d),n,c,p)
+def ell(n,c,p,d,sub=2,rot=None):
+ m=t.creation.icosphere(subdivisions=sub); m.vertices*=np.array(d)/2; add(m,n,c,p,rot)
+def rod(n,c,a,b,r1,r2=None,k=10):
+ a,b=np.array(a),np.array(b); v=b-a; L=np.linalg.norm(v); m=t.creation.cylinder(radius=r1,height=L,sections=k) if r2 is None else t.creation.cone(radius=r1,height=L,sections=k); R=t.geometry.align_vectors([0,0,1],v/L); add(m,n,c,(a+b)/2 if r2 is None else a,R)
+def save(n):
+ global s
+ f=P/(n+'.glb'); f.write_bytes(s.export(file_type='glb')); q=t.load(f,force='scene'); print(f.name, f.stat().st_size, sum(len(m.faces) for m in q.geometry.values()),q.bounds.round(3)); s=t.Scene(); return f
+wood=[125,82,48,255]; metal=[38,45,43,255]; grey=[105,116,129,255]; dark=[48,54,65,255]; pink=[158,85,82,255]
+ell('body__main',grey,(0,.15,0),(.14,.19,.27)); ell('neck__main',[69,100,92,255],(0,.235,.085),(.09,.13,.10)); ell('head__main',[83,91,105,255],(0,.302,.11),(.085,.085,.09)); rod('beak__main',dark,(0,.294,.145),(0,.29,.195),.014,0); ell('cere__main',[190,190,175,255],(0,.302,.151),(.025,.019,.025),1)
+for side in [-1,1]:
+ k='L' if side<0 else 'R'; ell('eye_'+k+'__iris',[207,121,47,255],(side*.04,.313,.126),(.012,.015,.015),1); ell('pupil_'+k+'__main',[15,15,15,255],(side*.045,.313,.127),(.006,.008,.008),1)
+ ell('wing_'+k+'__main',[128,137,146,255],(side*.058,.16,-.025),(.055,.12,.24),2,rotation_matrix(-.22,[1,0,0]));
+ for j in range(2): ell('wingbar_'+k+'__'+str(j),dark,(side*.079,.17-j*.018,-.025-j*.045),(.018,.075,.025),1,rotation_matrix(.45,[1,0,0]))
+ rod('leg_'+k+'__main',pink,(side*.035,.09,0),(side*.035,.014,.015),.006)
+ for j in [-1,0,1]: rod('toe_'+k+'__'+str(j),pink,(side*.035,.008,.015),(side*.035+j*.016,.005,.052),.004)
+for j in range(5): ell('tail__'+str(j),dark,((j-2)*.018,.105,-.15),(.028,.028,.16),1,rotation_matrix(-.18,[1,0,0]))
+files=[save('mx_pigeon_modular_v1')]
+for x in [-.69,.69]:
+ for z in [-.19,.19]:
+  rod('metal__leg'+str(x)+str(z),metal,(x,.035,z),(x,.43,z*.8),.027); box('metal__foot'+str(x)+str(z),metal,(x,.018,z),(.12,.036,.10))
+ rod('metal__back'+str(x),metal,(x,.4,-.18),(x,.86,-.27),.025)
+ for j in range(8):
+  a=j*np.pi/8; b=(j+1)*np.pi/8; rod('metal__arm'+str(x)+str(j),metal,(x,.52+.12*np.sin(a),.02+.20*np.cos(a)),(x,.52+.12*np.sin(b),.02+.20*np.cos(b)),.022)
+for j in range(5): box('wood__seat'+str(j),wood,(0,.45,-.20+j*.10),(1.8,.045,.088))
+for j in range(4): box('wood__back'+str(j),wood,(0,.57+j*.085,-.23-j*.013),(1.8,.068,.035))
+files.append(save('mx_park_bench_v1'))
+def crate(w,d,h):
+ box('wood__base',wood,(0,.015,0),(w,.03,d))
+ for side in [-1,1]:
+  for j in range(2):
+   y=.055+j*.065; box('wood__long'+str(side)+str(j),wood,(0,y,side*(d/2-.012)),(w,.055,.024)); box('wood__short'+str(side)+str(j),wood,(side*(w/2-.012),y,0),(.024,.055,d-.048))
+for kind in ['mango','watermelon','corn']:
+ crate(.55,.38,.14)
+ if kind=='mango':
+  for i in range(4):
+   for j in range(3):
+    p=((i-1.5)*.12,.15,(j-1)*.105); ell('fruit__'+str(i)+str(j),[int(rng.integers(190,245)),int(rng.integers(115,185)),42,255],p,(.105,.12,.09),2,rotation_matrix(float(rng.uniform(-.6,.6)),[0,0,1]))
+ elif kind=='watermelon':
+  for i in range(2):
+   p=((i-.5)*.245,.19,0); m=t.creation.icosphere(subdivisions=3); m.vertices*= [.115,.12,.15]; # assign stripe material via face groups
+   ang=np.arctan2(m.triangles_center[:,0]/.115,m.triangles_center[:,2]/.15); mask=np.sin(ang*9+2*np.sin(m.triangles_center[:,1]*22))>0
+   for j,sel in enumerate([mask,~mask]): add(m.submesh([np.where(sel)[0]],append=True),'rind'+str(j)+'__'+str(i),[[43,91,37,255],[91,135,53,255]][j],p)
+ else:
+  for i in range(5):
+   x=(i-2)*.095; ell('cob__'+str(i),[235,185,56,255],(x,.15,0),(.068,.068,.26),2)
+   for j in range(9):
+    for k in range(8):
+     a=k*np.pi/4; ell('kernel__'+str(i)+'_'+str(j)+'_'+str(k),[245,199,71,255],(x+.031*np.cos(a),.15+.031*np.sin(a),(j-4)*.024),(.018,.018,.025),0)
+   for side in [-1,1]: ell('husk__'+str(i)+str(side),[87,124,43,255],(x+side*.025,.135,-.065),(.025,.055,.17),1)
+ files.append(save('mx_'+kind+'_display_v1'))
+with zipfile.ZipFile(P/'mercado_overnight_assets.zip','w',zipfile.ZIP_DEFLATED) as z:
+ for f in files+[P/'build_market_batch.py']: z.write(f,f.name)

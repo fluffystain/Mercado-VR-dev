@@ -1,0 +1,21 @@
+{
+ "kind": "derived",
+ "id": "MX-29",
+ "title": "Modular pigeon",
+ "source": "art-src/packs/mercado/models/mx_pigeon_v1.glb",
+ "derive": "tools/models/derive_props.py",
+ "licence": {
+  "type": "Generated for this project",
+  "author": "ChatGPT (programmatic geometry)",
+  "tool": "trimesh script, not Meshy",
+  "generated": "2026-12-13",
+  "credit": ""
+ },
+ "provenance": {
+  "generator": "art-src/packs/mercado/models/chatgpt_build_market_batch.py.txt",
+  "delivered_by": "fluffystain",
+  "delivered": "2026-12-13",
+  "file": "mx_pigeon_v1.glb"
+ },
+ "notes": "LODs rebuilt from the source primitives; vertex colours added; no third-party licence."
+}

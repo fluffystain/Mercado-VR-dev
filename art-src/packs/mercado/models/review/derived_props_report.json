@@ -1,0 +1,162 @@
+{
+ "bench": {
+  "source": "mx_park_bench_v1.glb",
+  "source_sha256": "f57be6a4bb09f5aa499605cce2669272a9588e92c5d4e4c1c0803046fef15177",
+  "recipe": "3fb9e6e9261ca2be",
+  "source_triangles": 1036,
+  "source_size_m": [
+   1.8,
+   0.865,
+   0.538
+  ],
+  "base_y": 0.0,
+  "lods": [
+   {
+    "file": "public/assets/packs/mercado/models/mx_park_bench.glb",
+    "triangles": 1036,
+    "bytes": 113960,
+    "draws": 2
+   },
+   {
+    "file": "public/assets/packs/mercado/models/mx_park_bench_lod1.glb",
+    "triangles": 684,
+    "bytes": 75940,
+    "draws": 2
+   },
+   {
+    "file": "public/assets/packs/mercado/models/mx_park_bench_lod2.glb",
+    "triangles": 332,
+    "bytes": 38032,
+    "draws": 2
+   }
+  ]
+ },
+ "mango": {
+  "source": "mx_mango_display_v1.glb",
+  "source_sha256": "be63ae9ea5f6fdaf651cbeeec7cd8c4f3ad144e985e80ce31a66f8e2bea6e872",
+  "recipe": "3fb9e6e9261ca2be",
+  "source_triangles": 3948,
+  "source_size_m": [
+   0.55,
+   0.21,
+   0.38
+  ],
+  "base_y": 0.0,
+  "lods": [
+   {
+    "file": "public/assets/packs/mercado/models/mx_mango_display.glb",
+    "triangles": 2124,
+    "bytes": 231588,
+    "draws": 2
+   },
+   {
+    "file": "public/assets/packs/mercado/models/mx_mango_display_lod1.glb",
+    "triangles": 780,
+    "bytes": 86428,
+    "draws": 2
+   },
+   {
+    "file": "public/assets/packs/mercado/models/mx_mango_display_lod2.glb",
+    "triangles": 300,
+    "bytes": 34584,
+    "draws": 2
+   }
+  ]
+ },
+ "watermelon": {
+  "source": "mx_watermelon_display_v1.glb",
+  "source_sha256": "809cb915d62ddc62e38578f598909c2bd73c75a7a9dd202061570226050f4c65",
+  "recipe": "3fb9e6e9261ca2be",
+  "source_triangles": 2668,
+  "source_size_m": [
+   0.55,
+   0.31,
+   0.38
+  ],
+  "base_y": 0.0,
+  "lods": [
+   {
+    "file": "public/assets/packs/mercado/models/mx_watermelon_display.glb",
+    "triangles": 1692,
+    "bytes": 184844,
+    "draws": 2
+   },
+   {
+    "file": "public/assets/packs/mercado/models/mx_watermelon_display_lod1.glb",
+    "triangles": 864,
+    "bytes": 95456,
+    "draws": 2
+   },
+   {
+    "file": "public/assets/packs/mercado/models/mx_watermelon_display_lod2.glb",
+    "triangles": 260,
+    "bytes": 30200,
+    "draws": 2
+   }
+  ]
+ },
+ "corn": {
+  "source": "mx_corn_display_v1.glb",
+  "source_sha256": "57966faf6b50afef1506f5018131b737d6f7d0c8b307908d2185163e8597b508",
+  "recipe": "3fb9e6e9261ca2be",
+  "source_triangles": 9708,
+  "source_size_m": [
+   0.55,
+   0.189,
+   0.38
+  ],
+  "base_y": 0.0,
+  "lods": [
+   {
+    "file": "public/assets/packs/mercado/models/mx_corn_display.glb",
+    "triangles": 2848,
+    "bytes": 309704,
+    "draws": 2
+   },
+   {
+    "file": "public/assets/packs/mercado/models/mx_corn_display_lod1.glb",
+    "triangles": 788,
+    "bytes": 87220,
+    "draws": 2
+   },
+   {
+    "file": "public/assets/packs/mercado/models/mx_corn_display_lod2.glb",
+    "triangles": 380,
+    "bytes": 43124,
+    "draws": 2
+   }
+  ]
+ },
+ "pigeon": {
+  "source": "mx_pigeon_modular_v1.glb",
+  "source_sha256": "2b9e3a36f1ce1b17703bc98e81ce3cfe5602e41e58016414ecff946e5bb5fd36",
+  "recipe": "3fb9e6e9261ca2be",
+  "source_triangles": 3060,
+  "source_size_m": [
+   0.176,
+   0.343,
+   0.424
+  ],
+  "base_y": 0.001,
+  "lods": [
+   {
+    "file": "public/assets/packs/mercado/models/mx_pigeon.glb",
+    "triangles": 1928,
+    "bytes": 215940,
+    "draws": 8
+   },
+   {
+    "file": "public/assets/packs/mercado/models/mx_pigeon_lod1.glb",
+    "triangles": 918,
+    "bytes": 106808,
+    "draws": 8
+   },
+   {
+    "file": "public/assets/packs/mercado/models/mx_pigeon_lod2.glb",
+    "triangles": 300,
+    "bytes": 39888,
+    "draws": 8
+   }
+  ]
+ }
+}

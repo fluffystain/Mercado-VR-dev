@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "docs/asset-manifest.csv",
- "count": 160,
+ "count": 165,
  "assets": [
   {
    "id": "SH-01",
@@ -388,7 +388,7 @@
    "lod": "Mips; 1K build for Low/VR",
    "source": "AI image",
    "priority": "P1",
-   "prompt": "Flat front-on graphic of a shop sign, orthographic, even lighting, no perspective, invented business name only, no real brands or logos, atlas of twelve British shop fascia name boards in a 4x3 grid on a transparent background, gold or cream serif and sans lettering on dark painted boards, invented names: 'Hartley & Sons Butchers', 'The Corner Café', 'Tech & Mobile', 'Rowan Books', 'Bell Street Bakery', 'Greenway Pharmacy', 'Ashworth Opticians', 'The Red Lion', 'Penny Lane Charity Shop', 'Marlow Estate Agents', 'Fenwick Florist', 'Station News', cinematic stylised realism: realistic materials and light, slightly simplified shapes and surface detail, clean readable silhouettes, gently heightened colour separation, no photographic noise",
+   "prompt": "Flat front-on graphic of a shop sign, orthographic, even lighting, no perspective, invented business name only, no real brands or logos, atlas of twelve British shop fascia name boards in a 4x3 grid on a transparent background, gold or cream serif and sans lettering on dark painted boards, invented names: 'Hartley & Sons Butchers', 'The Corner Caf\u00e9', 'Tech & Mobile', 'Rowan Books', 'Bell Street Bakery', 'Greenway Pharmacy', 'Ashworth Opticians', 'The Red Lion', 'Penny Lane Charity Shop', 'Marlow Estate Agents', 'Fenwick Florist', 'Station News', cinematic stylised realism: realistic materials and light, slightly simplified shapes and surface detail, clean readable silhouettes, gently heightened colour separation, no photographic noise",
    "width": 2048,
    "height": 2048
   },
@@ -1161,7 +1161,7 @@
    "lod": "None",
    "source": "AI image",
    "priority": "P2",
-   "prompt": "Five square location thumbnails in matching style, each a vignette photograph: Mexican market stall, London high street shopfront, English woodland path, Japanese shōtengai arcade, English market cross in a town square, consistent warm grade, no text, cinematic stylised realism: realistic materials and light, slightly simplified shapes and surface detail, clean readable silhouettes, gently heightened colour separation, no photographic noise"
+   "prompt": "Five square location thumbnails in matching style, each a vignette photograph: Mexican market stall, London high street shopfront, English woodland path, Japanese sh\u014dtengai arcade, English market cross in a town square, consistent warm grade, no text, cinematic stylised realism: realistic materials and light, slightly simplified shapes and surface detail, clean readable silhouettes, gently heightened colour separation, no photographic noise"
   },
   {
    "id": "SH-71",
@@ -1520,7 +1520,7 @@
    "lod": "Mips; 1K build for Low/VR",
    "source": "AI image",
    "priority": "P1",
-   "prompt": "Flat front-on graphic of a shop sign, orthographic, even lighting, no perspective, invented business name only, no real brands or logos, atlas of eight hand-painted Mexican market stall signs in a 4x2 grid on a transparent background, bright enamel colours, rotulo popular hand-lettering style, invented names: 'Frutas Doña Lupe', 'Tamales La Abuela', 'Flores del Valle', 'Quesos Oaxaca', 'Aguas Frescas', 'Pan de Pueblo', 'Rebozos Lucha', 'Elotes El Güero', cinematic stylised realism: realistic materials and light, slightly simplified shapes and surface detail, clean readable silhouettes, gently heightened colour separation, no photographic noise",
+   "prompt": "Flat front-on graphic of a shop sign, orthographic, even lighting, no perspective, invented business name only, no real brands or logos, atlas of eight hand-painted Mexican market stall signs in a 4x2 grid on a transparent background, bright enamel colours, rotulo popular hand-lettering style, invented names: 'Frutas Do\u00f1a Lupe', 'Tamales La Abuela', 'Flores del Valle', 'Quesos Oaxaca', 'Aguas Frescas', 'Pan de Pueblo', 'Rebozos Lucha', 'Elotes El G\u00fcero', cinematic stylised realism: realistic materials and light, slightly simplified shapes and surface detail, clean readable silhouettes, gently heightened colour separation, no photographic noise",
    "width": 2048,
    "height": 2048
   },
@@ -1828,7 +1828,7 @@
    "category": "Trim sheet / facade atlas",
    "file": "packs/japan/textures/jp_storefronts_atlas_{albedo,normal,orm}.ktx2",
    "usedBy": "JP",
-   "replaces": "Shōtengai shopfronts",
+   "replaces": "Sh\u014dtengai shopfronts",
    "size": "4096x4096",
    "format": "KTX2 (UASTC normal, ETC1S albedo/ORM)",
    "alpha": "No",
@@ -1852,7 +1852,7 @@
    "lod": "LOD0/1/2",
    "source": "AI reference -> image-to-3D or modeller -> glTF",
    "priority": "P2",
-   "prompt": "Product-style 3D modelling reference: three-quarter view and front view of the same object side by side, plain light grey background, even studio lighting, realistic materials, no text, no branding, one repeating bay of a Japanese shōtengai covered arcade roof: steel trusses, translucent polycarbonate panels, hanging lights and seasonal banner brackets, cinematic stylised realism: realistic materials and light, slightly simplified shapes and surface detail, clean readable silhouettes, gently heightened colour separation, no photographic noise",
+   "prompt": "Product-style 3D modelling reference: three-quarter view and front view of the same object side by side, plain light grey background, even studio lighting, realistic materials, no text, no branding, one repeating bay of a Japanese sh\u014dtengai covered arcade roof: steel trusses, translucent polycarbonate panels, hanging lights and seasonal banner brackets, cinematic stylised realism: realistic materials and light, slightly simplified shapes and surface detail, clean readable silhouettes, gently heightened colour separation, no photographic noise",
    "trisBudget": 3000
   },
   {
@@ -1861,7 +1861,7 @@
    "category": "Signage",
    "file": "packs/japan/textures/sig_jp_shop_signs.ktx2",
    "usedBy": "JP",
-   "replaces": "Shōtengai signs",
+   "replaces": "Sh\u014dtengai signs",
    "size": "2048x2048",
    "format": "KTX2 (RGBA)",
    "alpha": "Yes",
@@ -1895,7 +1895,7 @@
    "category": "Sky and lighting",
    "file": "packs/japan/hdri/sky_golden_hour.hdr",
    "usedBy": "JP",
-   "replaces": "Procedural sky (Shōtengai default)",
+   "replaces": "Procedural sky (Sh\u014dtengai default)",
    "size": "4096x2048",
    "format": "Radiance HDR -> PMREM",
    "alpha": "No",
@@ -2311,7 +2311,7 @@
    "lod": "Mips; 1K build for Low/VR",
    "source": "AI image",
    "priority": "P1",
-   "prompt": "Flat front-on illustrated map board for an English country park called 'Oakwood Country Park', green border, stylised top-down map with a lake, woodland, footpaths in dotted lines, a bandstand, café and car park icons, 'You are here' marker, legend panel on the right, clean heritage-trust illustration style, large readable title, no real organisation logos, cinematic stylised realism: realistic materials and light, slightly simplified shapes and surface detail, clean readable silhouettes, gently heightened colour separation, no photographic noise",
+   "prompt": "Flat front-on illustrated map board for an English country park called 'Oakwood Country Park', green border, stylised top-down map with a lake, woodland, footpaths in dotted lines, a bandstand, caf\u00e9 and car park icons, 'You are here' marker, legend panel on the right, clean heritage-trust illustration style, large readable title, no real organisation logos, cinematic stylised realism: realistic materials and light, slightly simplified shapes and surface detail, clean readable silhouettes, gently heightened colour separation, no photographic noise",
    "width": 2048,
    "height": 1280
   },
@@ -2425,7 +2425,7 @@
    "lod": "LOD0/1/2",
    "source": "AI reference -> image-to-3D or modeller -> glTF",
    "priority": "P2",
-   "prompt": "Product-style 3D modelling reference: three-quarter view and front view of the same object side by side, plain light grey background, even studio lighting, realistic materials, no text, no branding, english country park kit: timber café kiosk with serving hatch, park benches with plaques, dog-waste bin, lakeside railing, rowing boat moored at a small jetty, park entrance sign frame, cinematic stylised realism: realistic materials and light, slightly simplified shapes and surface detail, clean readable silhouettes, gently heightened colour separation, no photographic noise",
+   "prompt": "Product-style 3D modelling reference: three-quarter view and front view of the same object side by side, plain light grey background, even studio lighting, realistic materials, no text, no branding, english country park kit: timber caf\u00e9 kiosk with serving hatch, park benches with plaques, dog-waste bin, lakeside railing, rowing boat moored at a small jetty, park entrance sign frame, cinematic stylised realism: realistic materials and light, slightly simplified shapes and surface detail, clean readable silhouettes, gently heightened colour separation, no photographic noise",
    "trisBudget": 10000
   },
   {
@@ -2660,6 +2660,81 @@
    "prompt": "See docs/briefs/BATCH-03-models.md, MX-11.",
    "trisBudget": 1500,
    "spec": "art-src/packs/mercado/models/mx_produce_basket.spec.json"
+  },
+  {
+   "id": "MX-25",
+   "pack": "mercado",
+   "category": "Prop",
+   "file": "packs/mercado/models/mx_park_bench.glb",
+   "usedBy": "MX",
+   "replaces": "Box benches",
+   "size": "LOD0 1036 / LOD1 684 / LOD2 332 tris",
+   "format": "glTF binary, vertex colours",
+   "alpha": "No",
+   "lod": "LOD0/1/2",
+   "source": "ChatGPT programmatic geometry (not Meshy); LODs by tools/models/derive_props.py",
+   "priority": "P1",
+   "prompt": "Park bench (delivered model; see art-src recipe)."
+  },
+  {
+   "id": "MX-26",
+   "pack": "mercado",
+   "category": "Prop",
+   "file": "packs/mercado/models/mx_mango_display.glb",
+   "usedBy": "MX",
+   "replaces": "Piled mangos",
+   "size": "LOD0 2124 / LOD1 780 / LOD2 300 tris",
+   "format": "glTF binary, vertex colours",
+   "alpha": "No",
+   "lod": "LOD0/1/2",
+   "source": "ChatGPT programmatic geometry (not Meshy); LODs by tools/models/derive_props.py",
+   "priority": "P1",
+   "prompt": "Mango display crate (delivered model; see art-src recipe)."
+  },
+  {
+   "id": "MX-27",
+   "pack": "mercado",
+   "category": "Prop",
+   "file": "packs/mercado/models/mx_watermelon_display.glb",
+   "usedBy": "MX",
+   "replaces": "Sphere watermelons",
+   "size": "LOD0 1692 / LOD1 864 / LOD2 260 tris",
+   "format": "glTF binary, vertex colours",
+   "alpha": "No",
+   "lod": "LOD0/1/2",
+   "source": "ChatGPT programmatic geometry (not Meshy); LODs by tools/models/derive_props.py",
+   "priority": "P1",
+   "prompt": "Watermelon display crate (delivered model; see art-src recipe)."
+  },
+  {
+   "id": "MX-28",
+   "pack": "mercado",
+   "category": "Prop",
+   "file": "packs/mercado/models/mx_corn_display.glb",
+   "usedBy": "MX",
+   "replaces": "Cylinder cobs",
+   "size": "LOD0 2848 / LOD1 788 / LOD2 380 tris",
+   "format": "glTF binary, vertex colours",
+   "alpha": "No",
+   "lod": "LOD0/1/2",
+   "source": "ChatGPT programmatic geometry (not Meshy); LODs by tools/models/derive_props.py",
+   "priority": "P1",
+   "prompt": "Corn display crate (delivered model; see art-src recipe)."
+  },
+  {
+   "id": "MX-29",
+   "pack": "mercado",
+   "category": "Prop",
+   "file": "packs/mercado/models/mx_pigeon.glb",
+   "usedBy": "MX",
+   "replaces": "Procedural pigeons",
+   "size": "LOD0 1928 / LOD1 918 / LOD2 300 tris",
+   "format": "glTF binary, vertex colours",
+   "alpha": "No",
+   "lod": "LOD0/1/2",
+   "source": "ChatGPT programmatic geometry (not Meshy); LODs by tools/models/derive_props.py",
+   "priority": "P1",
+   "prompt": "Modular pigeon (delivered model; see art-src recipe)."
   }
  ]
 }
