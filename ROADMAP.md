@@ -20,3 +20,6 @@ Phase rule: finish the Mexican marketplace pilot before upgrading other environm
 
 11. Stall bodies: GPU-instance or merge the 22 clones (draw calls); SH-11 oak planks on the wood group; extend to other packs' market stalls only after the pilot is approved.
 12. People: real rigged adult NPC meshes (Rocketbox/MakeHuman) are the proper fix for mannequin look; the current pass is only posture/palette variation.
+
+- Seen in play, not yet upgraded: the procedural dog; limes, chillies, tomatoes, herbs and onion displays.
+- Instance the produce crates; add LODs to the shopper pilot.
