@@ -1,6 +1,6 @@
 # Poly Haven approval batches
 
-Generated 2026-12-13T16:47:34Z. Review on the preview's batch page (preview/batches.html): untick or switch candidates, then one button opens the approval issue for the whole batch.
+Generated 2026-12-13T17:01:11Z. Review on the preview's batch page (preview/batches.html): untick or switch candidates, then one button opens the approval issue for the whole batch.
 
 ## Mexican market (3 assets)
 
