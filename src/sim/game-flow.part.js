@@ -32,7 +32,7 @@ function win(){if(ended)return;chime();endGame(false);}
 function policeStop(c){if(player.caught)return;player.caught=true;stats.stops++;c.say(E.cop.stop,true);toast('The '+E.cop.name+' stops you for a few questions…',3500);sting();c.path=null;c.state='watch';c.timer=6;
  setTimeout(()=>{c.say(E.cop.release,true);player.caught=false;c.aw=.15;c.alerted=false;c.walkSpd=1.05;c.patrol();toast('He lets you go, but it counts against your score.',3000);},4500);}
 function pause(){if(!playing)return;$('mapbtn').style.display='none';playing=false;document.body.classList.remove('playing');document.exitPointerLock?.();$('menu').hidden=false;$('playTouch').textContent='RESUME';$('tag').style.display='none';$('buy').style.display='none';$('progbtn').style.display='none';$('endRun').hidden=false;}
-async function start(m){initAudio();if(AC&&AC.state==='suspended')AC.resume();
+async function start(m){initAudio();if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});  // iOS can refuse; the game carries on
  if(mode!=='menu'&&!ended&&m==='touch'){$('menu').hidden=true;$('endRun').hidden=true;playing=true;document.body.classList.add('playing');return;}
  mode=m;beginRun();
  if(m==='cardboard'){const gp=enableGyro();try{await document.documentElement.requestFullscreen?.();}catch(e){}try{await screen.orientation?.lock?.('landscape');}catch(e){}await gp;
@@ -63,6 +63,6 @@ $('envNote').textContent=E.note;
 document.querySelectorAll('[data-env]').forEach(b=>{const on=b.dataset.env===ENV_ID;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on);b.onclick=()=>{if(b.dataset.env===ENV_ID)return;try{localStorage.setItem('mercadoEnv',b.dataset.env);}catch(e){}$('envNote').textContent='Loading '+ENVS[b.dataset.env].name+'…';location.hash=b.dataset.env;location.reload();};});
 try{const sv=localStorage.getItem('mercadoSv');if(sv&&SVNOTE[sv])setSv(sv);const of=localStorage.getItem('mercadoOutfit');if(of==='tourist')document.querySelector('[data-outfit="tourist"]').click();}catch(e){}
 if(navigator.xr&&navigator.xr.isSessionSupported){navigator.xr.isSessionSupported('immersive-vr').then(ok=>{if(ok)$('playXR').hidden=false;}).catch(()=>{});}
-document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else if(audioOn)AC.resume();});
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend().catch(()=>{});else if(audioOn)AC.resume().catch(()=>{});});
 $('end').addEventListener('click',e=>{if(e.target===$('end'))location.reload();});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);if(stereo)stereo.setSize(innerWidth,innerHeight);if(composer){composer.setSize(innerWidth,innerHeight);gradePass.uniforms.res.value.set(innerWidth,innerHeight);}});
