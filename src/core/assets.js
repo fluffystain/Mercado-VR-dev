@@ -125,10 +125,21 @@ export class AssetManager {
     let url = this.files(e).main; if (spec.source === 'polyhaven') url = url.replace(/(\.[a-z0-9]+)$/i, '_ph$1');
     const tex = await this.loadTexture(url, false, { float: true });
     if (!tex) return;
-    const k = spec.intensity || 1, d = tex.image && tex.image.data;
-    if (k !== 1 && d && typeof d.length === 'number') for (let i = 0; i < d.length; i++) if ((i & 3) !== 3) d[i] *= k;   // match the procedural sky's brightness
-    tex.needsUpdate = true;
-    this.env = { spec, tex, pmrem: null, maxCloud: spec.maxCloud ?? 0.6 };
+    const k = spec.intensity || 1, d = tex.image && tex.image.data, cap = spec.clamp ?? 64;
+    let env = tex;
+    if (d && typeof d.length === 'number') {
+      // Scale to the procedural sky's brightness and clamp the sun disc (the directional light carries the sun; an
+      // unclamped disc of 100,000+ makes the pre-filtered map unstable). Then store as half float: 32-bit float
+      // textures cannot be filtered linearly on iOS Safari and some GPUs (no OES_texture_float_linear), which
+      // leaves the image-based light black. Half float is filterable on every WebGL2 device.
+      const half = new Uint16Array(d.length), toH = THREE.DataUtils.toHalfFloat;
+      for (let i = 0; i < d.length; i++) half[i] = toH((i & 3) === 3 ? 1 : Math.min(d[i] * k, cap));
+      env = new THREE.DataTexture(half, tex.image.width, tex.image.height, THREE.RGBAFormat, THREE.HalfFloatType);
+      env.mapping = THREE.EquirectangularReflectionMapping; env.colorSpace = THREE.LinearSRGBColorSpace;
+      env.minFilter = env.magFilter = THREE.LinearFilter; env.generateMipmaps = false; env.flipY = tex.flipY; env.needsUpdate = true;
+      tex.dispose();
+    } else tex.needsUpdate = true;
+    this.env = { spec, tex: env, pmrem: null, maxCloud: spec.maxCloud ?? 0.6 };
     this.info('environment', `${spec.id} ${spec.slug || ''} loaded (x${k}, used while cloud cover <= ${this.env.maxCloud})`);
   }
   /** The HDRI environment for the current cloud cover, or null to use the procedural sky's. */

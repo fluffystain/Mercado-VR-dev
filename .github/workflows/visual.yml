@@ -1,0 +1,53 @@
+# Visual check after each successful Pages deploy: real three.js renders (headless Chrome, SwiftShader) of the
+# BUILT site with the deployed assets (HDR sky, KTX2, models). A visual check, not a performance measurement.
+# Runs outside the Pages queue so deploys are not held up. Results: the visual-review branch (and an artifact).
+name: Visual check
+on:
+  workflow_run:
+    workflows: ['Deploy dev build to Pages']
+    types: [completed]
+permissions: { contents: write, actions: read }
+concurrency: { group: visual, cancel-in-progress: true }
+jobs:
+  visual:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.event.workflow_run.head_sha }}' }
+      - uses: actions/download-artifact@v4
+        with: { name: github-pages, path: /tmp/site, run-id: '${{ github.event.workflow_run.id }}', github-token: '${{ github.token }}' }
+      - name: Built site over the checkout
+        run: |
+          mkdir -p /tmp/site/x && tar -xf /tmp/site/artifact.tar -C /tmp/site/x
+          cp -r /tmp/site/x/public/. public/
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install playwright opencv-python-headless numpy
+      - name: three.js r160 for the renderer
+        run: cd /tmp && npm init -y > /dev/null && npm i three@0.160.0 > /dev/null
+      - name: Renders (Mexican marketplace)
+        env: { THREE_DIR: /tmp/node_modules/three, CHROME: /usr/bin/google-chrome }
+        run: |
+          python tests/render.py --env mercado --cams church,fountain,fountain_close,shade,stalls --wx fair,downpour --gfx original,remastered --out shots --wait 15000
+          python tests/render.py --env mercado --cams church,fountain,shade --wx fair --gfx remastered --sky qwantani --tag qwantani --out shots --wait 15000 || true
+          # MX-08 review: the same viewpoints with each fountain variant (hybrid is the default above)
+          for v in meshy procedural; do python tests/render.py --env mercado --cams church,fountain,fountain_close --wx fair --gfx remastered --extra fountain=$v --tag fountain-$v --out shots --wait 15000 || true; done
+          for e in city woods suburb town; do python tests/render.py --env $e --cams 0,1 --wx fair --gfx original,remastered --out shots --wait 12000 || true; done
+          python tests/contact_sheet.py shots sheets
+      - name: Publish the review images to the visual-review branch (readable without the Actions artifact store)
+        run: |
+          mkdir -p /tmp/rv && cp -r sheets /tmp/rv/ && mkdir -p /tmp/rv/models && cp public/assets/packs/mercado/models/*.glb /tmp/rv/models/ 2>/dev/null || true
+          cp -r /tmp/site/x/review /tmp/rv/ 2>/dev/null || true
+          cd /tmp/rv && git init -q && git checkout -q -b visual-review && git add -A
+          git -c user.name='mercado-visual-check[bot]' -c user.email='mercado-visual-check@users.noreply.github.com' commit -qm "Visual check for ${{ github.event.workflow_run.head_sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" visual-review
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-check
+          path: |
+            sheets
+            shots
+            public/assets/packs/mercado/models
+            /tmp/site/x/review
+          retention-days: 14
