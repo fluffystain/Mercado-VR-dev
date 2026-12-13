@@ -19,7 +19,11 @@ async function getJSON(path) {
   return r.json();
 }
 
+/* what the loader is waiting for, shown by index.html if start-up is slow */
+const step = s => { globalThis.__bootStep = s; };
+
 async function boot() {
+  step('location files');
   const packs = {};
   await Promise.all(PACK_IDS.map(async id => { packs[id] = await getJSON(`src/packs/${id}/pack.json`); }));
 
@@ -44,6 +48,7 @@ async function boot() {
   if (!byEnv[envId]) { try { envId = localStorage.getItem('mercadoEnv') || ''; } catch (e) { envId = ''; } }
   if (!byEnv[envId]) envId = 'mercado';
 
+  step('asset list');
   const assets = new AssetManager({ base: new URL('public/assets/', BASE).href });
   await assets.init(byEnv[envId]);
 
@@ -51,6 +56,7 @@ async function boot() {
   globalThis.__PACKS = packs;
   globalThis.__ASSETS = assets;
 
+  step('game files');
   const files = await getJSON('src/game-files.json');
   const parts = await Promise.all(files.map(async f => {
     const r = await fetch(new URL('src/' + f, BASE));
@@ -59,6 +65,7 @@ async function boot() {
   }));
   const code = parts.join('\n') + '\n//# sourceURL=el-mercado-game.js\n';
   const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+  step('3D engine from cdn.jsdelivr.net');
   await import(url);
 }
 

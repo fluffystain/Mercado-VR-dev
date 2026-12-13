@@ -14,7 +14,19 @@
 - Software-rendered (SwiftShader) checks: fountain variants, overcast sky. Sunny-sky sheets pending (Visual check run).
 - Real device (iPhone / Quest 3): NOT tested. Nothing is validated there.
 
-## Latest task: Mexican market stall presentation (cloth, wood, variation)
+## Latest task: overnight Mexican visual upgrade (tasks 1-5)
+- Deploys of c273a48 and 8dc9940 had FAILED (Pages timeout, ~850 MB site). Fixed: source PNGs are dropped after KTX2
+  encoding; Poly Haven preview candidates only publish when the workflow input `candidates` is ticked (the preview
+  page's `?ph=` candidate view is empty otherwise).
+- Integrated MX-25 bench, MX-26/27/28 mango, watermelon and corn crates, MX-29 animated pigeon (tools/models/
+  derive_props.py). Faded canvas back sheets and canopy creases. iOS refused-audio error box fixed.
+- Branch `npc-pilot` (NOT on main, waiting for the licence decision): MX-30 realistic shopper, Microsoft Rocketbox
+  Male_Adult_02 (MIT, not on the CC0 / CC BY list in CLAUDE.md), idle + walk, sit/head turn/gesture/phone layered on,
+  procedural fallback, original look unchanged, `?people=procedural`. 7,312 tris, 2.5 MB, no LODs.
+- Not done: tree pilot, contact shadows, fountain water. Draw calls about 220 -> 292 (SwiftShader, medium); crates are
+  not instanced. Real devices: NOT tested.
+
+## Previous task: Mexican market stall presentation (cloth, wood, variation)
 - Remastered look only (`?gfx=original` keeps the old canopy and back boxes exactly, via the hidden alt batches): faded canvas colours (tinted toward warm grey), a rougher
   fabric material (roughness .94; the existing procedural weave stays, SH-03 is still undelivered), canopies with sag, pleats and drooping edges (3 variants per stall by position hash),
   back sheets with hanging folds (only toward the vendor, sight-blocking box and collision unchanged), awnings keep their stripes but dulled. All cloth merged into one mesh per material.

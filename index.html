@@ -88,7 +88,7 @@ h1{font:clamp(54px,16vw,104px)/.88 Anton,Impact,sans-serif;color:#fff;margin:4px
 </head>
 <body>
 <div id="loading"><div class="lt">EL MERCADO</div><div id="loadBar"><div id="loadF"></div></div><div id="loadTxt">Loading the 3D engine…</div></div>
-<script>setTimeout(function(){if(!window.__mercadoReady){var t=document.getElementById('loadTxt');if(t&&/engine/.test(t.textContent))t.textContent='Still loading the 3D engine… if this never finishes, the network blocked it.';}},15000);</script>
+<script>setTimeout(function(){if(!window.__mercadoReady){var t=document.getElementById('loadTxt');if(t&&/engine/.test(t.textContent))t.textContent='Still loading. Waiting for: '+(window.__bootStep||'the loader script')+'. If this never finishes, the network blocked it.';}},15000);</script>
 <div id="game"></div>
 <div id="touch"></div>
 <div id="vig"></div>
