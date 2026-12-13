@@ -1,6 +1,6 @@
 # Poly Haven coverage of the asset manifest
 
-Generated 2026-12-13T11:27:49Z by tools/polyhaven/ph.py.
+Generated 2026-12-13T11:38:58Z by tools/polyhaven/ph.py.
 
 | | Entries |
 | --- | --- |

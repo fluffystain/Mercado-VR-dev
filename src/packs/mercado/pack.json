@@ -145,7 +145,7 @@
     "notes": "Plaza floor. UVs: 1 tile = 2.5 m. Pre-coloured; the floor has no game tint.",
     "alternate": {
      "source": "polyhaven",
-     "slug": "pavement_05"
+     "slug": "cobblestone_floor_001"
     }
    },
    "stone": {
