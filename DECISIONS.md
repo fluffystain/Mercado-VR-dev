@@ -1,0 +1,20 @@
+# DECISIONS (append only, one line each: decision, reason)
+
+- Dev repo separate from live game; live never touched. (Safety.)
+- Fragment-concat build-free architecture (`src/boot.js`). (Gameplay parity with live v6; tests prove parity.)
+- Hybrid materials: bespoke ChatGPT plaster + Poly Haven where it fits; MX-01 basalt cobble default, Poly Haven
+  `cobblestone_floor_001` alternate. (User-approved.)
+- Original/remastered toggle keeps procedural geometry in a hidden alt root so "original" is exact. (Comparison.)
+- Lighting: Kloofendal HDR default, Qwantani Noon alternate (`?sky=qwantani`); HDR stored as half-float, sun
+  disc clamped. (iOS float-filter support; black-render fix.)
+- Fountain MX-08: three variants, default = hybrid (procedural octagonal basin at original footprint + Meshy
+  carved column/bowls/finial, MX-03 on basin, MX-03-P on carvings). The Meshy-only model is 3.31 m wide at 2.8 m
+  tall (spec basin 5.1 m); accepted explicitly via recipe `accept`, never silently distorted. USER DECISION PENDING
+  on hybrid vs meshy vs procedural. Meshy CC BY 4.0 credit recorded.
+- Model licences: public game serves GLBs, so CC0/CC BY only; Fab/CGTrader/TurboSquid excluded. (docs/research/MODEL_SOURCES.md)
+- Birds: vinish.dev Pigeon (CC BY, animated, 46k tris) is the best candidate to replace procedural birds; Mint
+  City Pigeon (CC0) is static. Needs LOD/decimation before use.
+- Meshy only for bespoke models not sourceable elsewhere; free plan has no API; Pro ($20/mo) needed for API. No
+  spend without approval.
+- NPCs: Rocketbox (MIT) / MakeHuman (CC0 output) recommended, Mixamo animations baked into own clips. (docs/research/NPC_AND_MESHY.md)
+- Heavy processing in CI (`pages.yml`, `visual.yml` separate so renders never block deploys).
