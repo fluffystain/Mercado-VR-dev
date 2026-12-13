@@ -62,7 +62,7 @@ jobs:
       - name: Site
         run: |
           mkdir -p _site
-          cp -r index.html src public preview data _site/
+          cp -r index.html src public preview data vendor _site/
           [ -d sourcing ] && cp -r sourcing _site/ || true
           touch _site/.nojekyll
           du -sh _site; find _site -type f -size +8M -exec du -h {} + | sort -rh | head -15

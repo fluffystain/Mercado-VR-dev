@@ -65,7 +65,7 @@ async function boot() {
   }));
   const code = parts.join('\n') + '\n//# sourceURL=el-mercado-game.js\n';
   const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
-  step('3D engine from cdn.jsdelivr.net');
+  step('game modules');
   await import(url);
 }
 

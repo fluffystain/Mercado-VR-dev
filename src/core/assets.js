@@ -16,10 +16,10 @@
 import * as THREE from 'three';
 import { LOOK_MODES, makeResolver, patchBakeable, snapshot, restore, albedoFor, toLinear, luminance } from './hybrid.js';
 
-const CDN_ADDONS = 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/';
+const LOCAL_ADDONS = new URL('../../vendor/three/addons/', import.meta.url).href;
 function addonURL(path) {
   try { if (import.meta.resolve) return import.meta.resolve('three/addons/' + path); } catch (e) { /* fall through */ }
-  return CDN_ADDONS + path;
+  return LOCAL_ADDONS + path;
 }
 
 export class AssetManager {

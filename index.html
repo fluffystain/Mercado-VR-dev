@@ -84,11 +84,12 @@ h1{font:clamp(54px,16vw,104px)/.88 Anton,Impact,sans-serif;color:#fff;margin:4px
 }
 @media (orientation:landscape) and (max-height:520px){.card{width:min(780px,100%)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}h1{font-size:58px}#mapW{width:110px}#map{width:110px;height:110px}}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<!-- three.js r160 is hosted with the game (vendor/three): no outside server is needed to start -->
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
 <body>
 <div id="loading"><div class="lt">EL MERCADO</div><div id="loadBar"><div id="loadF"></div></div><div id="loadTxt">Loading the 3D engine…</div></div>
-<script>setTimeout(function(){if(!window.__mercadoReady){var t=document.getElementById('loadTxt');if(t&&/engine/.test(t.textContent))t.textContent='Still loading. Waiting for: '+(window.__bootStep||'the loader script')+'. If this never finishes, the network blocked it.';}},15000);</script>
+<script>setTimeout(function(){if(!window.__mercadoReady){var t=document.getElementById('loadTxt');if(t&&/engine/.test(t.textContent)){var got=performance.getEntriesByType('resource').map(function(e){return e.name.split('?')[0]}),miss=['src/boot.js','src/core/look.js','src/core/assets.js','src/core/hybrid.js','vendor/three/three.module.js'].filter(function(n){return!got.some(function(g){return g.slice(-n.length)===n})});t.textContent='Still loading. Waiting for: '+(window.__bootStep||miss.join(', ')||'the loader script')+'. If this never finishes, reload the page.';}}},15000);</script>
 <div id="game"></div>
 <div id="touch"></div>
 <div id="vig"></div>

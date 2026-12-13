@@ -22,6 +22,9 @@ def make_route(target):
             p = os.path.join(THREE, rel)
             if os.path.isfile(p): return await r.fulfill(path=p, content_type=CT.get(os.path.splitext(p)[1], 'application/octet-stream'))
             return await r.fulfill(status=404, body='')
+        if '/vendor/three/' in u:   # the real library hosted with the game (the base route would serve the test mock)
+            p = os.path.join(ROOT, u.split('example.test/', 1)[1])
+            if os.path.isfile(p): return await r.fulfill(path=p, content_type=CT.get(os.path.splitext(p)[1], 'application/octet-stream'))
         if 'fonts.googleapis' in u or 'fonts.gstatic' in u: return await r.fulfill(status=200, body='', content_type='text/css')
         return await base(r)
     return route

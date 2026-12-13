@@ -37,7 +37,7 @@ def serve_factory(find=READY, repl=READY, three_name='three_real.js', target=Non
     async def route(r):
         u = r.request.url
         if 'three.module.js' in u: return await r.fulfill(body=three, content_type='application/javascript')
-        if 'jsdelivr' in u: return await r.fulfill(body=addon, content_type='application/javascript')
+        if 'jsdelivr' in u or '/vendor/three/addons/' in u: return await r.fulfill(body=addon, content_type='application/javascript')
         if 'example.test' not in u: return await r.abort()
         path = u.split('example.test/', 1)[1].split('#')[0].split('?')[0] or 'index.html'
         if target == 'live':

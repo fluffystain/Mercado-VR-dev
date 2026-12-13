@@ -26,6 +26,8 @@
   Female police keep the procedural figure (no suitable uniform). Repeats: about 3 characters share a person.
   SwiftShader, medium, surveillance run: about 458 draw calls and 2.4M triangles (292 and 1.35M before), measured
   before the far-detail distance was tightened. Real-device frame rate NOT tested.
+- Stuck start on the user's iPhone (normal Safari, loader script never ran): three.js r160 is now hosted in vendor/three
+  (no jsdelivr), and the slow-start message names missing files. Cause not confirmed; a private tab had worked.
 - Not done: tree pilot, contact shadows, fountain water. Draw calls about 220 -> 292 (SwiftShader, medium); crates are
   not instanced. Real devices: NOT tested.
 
