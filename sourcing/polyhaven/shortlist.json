@@ -37,7 +37,8 @@
     ],
     "url": "https://polyhaven.com/a/multicolored_pebble_floor",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/multicolored_pebble_floor.png"
+    "thumb": "sourcing/polyhaven/thumbs/multicolored_pebble_floor.png",
+    "noun_match": true
    },
    {
     "slug": "cobblestone_floor_001",
@@ -74,7 +75,8 @@
     ],
     "url": "https://polyhaven.com/a/cobblestone_floor_001",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/cobblestone_floor_001.png"
+    "thumb": "sourcing/polyhaven/thumbs/cobblestone_floor_001.png",
+    "noun_match": true
    },
    {
     "slug": "stone_floor",
@@ -116,7 +118,8 @@
     ],
     "url": "https://polyhaven.com/a/stone_floor",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/stone_floor.png"
+    "thumb": "sourcing/polyhaven/thumbs/stone_floor.png",
+    "noun_match": true
    },
    {
     "slug": "pavement_05",
@@ -158,7 +161,8 @@
     ],
     "url": "https://polyhaven.com/a/pavement_05",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/pavement_05.png"
+    "thumb": "sourcing/polyhaven/thumbs/pavement_05.png",
+    "noun_match": true
    },
    {
     "slug": "dry_river_pebbles",
@@ -195,7 +199,8 @@
     ],
     "url": "https://polyhaven.com/a/dry_river_pebbles",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/dry_river_pebbles.png"
+    "thumb": "sourcing/polyhaven/thumbs/dry_river_pebbles.png",
+    "noun_match": false
    },
    {
     "slug": "stone_pathway_02",
@@ -235,7 +240,8 @@
     ],
     "url": "https://polyhaven.com/a/stone_pathway_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/stone_pathway_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/stone_pathway_02.png",
+    "noun_match": true
    }
   ],
   "fit": "possible"
@@ -275,7 +281,8 @@
     ],
     "url": "https://polyhaven.com/a/kloofendal_43d_clear_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/kloofendal_43d_clear_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/kloofendal_43d_clear_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "pizzo_pernice_puresky",
@@ -307,7 +314,8 @@
     ],
     "url": "https://polyhaven.com/a/pizzo_pernice_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/pizzo_pernice_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/pizzo_pernice_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "qwantani_noon_puresky",
@@ -339,7 +347,8 @@
     ],
     "url": "https://polyhaven.com/a/qwantani_noon_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/qwantani_noon_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/qwantani_noon_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "sunflowers_puresky",
@@ -371,7 +380,8 @@
     ],
     "url": "https://polyhaven.com/a/sunflowers_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/sunflowers_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/sunflowers_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "qwantani_mid_morning_puresky",
@@ -403,7 +413,8 @@
     ],
     "url": "https://polyhaven.com/a/qwantani_mid_morning_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/qwantani_mid_morning_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/qwantani_mid_morning_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "kloppenheim_03_puresky",
@@ -435,7 +446,8 @@
     ],
     "url": "https://polyhaven.com/a/kloppenheim_03_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/kloppenheim_03_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/kloppenheim_03_puresky.png",
+    "noun_match": true
    }
   ],
   "fit": "strong"
@@ -482,7 +494,8 @@
     ],
     "url": "https://polyhaven.com/a/fabric_pattern_05",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/fabric_pattern_05.png"
+    "thumb": "sourcing/polyhaven/thumbs/fabric_pattern_05.png",
+    "noun_match": true
    },
    {
     "slug": "fabric_pattern_07",
@@ -516,7 +529,8 @@
     ],
     "url": "https://polyhaven.com/a/fabric_pattern_07",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/fabric_pattern_07.png"
+    "thumb": "sourcing/polyhaven/thumbs/fabric_pattern_07.png",
+    "noun_match": true
    },
    {
     "slug": "floral_jacquard",
@@ -555,7 +569,8 @@
     ],
     "url": "https://polyhaven.com/a/floral_jacquard",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/floral_jacquard.png"
+    "thumb": "sourcing/polyhaven/thumbs/floral_jacquard.png",
+    "noun_match": true
    },
    {
     "slug": "poly_wool_herringbone",
@@ -591,7 +606,8 @@
     ],
     "url": "https://polyhaven.com/a/poly_wool_herringbone",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/poly_wool_herringbone.png"
+    "thumb": "sourcing/polyhaven/thumbs/poly_wool_herringbone.png",
+    "noun_match": true
    },
    {
     "slug": "stretch_poplin",
@@ -629,7 +645,8 @@
     ],
     "url": "https://polyhaven.com/a/stretch_poplin",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/stretch_poplin.png"
+    "thumb": "sourcing/polyhaven/thumbs/stretch_poplin.png",
+    "noun_match": true
    },
    {
     "slug": "rough_linen",
@@ -666,7 +683,8 @@
     ],
     "url": "https://polyhaven.com/a/rough_linen",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/rough_linen.png"
+    "thumb": "sourcing/polyhaven/thumbs/rough_linen.png",
+    "noun_match": true
    }
   ],
   "fit": "possible"
@@ -711,7 +729,8 @@
     ],
     "url": "https://polyhaven.com/a/corrugated_iron_03",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/corrugated_iron_03.png"
+    "thumb": "sourcing/polyhaven/thumbs/corrugated_iron_03.png",
+    "noun_match": true
    },
    {
     "slug": "corrugated_iron_02",
@@ -752,7 +771,8 @@
     ],
     "url": "https://polyhaven.com/a/corrugated_iron_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/corrugated_iron_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/corrugated_iron_02.png",
+    "noun_match": true
    },
    {
     "slug": "corrugated_iron",
@@ -794,7 +814,8 @@
     ],
     "url": "https://polyhaven.com/a/corrugated_iron",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/corrugated_iron.png"
+    "thumb": "sourcing/polyhaven/thumbs/corrugated_iron.png",
+    "noun_match": true
    },
    {
     "slug": "factory_wall",
@@ -829,7 +850,8 @@
     ],
     "url": "https://polyhaven.com/a/factory_wall",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/factory_wall.png"
+    "thumb": "sourcing/polyhaven/thumbs/factory_wall.png",
+    "noun_match": true
    },
    {
     "slug": "rusty_corrugated_iron",
@@ -868,7 +890,8 @@
     ],
     "url": "https://polyhaven.com/a/rusty_corrugated_iron",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/rusty_corrugated_iron.png"
+    "thumb": "sourcing/polyhaven/thumbs/rusty_corrugated_iron.png",
+    "noun_match": true
    },
    {
     "slug": "box_profile_metal_sheet",
@@ -907,7 +930,8 @@
     ],
     "url": "https://polyhaven.com/a/box_profile_metal_sheet",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/box_profile_metal_sheet.png"
+    "thumb": "sourcing/polyhaven/thumbs/box_profile_metal_sheet.png",
+    "noun_match": true
    }
   ],
   "fit": "strong"
@@ -955,7 +979,8 @@
     ],
     "url": "https://polyhaven.com/a/square_tiles_03",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/square_tiles_03.png"
+    "thumb": "sourcing/polyhaven/thumbs/square_tiles_03.png",
+    "noun_match": true
    },
    {
     "slug": "patterned_paving_02",
@@ -992,7 +1017,8 @@
     ],
     "url": "https://polyhaven.com/a/patterned_paving_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/patterned_paving_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/patterned_paving_02.png",
+    "noun_match": true
    },
    {
     "slug": "rectangular_paving",
@@ -1030,7 +1056,8 @@
     ],
     "url": "https://polyhaven.com/a/rectangular_paving",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/rectangular_paving.png"
+    "thumb": "sourcing/polyhaven/thumbs/rectangular_paving.png",
+    "noun_match": true
    },
    {
     "slug": "stone_pavers",
@@ -1068,7 +1095,8 @@
     ],
     "url": "https://polyhaven.com/a/stone_pavers",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/stone_pavers.png"
+    "thumb": "sourcing/polyhaven/thumbs/stone_pavers.png",
+    "noun_match": true
    },
    {
     "slug": "pavement_05",
@@ -1110,7 +1138,8 @@
     ],
     "url": "https://polyhaven.com/a/pavement_05",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/pavement_05.png"
+    "thumb": "sourcing/polyhaven/thumbs/pavement_05.png",
+    "noun_match": true
    },
    {
     "slug": "pavement_01",
@@ -1148,7 +1177,8 @@
     ],
     "url": "https://polyhaven.com/a/pavement_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/pavement_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/pavement_01.png",
+    "noun_match": true
    }
   ],
   "fit": "strong"
@@ -1195,7 +1225,8 @@
     ],
     "url": "https://polyhaven.com/a/asphalt_03",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/asphalt_03.png"
+    "thumb": "sourcing/polyhaven/thumbs/asphalt_03.png",
+    "noun_match": true
    },
    {
     "slug": "asphalt_04",
@@ -1232,7 +1263,8 @@
     ],
     "url": "https://polyhaven.com/a/asphalt_04",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/asphalt_04.png"
+    "thumb": "sourcing/polyhaven/thumbs/asphalt_04.png",
+    "noun_match": true
    },
    {
     "slug": "asphalt_02",
@@ -1274,7 +1306,8 @@
     ],
     "url": "https://polyhaven.com/a/asphalt_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/asphalt_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/asphalt_02.png",
+    "noun_match": true
    },
    {
     "slug": "asphalt_05",
@@ -1309,7 +1342,8 @@
     ],
     "url": "https://polyhaven.com/a/asphalt_05",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/asphalt_05.png"
+    "thumb": "sourcing/polyhaven/thumbs/asphalt_05.png",
+    "noun_match": true
    },
    {
     "slug": "aerial_asphalt_01",
@@ -1343,7 +1377,8 @@
     ],
     "url": "https://polyhaven.com/a/aerial_asphalt_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/aerial_asphalt_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/aerial_asphalt_01.png",
+    "noun_match": true
    },
    {
     "slug": "asphalt_06",
@@ -1380,7 +1415,8 @@
     ],
     "url": "https://polyhaven.com/a/asphalt_06",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/asphalt_06.png"
+    "thumb": "sourcing/polyhaven/thumbs/asphalt_06.png",
+    "noun_match": true
    }
   ],
   "fit": "strong"
@@ -1429,7 +1465,8 @@
     ],
     "url": "https://polyhaven.com/a/red_slate_roof_tiles_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/red_slate_roof_tiles_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/red_slate_roof_tiles_01.png",
+    "noun_match": true
    },
    {
     "slug": "roof_slates_03",
@@ -1469,7 +1506,8 @@
     ],
     "url": "https://polyhaven.com/a/roof_slates_03",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/roof_slates_03.png"
+    "thumb": "sourcing/polyhaven/thumbs/roof_slates_03.png",
+    "noun_match": true
    },
    {
     "slug": "roof_slates_02",
@@ -1509,7 +1547,8 @@
     ],
     "url": "https://polyhaven.com/a/roof_slates_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/roof_slates_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/roof_slates_02.png",
+    "noun_match": true
    },
    {
     "slug": "grey_roof_01",
@@ -1548,7 +1587,8 @@
     ],
     "url": "https://polyhaven.com/a/grey_roof_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/grey_roof_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/grey_roof_01.png",
+    "noun_match": true
    },
    {
     "slug": "grey_roof_tiles_02",
@@ -1589,7 +1629,8 @@
     ],
     "url": "https://polyhaven.com/a/grey_roof_tiles_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/grey_roof_tiles_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/grey_roof_tiles_02.png",
+    "noun_match": true
    },
    {
     "slug": "roof_tiles_14",
@@ -1624,7 +1665,8 @@
     ],
     "url": "https://polyhaven.com/a/roof_tiles_14",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/roof_tiles_14.png"
+    "thumb": "sourcing/polyhaven/thumbs/roof_tiles_14.png",
+    "noun_match": true
    }
   ],
   "fit": "strong"
@@ -1672,7 +1714,8 @@
     ],
     "url": "https://polyhaven.com/a/forest_leaves_04",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/forest_leaves_04.png"
+    "thumb": "sourcing/polyhaven/thumbs/forest_leaves_04.png",
+    "noun_match": true
    },
    {
     "slug": "forest_leaves_03",
@@ -1713,7 +1756,8 @@
     ],
     "url": "https://polyhaven.com/a/forest_leaves_03",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/forest_leaves_03.png"
+    "thumb": "sourcing/polyhaven/thumbs/forest_leaves_03.png",
+    "noun_match": true
    },
    {
     "slug": "forest_floor",
@@ -1753,7 +1797,8 @@
     ],
     "url": "https://polyhaven.com/a/forest_floor",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/forest_floor.png"
+    "thumb": "sourcing/polyhaven/thumbs/forest_floor.png",
+    "noun_match": true
    },
    {
     "slug": "leaves_forest_ground",
@@ -1792,7 +1837,8 @@
     ],
     "url": "https://polyhaven.com/a/leaves_forest_ground",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/leaves_forest_ground.png"
+    "thumb": "sourcing/polyhaven/thumbs/leaves_forest_ground.png",
+    "noun_match": true
    },
    {
     "slug": "forrest_ground_01",
@@ -1832,7 +1878,8 @@
     ],
     "url": "https://polyhaven.com/a/forrest_ground_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/forrest_ground_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/forrest_ground_01.png",
+    "noun_match": true
    },
    {
     "slug": "forest_ground_06",
@@ -1873,7 +1920,8 @@
     ],
     "url": "https://polyhaven.com/a/forest_ground_06",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/forest_ground_06.png"
+    "thumb": "sourcing/polyhaven/thumbs/forest_ground_06.png",
+    "noun_match": true
    }
   ],
   "fit": "strong"
@@ -1917,7 +1965,8 @@
     ],
     "url": "https://polyhaven.com/a/grass_path_3",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/grass_path_3.png"
+    "thumb": "sourcing/polyhaven/thumbs/grass_path_3.png",
+    "noun_match": true
    },
    {
     "slug": "stony_dirt_path",
@@ -1958,7 +2007,8 @@
     ],
     "url": "https://polyhaven.com/a/stony_dirt_path",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/stony_dirt_path.png"
+    "thumb": "sourcing/polyhaven/thumbs/stony_dirt_path.png",
+    "noun_match": true
    },
    {
     "slug": "grass_path_2",
@@ -1994,7 +2044,8 @@
     ],
     "url": "https://polyhaven.com/a/grass_path_2",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/grass_path_2.png"
+    "thumb": "sourcing/polyhaven/thumbs/grass_path_2.png",
+    "noun_match": true
    },
    {
     "slug": "red_dirt_mud_01",
@@ -2030,7 +2081,8 @@
     ],
     "url": "https://polyhaven.com/a/red_dirt_mud_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/red_dirt_mud_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/red_dirt_mud_01.png",
+    "noun_match": true
    },
    {
     "slug": "rocky_trail_02",
@@ -2072,7 +2124,8 @@
     ],
     "url": "https://polyhaven.com/a/rocky_trail_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/rocky_trail_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/rocky_trail_02.png",
+    "noun_match": true
    },
    {
     "slug": "rock_path",
@@ -2112,7 +2165,8 @@
     ],
     "url": "https://polyhaven.com/a/rock_path",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/rock_path.png"
+    "thumb": "sourcing/polyhaven/thumbs/rock_path.png",
+    "noun_match": true
    }
   ],
   "fit": "possible"
@@ -2160,7 +2214,8 @@
     ],
     "url": "https://polyhaven.com/a/jolcham_oak_bark_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/jolcham_oak_bark_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/jolcham_oak_bark_01.png",
+    "noun_match": true
    },
    {
     "slug": "bark_brown_02",
@@ -2195,7 +2250,8 @@
     ],
     "url": "https://polyhaven.com/a/bark_brown_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/bark_brown_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/bark_brown_02.png",
+    "noun_match": true
    },
    {
     "slug": "bark_brown_01",
@@ -2231,7 +2287,8 @@
     ],
     "url": "https://polyhaven.com/a/bark_brown_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/bark_brown_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/bark_brown_01.png",
+    "noun_match": true
    },
    {
     "slug": "metasequoia_bark",
@@ -2269,7 +2326,8 @@
     ],
     "url": "https://polyhaven.com/a/metasequoia_bark",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/metasequoia_bark.png"
+    "thumb": "sourcing/polyhaven/thumbs/metasequoia_bark.png",
+    "noun_match": true
    },
    {
     "slug": "tree_bark_03",
@@ -2302,7 +2360,8 @@
     ],
     "url": "https://polyhaven.com/a/tree_bark_03",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/tree_bark_03.png"
+    "thumb": "sourcing/polyhaven/thumbs/tree_bark_03.png",
+    "noun_match": true
    },
    {
     "slug": "sakura_bark",
@@ -2343,7 +2402,8 @@
     ],
     "url": "https://polyhaven.com/a/sakura_bark",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/sakura_bark.png"
+    "thumb": "sourcing/polyhaven/thumbs/sakura_bark.png",
+    "noun_match": true
    }
   ],
   "fit": "strong"
@@ -2387,7 +2447,8 @@
     ],
     "url": "https://polyhaven.com/a/oak_wood_planks",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/oak_wood_planks.png"
+    "thumb": "sourcing/polyhaven/thumbs/oak_wood_planks.png",
+    "noun_match": true
    },
    {
     "slug": "wooden_floor_02",
@@ -2428,7 +2489,8 @@
     ],
     "url": "https://polyhaven.com/a/wooden_floor_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/wooden_floor_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/wooden_floor_02.png",
+    "noun_match": true
    },
    {
     "slug": "japanese_cedar_planks",
@@ -2467,7 +2529,8 @@
     ],
     "url": "https://polyhaven.com/a/japanese_cedar_planks",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/japanese_cedar_planks.png"
+    "thumb": "sourcing/polyhaven/thumbs/japanese_cedar_planks.png",
+    "noun_match": true
    },
    {
     "slug": "stair_planks",
@@ -2505,7 +2568,8 @@
     ],
     "url": "https://polyhaven.com/a/stair_planks",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/stair_planks.png"
+    "thumb": "sourcing/polyhaven/thumbs/stair_planks.png",
+    "noun_match": true
    },
    {
     "slug": "wood_planks",
@@ -2546,7 +2610,8 @@
     ],
     "url": "https://polyhaven.com/a/wood_planks",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/wood_planks.png"
+    "thumb": "sourcing/polyhaven/thumbs/wood_planks.png",
+    "noun_match": true
    },
    {
     "slug": "weathered_peeling_timber",
@@ -2586,7 +2651,8 @@
     ],
     "url": "https://polyhaven.com/a/weathered_peeling_timber",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/weathered_peeling_timber.png"
+    "thumb": "sourcing/polyhaven/thumbs/weathered_peeling_timber.png",
+    "noun_match": true
    }
   ],
   "fit": "strong"
@@ -2626,7 +2692,8 @@
     ],
     "url": "https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/kloofendal_38d_partly_cloudy_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/kloofendal_38d_partly_cloudy_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "kloofendal_48d_partly_cloudy_puresky",
@@ -2658,7 +2725,8 @@
     ],
     "url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/kloofendal_48d_partly_cloudy_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/kloofendal_48d_partly_cloudy_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "wasteland_clouds_puresky",
@@ -2690,7 +2758,8 @@
     ],
     "url": "https://polyhaven.com/a/wasteland_clouds_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/wasteland_clouds_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/wasteland_clouds_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "kloppenheim_03_puresky",
@@ -2722,7 +2791,8 @@
     ],
     "url": "https://polyhaven.com/a/kloppenheim_03_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/kloppenheim_03_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/kloppenheim_03_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "sunflowers_puresky",
@@ -2754,7 +2824,8 @@
     ],
     "url": "https://polyhaven.com/a/sunflowers_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/sunflowers_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/sunflowers_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "hilly_terrain_01_puresky",
@@ -2786,7 +2857,8 @@
     ],
     "url": "https://polyhaven.com/a/hilly_terrain_01_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/hilly_terrain_01_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/hilly_terrain_01_puresky.png",
+    "noun_match": true
    }
   ],
   "fit": "strong"
@@ -2826,7 +2898,8 @@
     ],
     "url": "https://polyhaven.com/a/overcast_soil_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/overcast_soil_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/overcast_soil_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "kloofendal_overcast_puresky",
@@ -2857,7 +2930,8 @@
     ],
     "url": "https://polyhaven.com/a/kloofendal_overcast_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/kloofendal_overcast_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/kloofendal_overcast_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "kloppenheim_01_puresky",
@@ -2889,7 +2963,8 @@
     ],
     "url": "https://polyhaven.com/a/kloppenheim_01_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/kloppenheim_01_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/kloppenheim_01_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "kloppenheim_07_puresky",
@@ -2922,7 +2997,8 @@
     ],
     "url": "https://polyhaven.com/a/kloppenheim_07_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/kloppenheim_07_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/kloppenheim_07_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "snow_field_2_puresky",
@@ -2954,7 +3030,8 @@
     ],
     "url": "https://polyhaven.com/a/snow_field_2_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/snow_field_2_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/snow_field_2_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "snow_field_puresky",
@@ -2986,7 +3063,8 @@
     ],
     "url": "https://polyhaven.com/a/snow_field_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/snow_field_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/snow_field_puresky.png",
+    "noun_match": true
    }
   ],
   "fit": "strong"
@@ -3029,7 +3107,8 @@
     ],
     "url": "https://polyhaven.com/a/kloofendal_misty_morning",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/kloofendal_misty_morning.png"
+    "thumb": "sourcing/polyhaven/thumbs/kloofendal_misty_morning.png",
+    "noun_match": true
    },
    {
     "slug": "misty_farm_road",
@@ -3066,7 +3145,8 @@
     ],
     "url": "https://polyhaven.com/a/misty_farm_road",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/misty_farm_road.png"
+    "thumb": "sourcing/polyhaven/thumbs/misty_farm_road.png",
+    "noun_match": true
    },
    {
     "slug": "misty_dawn",
@@ -3102,7 +3182,8 @@
     ],
     "url": "https://polyhaven.com/a/misty_dawn",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/misty_dawn.png"
+    "thumb": "sourcing/polyhaven/thumbs/misty_dawn.png",
+    "noun_match": true
    },
    {
     "slug": "kloofendal_28d_misty",
@@ -3139,7 +3220,8 @@
     ],
     "url": "https://polyhaven.com/a/kloofendal_28d_misty",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/kloofendal_28d_misty.png"
+    "thumb": "sourcing/polyhaven/thumbs/kloofendal_28d_misty.png",
+    "noun_match": true
    },
    {
     "slug": "misty_pines",
@@ -3172,7 +3254,8 @@
     ],
     "url": "https://polyhaven.com/a/misty_pines",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/misty_pines.png"
+    "thumb": "sourcing/polyhaven/thumbs/misty_pines.png",
+    "noun_match": true
    },
    {
     "slug": "kloofendal_misty_morning_puresky",
@@ -3203,7 +3286,8 @@
     ],
     "url": "https://polyhaven.com/a/kloofendal_misty_morning_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/kloofendal_misty_morning_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/kloofendal_misty_morning_puresky.png",
+    "noun_match": true
    }
   ],
   "fit": "strong"
@@ -3245,7 +3329,8 @@
     ],
     "url": "https://polyhaven.com/a/steel_frame_shelves_03",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/steel_frame_shelves_03.png"
+    "thumb": "sourcing/polyhaven/thumbs/steel_frame_shelves_03.png",
+    "noun_match": false
    },
    {
     "slug": "steel_frame_shelves_01",
@@ -3281,7 +3366,8 @@
     ],
     "url": "https://polyhaven.com/a/steel_frame_shelves_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/steel_frame_shelves_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/steel_frame_shelves_01.png",
+    "noun_match": false
    },
    {
     "slug": "steel_frame_shelves_02",
@@ -3317,7 +3403,8 @@
     ],
     "url": "https://polyhaven.com/a/steel_frame_shelves_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/steel_frame_shelves_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/steel_frame_shelves_02.png",
+    "noun_match": false
    },
    {
     "slug": "modular_street_seating",
@@ -3354,7 +3441,8 @@
     ],
     "url": "https://polyhaven.com/a/modular_street_seating",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/modular_street_seating.png"
+    "thumb": "sourcing/polyhaven/thumbs/modular_street_seating.png",
+    "noun_match": true
    },
    {
     "slug": "old_bed_frame",
@@ -3390,7 +3478,8 @@
     ],
     "url": "https://polyhaven.com/a/old_bed_frame",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/old_bed_frame.png"
+    "thumb": "sourcing/polyhaven/thumbs/old_bed_frame.png",
+    "noun_match": false
    },
    {
     "slug": "modular_factory_facade",
@@ -3426,10 +3515,11 @@
     ],
     "url": "https://polyhaven.com/a/modular_factory_facade",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/modular_factory_facade.png"
+    "thumb": "sourcing/polyhaven/thumbs/modular_factory_facade.png",
+    "noun_match": true
    }
   ],
-  "fit": "possible"
+  "fit": "none"
  },
  "SH-53": {
   "type": "models",
@@ -3470,7 +3560,8 @@
     ],
     "url": "https://polyhaven.com/a/mounted_fluorescent_lights",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/mounted_fluorescent_lights.png"
+    "thumb": "sourcing/polyhaven/thumbs/mounted_fluorescent_lights.png",
+    "noun_match": false
    },
    {
     "slug": "plastic_monobloc_chair_01",
@@ -3506,7 +3597,8 @@
     ],
     "url": "https://polyhaven.com/a/plastic_monobloc_chair_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/plastic_monobloc_chair_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/plastic_monobloc_chair_01.png",
+    "noun_match": false
    },
    {
     "slug": "wooden_ladder_02",
@@ -3541,7 +3633,8 @@
     ],
     "url": "https://polyhaven.com/a/wooden_ladder_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/wooden_ladder_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/wooden_ladder_02.png",
+    "noun_match": false
    },
    {
     "slug": "wooden_ladder",
@@ -3579,7 +3672,8 @@
     ],
     "url": "https://polyhaven.com/a/wooden_ladder",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/wooden_ladder.png"
+    "thumb": "sourcing/polyhaven/thumbs/wooden_ladder.png",
+    "noun_match": false
    },
    {
     "slug": "SchoolDesk_01",
@@ -3618,7 +3712,8 @@
     ],
     "url": "https://polyhaven.com/a/SchoolDesk_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/SchoolDesk_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/SchoolDesk_01.png",
+    "noun_match": true
    },
    {
     "slug": "standing_chalkboard_01",
@@ -3656,7 +3751,8 @@
     ],
     "url": "https://polyhaven.com/a/standing_chalkboard_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/standing_chalkboard_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/standing_chalkboard_01.png",
+    "noun_match": false
    }
   ],
   "fit": "none"
@@ -3704,7 +3800,8 @@
     ],
     "url": "https://polyhaven.com/a/security_camera_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/security_camera_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/security_camera_01.png",
+    "noun_match": true
    },
    {
     "slug": "security_camera_02",
@@ -3744,7 +3841,8 @@
     ],
     "url": "https://polyhaven.com/a/security_camera_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/security_camera_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/security_camera_02.png",
+    "noun_match": true
    },
    {
     "slug": "vintage_video_camera",
@@ -3783,7 +3881,8 @@
     ],
     "url": "https://polyhaven.com/a/vintage_video_camera",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/vintage_video_camera.png"
+    "thumb": "sourcing/polyhaven/thumbs/vintage_video_camera.png",
+    "noun_match": true
    },
    {
     "slug": "garden_hose_wall_mounted_01",
@@ -3824,7 +3923,8 @@
     ],
     "url": "https://polyhaven.com/a/garden_hose_wall_mounted_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/garden_hose_wall_mounted_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/garden_hose_wall_mounted_01.png",
+    "noun_match": false
    },
    {
     "slug": "Camera_01",
@@ -3863,7 +3963,8 @@
     ],
     "url": "https://polyhaven.com/a/Camera_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/Camera_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/Camera_01.png",
+    "noun_match": true
    },
    {
     "slug": "bolt_action_rifle_7_62",
@@ -3900,7 +4001,8 @@
     ],
     "url": "https://polyhaven.com/a/bolt_action_rifle_7_62",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/bolt_action_rifle_7_62.png"
+    "thumb": "sourcing/polyhaven/thumbs/bolt_action_rifle_7_62.png",
+    "noun_match": false
    }
   ],
   "fit": "possible"
@@ -3947,7 +4049,8 @@
     ],
     "url": "https://polyhaven.com/a/street_lamp_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/street_lamp_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/street_lamp_01.png",
+    "noun_match": true
    },
    {
     "slug": "street_lamp_02",
@@ -3986,7 +4089,8 @@
     ],
     "url": "https://polyhaven.com/a/street_lamp_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/street_lamp_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/street_lamp_02.png",
+    "noun_match": true
    },
    {
     "slug": "vintage_oil_lamp",
@@ -4020,7 +4124,8 @@
     ],
     "url": "https://polyhaven.com/a/vintage_oil_lamp",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/vintage_oil_lamp.png"
+    "thumb": "sourcing/polyhaven/thumbs/vintage_oil_lamp.png",
+    "noun_match": true
    },
    {
     "slug": "modern_ceiling_lamp_01",
@@ -4058,7 +4163,8 @@
     ],
     "url": "https://polyhaven.com/a/modern_ceiling_lamp_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/modern_ceiling_lamp_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/modern_ceiling_lamp_01.png",
+    "noun_match": true
    },
    {
     "slug": "industrial_pipe_lamp",
@@ -4093,7 +4199,8 @@
     ],
     "url": "https://polyhaven.com/a/industrial_pipe_lamp",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/industrial_pipe_lamp.png"
+    "thumb": "sourcing/polyhaven/thumbs/industrial_pipe_lamp.png",
+    "noun_match": true
    },
    {
     "slug": "desk_lamp_arm_01",
@@ -4131,10 +4238,11 @@
     ],
     "url": "https://polyhaven.com/a/desk_lamp_arm_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/desk_lamp_arm_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/desk_lamp_arm_01.png",
+    "noun_match": true
    }
   ],
-  "fit": "possible"
+  "fit": "strong"
  },
  "SH-56": {
   "type": "models",
@@ -4178,7 +4286,8 @@
     ],
     "url": "https://polyhaven.com/a/painted_wooden_bench",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/painted_wooden_bench.png"
+    "thumb": "sourcing/polyhaven/thumbs/painted_wooden_bench.png",
+    "noun_match": true
    },
    {
     "slug": "modular_street_seating",
@@ -4215,7 +4324,8 @@
     ],
     "url": "https://polyhaven.com/a/modular_street_seating",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/modular_street_seating.png"
+    "thumb": "sourcing/polyhaven/thumbs/modular_street_seating.png",
+    "noun_match": true
    },
    {
     "slug": "wooden_picnic_table",
@@ -4253,7 +4363,8 @@
     ],
     "url": "https://polyhaven.com/a/wooden_picnic_table",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/wooden_picnic_table.png"
+    "thumb": "sourcing/polyhaven/thumbs/wooden_picnic_table.png",
+    "noun_match": true
    },
    {
     "slug": "bench_vice_01",
@@ -4291,7 +4402,8 @@
     ],
     "url": "https://polyhaven.com/a/bench_vice_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/bench_vice_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/bench_vice_01.png",
+    "noun_match": true
    },
    {
     "slug": "metal_stool_02",
@@ -4326,7 +4438,8 @@
     ],
     "url": "https://polyhaven.com/a/metal_stool_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/metal_stool_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/metal_stool_02.png",
+    "noun_match": false
    },
    {
     "slug": "metal_stool_03",
@@ -4363,7 +4476,8 @@
     ],
     "url": "https://polyhaven.com/a/metal_stool_03",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/metal_stool_03.png"
+    "thumb": "sourcing/polyhaven/thumbs/metal_stool_03.png",
+    "noun_match": false
    }
   ],
   "fit": "possible"
@@ -4407,7 +4521,8 @@
     ],
     "url": "https://polyhaven.com/a/vintage_telephone_wall_clock",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/vintage_telephone_wall_clock.png"
+    "thumb": "sourcing/polyhaven/thumbs/vintage_telephone_wall_clock.png",
+    "noun_match": false
    },
    {
     "slug": "modular_street_seating",
@@ -4444,7 +4559,8 @@
     ],
     "url": "https://polyhaven.com/a/modular_street_seating",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/modular_street_seating.png"
+    "thumb": "sourcing/polyhaven/thumbs/modular_street_seating.png",
+    "noun_match": true
    },
    {
     "slug": "korean_public_payphone_01",
@@ -4478,7 +4594,8 @@
     ],
     "url": "https://polyhaven.com/a/korean_public_payphone_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/korean_public_payphone_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/korean_public_payphone_01.png",
+    "noun_match": false
    },
    {
     "slug": "street_lamp_02",
@@ -4517,7 +4634,8 @@
     ],
     "url": "https://polyhaven.com/a/street_lamp_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/street_lamp_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/street_lamp_02.png",
+    "noun_match": true
    },
    {
     "slug": "street_lamp_01",
@@ -4556,7 +4674,8 @@
     ],
     "url": "https://polyhaven.com/a/street_lamp_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/street_lamp_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/street_lamp_01.png",
+    "noun_match": true
    },
    {
     "slug": "metal_stool_03",
@@ -4593,10 +4712,11 @@
     ],
     "url": "https://polyhaven.com/a/metal_stool_03",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/metal_stool_03.png"
+    "thumb": "sourcing/polyhaven/thumbs/metal_stool_03.png",
+    "noun_match": true
    }
   ],
-  "fit": "possible"
+  "fit": "none"
  },
  "SH-58": {
   "type": "models",
@@ -4640,7 +4760,8 @@
     ],
     "url": "https://polyhaven.com/a/covered_car",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/covered_car.png"
+    "thumb": "sourcing/polyhaven/thumbs/covered_car.png",
+    "noun_match": false
    },
    {
     "slug": "modern_ceiling_lamp_01",
@@ -4678,7 +4799,8 @@
     ],
     "url": "https://polyhaven.com/a/modern_ceiling_lamp_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/modern_ceiling_lamp_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/modern_ceiling_lamp_01.png",
+    "noun_match": true
    },
    {
     "slug": "gate_latch_01",
@@ -4720,7 +4842,8 @@
     ],
     "url": "https://polyhaven.com/a/gate_latch_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/gate_latch_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/gate_latch_01.png",
+    "noun_match": false
    },
    {
     "slug": "old_tyre",
@@ -4760,7 +4883,8 @@
     ],
     "url": "https://polyhaven.com/a/old_tyre",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/old_tyre.png"
+    "thumb": "sourcing/polyhaven/thumbs/old_tyre.png",
+    "noun_match": false
    },
    {
     "slug": "vintage_spacecraft_instrument",
@@ -4799,7 +4923,8 @@
     ],
     "url": "https://polyhaven.com/a/vintage_spacecraft_instrument",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/vintage_spacecraft_instrument.png"
+    "thumb": "sourcing/polyhaven/thumbs/vintage_spacecraft_instrument.png",
+    "noun_match": false
    },
    {
     "slug": "small_lpg_tank",
@@ -4836,7 +4961,8 @@
     ],
     "url": "https://polyhaven.com/a/small_lpg_tank",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/small_lpg_tank.png"
+    "thumb": "sourcing/polyhaven/thumbs/small_lpg_tank.png",
+    "noun_match": false
    }
   ],
   "fit": "none"
@@ -4883,7 +5009,8 @@
     ],
     "url": "https://polyhaven.com/a/fire_hydrant",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/fire_hydrant.png"
+    "thumb": "sourcing/polyhaven/thumbs/fire_hydrant.png",
+    "noun_match": false
    },
    {
     "slug": "modular_urban_apartments_facade",
@@ -4922,7 +5049,8 @@
     ],
     "url": "https://polyhaven.com/a/modular_urban_apartments_facade",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/modular_urban_apartments_facade.png"
+    "thumb": "sourcing/polyhaven/thumbs/modular_urban_apartments_facade.png",
+    "noun_match": false
    },
    {
     "slug": "wicker_basket_01",
@@ -4962,7 +5090,8 @@
     ],
     "url": "https://polyhaven.com/a/wicker_basket_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/wicker_basket_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/wicker_basket_01.png",
+    "noun_match": false
    },
    {
     "slug": "wicker_basket_02",
@@ -4999,7 +5128,8 @@
     ],
     "url": "https://polyhaven.com/a/wicker_basket_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/wicker_basket_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/wicker_basket_02.png",
+    "noun_match": false
    },
    {
     "slug": "rock_09",
@@ -5037,7 +5167,8 @@
     ],
     "url": "https://polyhaven.com/a/rock_09",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/rock_09.png"
+    "thumb": "sourcing/polyhaven/thumbs/rock_09.png",
+    "noun_match": false
    },
    {
     "slug": "boulder_01",
@@ -5076,7 +5207,8 @@
     ],
     "url": "https://polyhaven.com/a/boulder_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/boulder_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/boulder_01.png",
+    "noun_match": false
    }
   ],
   "fit": "none"
@@ -5121,7 +5253,8 @@
     ],
     "url": "https://polyhaven.com/a/plastic_crate_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/plastic_crate_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/plastic_crate_01.png",
+    "noun_match": false
    },
    {
     "slug": "CheeseBox_01",
@@ -5161,7 +5294,8 @@
     ],
     "url": "https://polyhaven.com/a/CheeseBox_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/CheeseBox_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/CheeseBox_01.png",
+    "noun_match": false
    },
    {
     "slug": "wooden_crate_02",
@@ -5203,7 +5337,8 @@
     ],
     "url": "https://polyhaven.com/a/wooden_crate_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/wooden_crate_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/wooden_crate_02.png",
+    "noun_match": false
    },
    {
     "slug": "wooden_crate_01",
@@ -5243,7 +5378,8 @@
     ],
     "url": "https://polyhaven.com/a/wooden_crate_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/wooden_crate_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/wooden_crate_01.png",
+    "noun_match": false
    },
    {
     "slug": "plastic_crate_03",
@@ -5281,7 +5417,8 @@
     ],
     "url": "https://polyhaven.com/a/plastic_crate_03",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/plastic_crate_03.png"
+    "thumb": "sourcing/polyhaven/thumbs/plastic_crate_03.png",
+    "noun_match": false
    },
    {
     "slug": "vintage_spacecraft_instrument",
@@ -5320,10 +5457,11 @@
     ],
     "url": "https://polyhaven.com/a/vintage_spacecraft_instrument",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/vintage_spacecraft_instrument.png"
+    "thumb": "sourcing/polyhaven/thumbs/vintage_spacecraft_instrument.png",
+    "noun_match": true
    }
   ],
-  "fit": "possible"
+  "fit": "none"
  },
  "SH-61": {
   "type": "models",
@@ -5361,7 +5499,8 @@
     ],
     "url": "https://polyhaven.com/a/plastic_broom",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/plastic_broom.png"
+    "thumb": "sourcing/polyhaven/thumbs/plastic_broom.png",
+    "noun_match": false
    },
    {
     "slug": "plastic_crate_03",
@@ -5399,7 +5538,8 @@
     ],
     "url": "https://polyhaven.com/a/plastic_crate_03",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/plastic_crate_03.png"
+    "thumb": "sourcing/polyhaven/thumbs/plastic_crate_03.png",
+    "noun_match": false
    },
    {
     "slug": "classic_laptop",
@@ -5434,7 +5574,8 @@
     ],
     "url": "https://polyhaven.com/a/classic_laptop",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/classic_laptop.png"
+    "thumb": "sourcing/polyhaven/thumbs/classic_laptop.png",
+    "noun_match": false
    },
    {
     "slug": "industrial_pastic_container",
@@ -5468,7 +5609,8 @@
     ],
     "url": "https://polyhaven.com/a/industrial_pastic_container",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/industrial_pastic_container.png"
+    "thumb": "sourcing/polyhaven/thumbs/industrial_pastic_container.png",
+    "noun_match": false
    },
    {
     "slug": "multi_cleaner_5_litre",
@@ -5510,7 +5652,8 @@
     ],
     "url": "https://polyhaven.com/a/multi_cleaner_5_litre",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/multi_cleaner_5_litre.png"
+    "thumb": "sourcing/polyhaven/thumbs/multi_cleaner_5_litre.png",
+    "noun_match": false
    },
    {
     "slug": "plastic_thermos",
@@ -5545,10 +5688,11 @@
     ],
     "url": "https://polyhaven.com/a/plastic_thermos",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/plastic_thermos.png"
+    "thumb": "sourcing/polyhaven/thumbs/plastic_thermos.png",
+    "noun_match": false
    }
   ],
-  "fit": "possible"
+  "fit": "none"
  },
  "MX-02": {
   "type": "textures",
@@ -5595,7 +5739,8 @@
     ],
     "url": "https://polyhaven.com/a/plastered_wall_05",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/plastered_wall_05.png"
+    "thumb": "sourcing/polyhaven/thumbs/plastered_wall_05.png",
+    "noun_match": true
    },
    {
     "slug": "plastered_wall",
@@ -5632,7 +5777,8 @@
     ],
     "url": "https://polyhaven.com/a/plastered_wall",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/plastered_wall.png"
+    "thumb": "sourcing/polyhaven/thumbs/plastered_wall.png",
+    "noun_match": true
    },
    {
     "slug": "plastered_wall_04",
@@ -5672,7 +5818,8 @@
     ],
     "url": "https://polyhaven.com/a/plastered_wall_04",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/plastered_wall_04.png"
+    "thumb": "sourcing/polyhaven/thumbs/plastered_wall_04.png",
+    "noun_match": true
    },
    {
     "slug": "plastered_wall_02",
@@ -5712,7 +5859,8 @@
     ],
     "url": "https://polyhaven.com/a/plastered_wall_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/plastered_wall_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/plastered_wall_02.png",
+    "noun_match": true
    },
    {
     "slug": "concrete_wall_001",
@@ -5753,7 +5901,8 @@
     ],
     "url": "https://polyhaven.com/a/concrete_wall_001",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/concrete_wall_001.png"
+    "thumb": "sourcing/polyhaven/thumbs/concrete_wall_001.png",
+    "noun_match": true
    },
    {
     "slug": "blue_plaster_wall",
@@ -5792,7 +5941,8 @@
     ],
     "url": "https://polyhaven.com/a/blue_plaster_wall",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/blue_plaster_wall.png"
+    "thumb": "sourcing/polyhaven/thumbs/blue_plaster_wall.png",
+    "noun_match": true
    }
   ],
   "fit": "possible"
@@ -5841,7 +5991,8 @@
     ],
     "url": "https://polyhaven.com/a/medieval_blocks_06",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/medieval_blocks_06.png"
+    "thumb": "sourcing/polyhaven/thumbs/medieval_blocks_06.png",
+    "noun_match": true
    },
    {
     "slug": "stone_brick_wall_001",
@@ -5877,7 +6028,8 @@
     ],
     "url": "https://polyhaven.com/a/stone_brick_wall_001",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/stone_brick_wall_001.png"
+    "thumb": "sourcing/polyhaven/thumbs/stone_brick_wall_001.png",
+    "noun_match": true
    },
    {
     "slug": "stone_wall_05",
@@ -5914,7 +6066,8 @@
     ],
     "url": "https://polyhaven.com/a/stone_wall_05",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/stone_wall_05.png"
+    "thumb": "sourcing/polyhaven/thumbs/stone_wall_05.png",
+    "noun_match": true
    },
    {
     "slug": "medieval_blocks_03",
@@ -5949,7 +6102,8 @@
     ],
     "url": "https://polyhaven.com/a/medieval_blocks_03",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/medieval_blocks_03.png"
+    "thumb": "sourcing/polyhaven/thumbs/medieval_blocks_03.png",
+    "noun_match": true
    },
    {
     "slug": "stone_block_wall",
@@ -5987,7 +6141,8 @@
     ],
     "url": "https://polyhaven.com/a/stone_block_wall",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/stone_block_wall.png"
+    "thumb": "sourcing/polyhaven/thumbs/stone_block_wall.png",
+    "noun_match": true
    },
    {
     "slug": "rough_block_wall",
@@ -6028,7 +6183,8 @@
     ],
     "url": "https://polyhaven.com/a/rough_block_wall",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/rough_block_wall.png"
+    "thumb": "sourcing/polyhaven/thumbs/rough_block_wall.png",
+    "noun_match": true
    }
   ],
   "fit": "strong"
@@ -6076,7 +6232,8 @@
     ],
     "url": "https://polyhaven.com/a/terracotta_floor_tiles",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/terracotta_floor_tiles.png"
+    "thumb": "sourcing/polyhaven/thumbs/terracotta_floor_tiles.png",
+    "noun_match": true
    },
    {
     "slug": "patterned_terracotta_tiling",
@@ -6114,7 +6271,8 @@
     ],
     "url": "https://polyhaven.com/a/patterned_terracotta_tiling",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/patterned_terracotta_tiling.png"
+    "thumb": "sourcing/polyhaven/thumbs/patterned_terracotta_tiling.png",
+    "noun_match": true
    },
    {
     "slug": "brown_floor_tiles",
@@ -6152,7 +6310,8 @@
     ],
     "url": "https://polyhaven.com/a/brown_floor_tiles",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/brown_floor_tiles.png"
+    "thumb": "sourcing/polyhaven/thumbs/brown_floor_tiles.png",
+    "noun_match": true
    },
    {
     "slug": "patio_tiles",
@@ -6192,7 +6351,8 @@
     ],
     "url": "https://polyhaven.com/a/patio_tiles",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/patio_tiles.png"
+    "thumb": "sourcing/polyhaven/thumbs/patio_tiles.png",
+    "noun_match": true
    },
    {
     "slug": "floor_tiles_08",
@@ -6228,7 +6388,8 @@
     ],
     "url": "https://polyhaven.com/a/floor_tiles_08",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/floor_tiles_08.png"
+    "thumb": "sourcing/polyhaven/thumbs/floor_tiles_08.png",
+    "noun_match": true
    },
    {
     "slug": "blue_floor_tiles_01",
@@ -6265,7 +6426,8 @@
     ],
     "url": "https://polyhaven.com/a/blue_floor_tiles_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/blue_floor_tiles_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/blue_floor_tiles_01.png",
+    "noun_match": true
    }
   ],
   "fit": "strong"
@@ -6309,7 +6471,8 @@
     ],
     "url": "https://polyhaven.com/a/modular_factory_facade",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/modular_factory_facade.png"
+    "thumb": "sourcing/polyhaven/thumbs/modular_factory_facade.png",
+    "noun_match": true
    },
    {
     "slug": "GreenChair_01",
@@ -6344,7 +6507,8 @@
     ],
     "url": "https://polyhaven.com/a/GreenChair_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/GreenChair_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/GreenChair_01.png",
+    "noun_match": true
    },
    {
     "slug": "pachira_aquatica_01",
@@ -6385,7 +6549,8 @@
     ],
     "url": "https://polyhaven.com/a/pachira_aquatica_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/pachira_aquatica_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/pachira_aquatica_01.png",
+    "noun_match": true
    },
    {
     "slug": "jacaranda_tree",
@@ -6428,7 +6593,8 @@
     ],
     "url": "https://polyhaven.com/a/jacaranda_tree",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/jacaranda_tree.png"
+    "thumb": "sourcing/polyhaven/thumbs/jacaranda_tree.png",
+    "noun_match": true
    },
    {
     "slug": "modular_urban_apartments_facade",
@@ -6467,7 +6633,8 @@
     ],
     "url": "https://polyhaven.com/a/modular_urban_apartments_facade",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/modular_urban_apartments_facade.png"
+    "thumb": "sourcing/polyhaven/thumbs/modular_urban_apartments_facade.png",
+    "noun_match": true
    },
    {
     "slug": "metal_jerrycan_green",
@@ -6506,7 +6673,8 @@
     ],
     "url": "https://polyhaven.com/a/metal_jerrycan_green",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/metal_jerrycan_green.png"
+    "thumb": "sourcing/polyhaven/thumbs/metal_jerrycan_green.png",
+    "noun_match": true
    }
   ],
   "fit": "none"
@@ -6554,7 +6722,8 @@
     ],
     "url": "https://polyhaven.com/a/modular_fort_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/modular_fort_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/modular_fort_01.png",
+    "noun_match": true
    },
    {
     "slug": "stone_fire_pit",
@@ -6596,7 +6765,8 @@
     ],
     "url": "https://polyhaven.com/a/stone_fire_pit",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/stone_fire_pit.png"
+    "thumb": "sourcing/polyhaven/thumbs/stone_fire_pit.png",
+    "noun_match": true
    },
    {
     "slug": "modern_coffee_table_02",
@@ -6631,7 +6801,8 @@
     ],
     "url": "https://polyhaven.com/a/modern_coffee_table_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/modern_coffee_table_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/modern_coffee_table_02.png",
+    "noun_match": true
    },
    {
     "slug": "stone_01",
@@ -6668,7 +6839,8 @@
     ],
     "url": "https://polyhaven.com/a/stone_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/stone_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/stone_01.png",
+    "noun_match": true
    },
    {
     "slug": "wooden_bucket_02",
@@ -6709,7 +6881,8 @@
     ],
     "url": "https://polyhaven.com/a/wooden_bucket_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/wooden_bucket_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/wooden_bucket_02.png",
+    "noun_match": true
    },
    {
     "slug": "modern_coffee_table_01",
@@ -6745,7 +6918,8 @@
     ],
     "url": "https://polyhaven.com/a/modern_coffee_table_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/modern_coffee_table_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/modern_coffee_table_01.png",
+    "noun_match": true
    }
   ],
   "fit": "none"
@@ -6796,7 +6970,8 @@
     ],
     "url": "https://polyhaven.com/a/jacaranda_tree",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/jacaranda_tree.png"
+    "thumb": "sourcing/polyhaven/thumbs/jacaranda_tree.png",
+    "noun_match": true
    },
    {
     "slug": "quiver_tree_01",
@@ -6833,7 +7008,8 @@
     ],
     "url": "https://polyhaven.com/a/quiver_tree_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/quiver_tree_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/quiver_tree_01.png",
+    "noun_match": true
    },
    {
     "slug": "island_tree_03",
@@ -6875,7 +7051,8 @@
     ],
     "url": "https://polyhaven.com/a/island_tree_03",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/island_tree_03.png"
+    "thumb": "sourcing/polyhaven/thumbs/island_tree_03.png",
+    "noun_match": true
    },
    {
     "slug": "island_tree_01",
@@ -6918,7 +7095,8 @@
     ],
     "url": "https://polyhaven.com/a/island_tree_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/island_tree_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/island_tree_01.png",
+    "noun_match": true
    },
    {
     "slug": "lion_head",
@@ -6954,7 +7132,8 @@
     ],
     "url": "https://polyhaven.com/a/lion_head",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/lion_head.png"
+    "thumb": "sourcing/polyhaven/thumbs/lion_head.png",
+    "noun_match": false
    },
    {
     "slug": "flower_gazania",
@@ -6996,7 +7175,8 @@
     ],
     "url": "https://polyhaven.com/a/flower_gazania",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/flower_gazania.png"
+    "thumb": "sourcing/polyhaven/thumbs/flower_gazania.png",
+    "noun_match": false
    }
   ],
   "fit": "possible"
@@ -7042,7 +7222,8 @@
     ],
     "url": "https://polyhaven.com/a/moon_rock_07",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/moon_rock_07.png"
+    "thumb": "sourcing/polyhaven/thumbs/moon_rock_07.png",
+    "noun_match": true
    },
    {
     "slug": "moon_rock_04",
@@ -7080,7 +7261,8 @@
     ],
     "url": "https://polyhaven.com/a/moon_rock_04",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/moon_rock_04.png"
+    "thumb": "sourcing/polyhaven/thumbs/moon_rock_04.png",
+    "noun_match": true
    },
    {
     "slug": "moon_rock_06",
@@ -7118,7 +7300,8 @@
     ],
     "url": "https://polyhaven.com/a/moon_rock_06",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/moon_rock_06.png"
+    "thumb": "sourcing/polyhaven/thumbs/moon_rock_06.png",
+    "noun_match": true
    },
    {
     "slug": "moon_rock_03",
@@ -7156,7 +7339,8 @@
     ],
     "url": "https://polyhaven.com/a/moon_rock_03",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/moon_rock_03.png"
+    "thumb": "sourcing/polyhaven/thumbs/moon_rock_03.png",
+    "noun_match": true
    },
    {
     "slug": "moon_rock_05",
@@ -7194,7 +7378,8 @@
     ],
     "url": "https://polyhaven.com/a/moon_rock_05",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/moon_rock_05.png"
+    "thumb": "sourcing/polyhaven/thumbs/moon_rock_05.png",
+    "noun_match": true
    },
    {
     "slug": "moon_rock_02",
@@ -7232,7 +7417,8 @@
     ],
     "url": "https://polyhaven.com/a/moon_rock_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/moon_rock_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/moon_rock_02.png",
+    "noun_match": true
    }
   ],
   "fit": "none"
@@ -7279,7 +7465,8 @@
     ],
     "url": "https://polyhaven.com/a/tool_cart",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/tool_cart.png"
+    "thumb": "sourcing/polyhaven/thumbs/tool_cart.png",
+    "noun_match": true
    },
    {
     "slug": "pot_enamel_01",
@@ -7316,7 +7503,8 @@
     ],
     "url": "https://polyhaven.com/a/pot_enamel_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/pot_enamel_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/pot_enamel_01.png",
+    "noun_match": false
    },
    {
     "slug": "ceramic_pot",
@@ -7352,7 +7540,8 @@
     ],
     "url": "https://polyhaven.com/a/ceramic_pot",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/ceramic_pot.png"
+    "thumb": "sourcing/polyhaven/thumbs/ceramic_pot.png",
+    "noun_match": false
    },
    {
     "slug": "hand_truck",
@@ -7393,7 +7582,8 @@
     ],
     "url": "https://polyhaven.com/a/hand_truck",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/hand_truck.png"
+    "thumb": "sourcing/polyhaven/thumbs/hand_truck.png",
+    "noun_match": true
    },
    {
     "slug": "CoffeeCart_01",
@@ -7435,7 +7625,8 @@
     ],
     "url": "https://polyhaven.com/a/CoffeeCart_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/CoffeeCart_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/CoffeeCart_01.png",
+    "noun_match": true
    },
    {
     "slug": "industrial_storage_cart",
@@ -7476,10 +7667,11 @@
     ],
     "url": "https://polyhaven.com/a/industrial_storage_cart",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/industrial_storage_cart.png"
+    "thumb": "sourcing/polyhaven/thumbs/industrial_storage_cart.png",
+    "noun_match": true
    }
   ],
-  "fit": "possible"
+  "fit": "none"
  },
  "JP-01": {
   "type": "textures",
@@ -7523,7 +7715,8 @@
     ],
     "url": "https://polyhaven.com/a/grey_roof_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/grey_roof_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/grey_roof_01.png",
+    "noun_match": true
    },
    {
     "slug": "clay_roof_tiles",
@@ -7559,7 +7752,8 @@
     ],
     "url": "https://polyhaven.com/a/clay_roof_tiles",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/clay_roof_tiles.png"
+    "thumb": "sourcing/polyhaven/thumbs/clay_roof_tiles.png",
+    "noun_match": true
    },
    {
     "slug": "clay_roof_tiles_03",
@@ -7597,7 +7791,8 @@
     ],
     "url": "https://polyhaven.com/a/clay_roof_tiles_03",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/clay_roof_tiles_03.png"
+    "thumb": "sourcing/polyhaven/thumbs/clay_roof_tiles_03.png",
+    "noun_match": true
    },
    {
     "slug": "grey_roof_tiles",
@@ -7637,7 +7832,8 @@
     ],
     "url": "https://polyhaven.com/a/grey_roof_tiles",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/grey_roof_tiles.png"
+    "thumb": "sourcing/polyhaven/thumbs/grey_roof_tiles.png",
+    "noun_match": true
    },
    {
     "slug": "clay_roof_tiles_02",
@@ -7676,7 +7872,8 @@
     ],
     "url": "https://polyhaven.com/a/clay_roof_tiles_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/clay_roof_tiles_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/clay_roof_tiles_02.png",
+    "noun_match": true
    },
    {
     "slug": "grey_roof_tiles_02",
@@ -7717,7 +7914,8 @@
     ],
     "url": "https://polyhaven.com/a/grey_roof_tiles_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/grey_roof_tiles_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/grey_roof_tiles_02.png",
+    "noun_match": true
    }
   ],
   "fit": "strong"
@@ -7764,7 +7962,8 @@
     ],
     "url": "https://polyhaven.com/a/japanese_cedar_planks",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/japanese_cedar_planks.png"
+    "thumb": "sourcing/polyhaven/thumbs/japanese_cedar_planks.png",
+    "noun_match": true
    },
    {
     "slug": "weathered_plank_siding",
@@ -7804,7 +8003,8 @@
     ],
     "url": "https://polyhaven.com/a/weathered_plank_siding",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/weathered_plank_siding.png"
+    "thumb": "sourcing/polyhaven/thumbs/weathered_plank_siding.png",
+    "noun_match": true
    },
    {
     "slug": "brown_planks_09",
@@ -7847,7 +8047,8 @@
     ],
     "url": "https://polyhaven.com/a/brown_planks_09",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/brown_planks_09.png"
+    "thumb": "sourcing/polyhaven/thumbs/brown_planks_09.png",
+    "noun_match": true
    },
    {
     "slug": "weathered_planks",
@@ -7890,7 +8091,8 @@
     ],
     "url": "https://polyhaven.com/a/weathered_planks",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/weathered_planks.png"
+    "thumb": "sourcing/polyhaven/thumbs/weathered_planks.png",
+    "noun_match": true
    },
    {
     "slug": "dark_planks",
@@ -7929,7 +8131,8 @@
     ],
     "url": "https://polyhaven.com/a/dark_planks",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/dark_planks.png"
+    "thumb": "sourcing/polyhaven/thumbs/dark_planks.png",
+    "noun_match": true
    },
    {
     "slug": "plank_flooring_03",
@@ -7970,7 +8173,8 @@
     ],
     "url": "https://polyhaven.com/a/plank_flooring_03",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/plank_flooring_03.png"
+    "thumb": "sourcing/polyhaven/thumbs/plank_flooring_03.png",
+    "noun_match": true
    }
   ],
   "fit": "strong"
@@ -8017,7 +8221,8 @@
     ],
     "url": "https://polyhaven.com/a/rusty_metal_shutter",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/rusty_metal_shutter.png"
+    "thumb": "sourcing/polyhaven/thumbs/rusty_metal_shutter.png",
+    "noun_match": true
    },
    {
     "slug": "painted_metal_shutter",
@@ -8055,7 +8260,8 @@
     ],
     "url": "https://polyhaven.com/a/painted_metal_shutter",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/painted_metal_shutter.png"
+    "thumb": "sourcing/polyhaven/thumbs/painted_metal_shutter.png",
+    "noun_match": true
    },
    {
     "slug": "wood_shutter",
@@ -8094,7 +8300,8 @@
     ],
     "url": "https://polyhaven.com/a/wood_shutter",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/wood_shutter.png"
+    "thumb": "sourcing/polyhaven/thumbs/wood_shutter.png",
+    "noun_match": true
    },
    {
     "slug": "rusty_metal",
@@ -8133,7 +8340,8 @@
     ],
     "url": "https://polyhaven.com/a/rusty_metal",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/rusty_metal.png"
+    "thumb": "sourcing/polyhaven/thumbs/rusty_metal.png",
+    "noun_match": true
    },
    {
     "slug": "worn_shutter",
@@ -8167,7 +8375,8 @@
     ],
     "url": "https://polyhaven.com/a/worn_shutter",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/worn_shutter.png"
+    "thumb": "sourcing/polyhaven/thumbs/worn_shutter.png",
+    "noun_match": true
    },
    {
     "slug": "rusted_shutter",
@@ -8206,7 +8415,8 @@
     ],
     "url": "https://polyhaven.com/a/rusted_shutter",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/rusted_shutter.png"
+    "thumb": "sourcing/polyhaven/thumbs/rusted_shutter.png",
+    "noun_match": true
    }
   ],
   "fit": "possible"
@@ -8246,7 +8456,8 @@
     ],
     "url": "https://polyhaven.com/a/qwantani_sunrise_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/qwantani_sunrise_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/qwantani_sunrise_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "qwantani_sunset_puresky",
@@ -8278,7 +8489,8 @@
     ],
     "url": "https://polyhaven.com/a/qwantani_sunset_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/qwantani_sunset_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/qwantani_sunset_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "rosendal_park_sunset_puresky",
@@ -8310,7 +8522,8 @@
     ],
     "url": "https://polyhaven.com/a/rosendal_park_sunset_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/rosendal_park_sunset_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/rosendal_park_sunset_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "industrial_sunset_puresky",
@@ -8342,7 +8555,8 @@
     ],
     "url": "https://polyhaven.com/a/industrial_sunset_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/industrial_sunset_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/industrial_sunset_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "lonely_road_afternoon_puresky",
@@ -8374,7 +8588,8 @@
     ],
     "url": "https://polyhaven.com/a/lonely_road_afternoon_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/lonely_road_afternoon_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/lonely_road_afternoon_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "quarry_01_puresky",
@@ -8406,7 +8621,8 @@
     ],
     "url": "https://polyhaven.com/a/quarry_01_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/quarry_01_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/quarry_01_puresky.png",
+    "noun_match": true
    }
   ],
   "fit": "possible"
@@ -8453,7 +8669,8 @@
     ],
     "url": "https://polyhaven.com/a/street_lamp_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/street_lamp_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/street_lamp_02.png",
+    "noun_match": true
    },
    {
     "slug": "street_lamp_01",
@@ -8492,7 +8709,8 @@
     ],
     "url": "https://polyhaven.com/a/street_lamp_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/street_lamp_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/street_lamp_01.png",
+    "noun_match": true
    },
    {
     "slug": "CashRegister_01",
@@ -8532,7 +8750,8 @@
     ],
     "url": "https://polyhaven.com/a/CashRegister_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/CashRegister_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/CashRegister_01.png",
+    "noun_match": false
    },
    {
     "slug": "CoffeeCart_01",
@@ -8574,7 +8793,8 @@
     ],
     "url": "https://polyhaven.com/a/CoffeeCart_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/CoffeeCart_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/CoffeeCart_01.png",
+    "noun_match": false
    },
    {
     "slug": "modular_street_seating",
@@ -8611,7 +8831,8 @@
     ],
     "url": "https://polyhaven.com/a/modular_street_seating",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/modular_street_seating.png"
+    "thumb": "sourcing/polyhaven/thumbs/modular_street_seating.png",
+    "noun_match": true
    },
    {
     "slug": "metal_office_desk",
@@ -8648,10 +8869,11 @@
     ],
     "url": "https://polyhaven.com/a/metal_office_desk",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/metal_office_desk.png"
+    "thumb": "sourcing/polyhaven/thumbs/metal_office_desk.png",
+    "noun_match": false
    }
   ],
-  "fit": "possible"
+  "fit": "none"
  },
  "JP-14": {
   "type": "models",
@@ -8697,7 +8919,8 @@
     ],
     "url": "https://polyhaven.com/a/modular_electricity_poles",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/modular_electricity_poles.png"
+    "thumb": "sourcing/polyhaven/thumbs/modular_electricity_poles.png",
+    "noun_match": true
    },
    {
     "slug": "utility_box_02",
@@ -8738,7 +8961,8 @@
     ],
     "url": "https://polyhaven.com/a/utility_box_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/utility_box_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/utility_box_02.png",
+    "noun_match": true
    },
    {
     "slug": "utility_box_01",
@@ -8779,7 +9003,8 @@
     ],
     "url": "https://polyhaven.com/a/utility_box_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/utility_box_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/utility_box_01.png",
+    "noun_match": true
    },
    {
     "slug": "street_lamp_02",
@@ -8818,7 +9043,8 @@
     ],
     "url": "https://polyhaven.com/a/street_lamp_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/street_lamp_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/street_lamp_02.png",
+    "noun_match": true
    },
    {
     "slug": "street_lamp_01",
@@ -8857,7 +9083,8 @@
     ],
     "url": "https://polyhaven.com/a/street_lamp_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/street_lamp_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/street_lamp_01.png",
+    "noun_match": true
    },
    {
     "slug": "power_box_01",
@@ -8902,7 +9129,8 @@
     ],
     "url": "https://polyhaven.com/a/power_box_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/power_box_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/power_box_01.png",
+    "noun_match": false
    }
   ],
   "fit": "strong"
@@ -8946,7 +9174,8 @@
     ],
     "url": "https://polyhaven.com/a/yellow_onion",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/yellow_onion.png"
+    "thumb": "sourcing/polyhaven/thumbs/yellow_onion.png",
+    "noun_match": true
    },
    {
     "slug": "WetFloorSign_01",
@@ -8986,7 +9215,8 @@
     ],
     "url": "https://polyhaven.com/a/WetFloorSign_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/WetFloorSign_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/WetFloorSign_01.png",
+    "noun_match": true
    },
    {
     "slug": "concrete_road_barrier_02",
@@ -9022,7 +9252,8 @@
     ],
     "url": "https://polyhaven.com/a/concrete_road_barrier_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/concrete_road_barrier_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/concrete_road_barrier_02.png",
+    "noun_match": false
    },
    {
     "slug": "concrete_road_barrier",
@@ -9060,7 +9291,8 @@
     ],
     "url": "https://polyhaven.com/a/concrete_road_barrier",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/concrete_road_barrier.png"
+    "thumb": "sourcing/polyhaven/thumbs/concrete_road_barrier.png",
+    "noun_match": false
    },
    {
     "slug": "utility_box_02",
@@ -9101,7 +9333,8 @@
     ],
     "url": "https://polyhaven.com/a/utility_box_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/utility_box_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/utility_box_02.png",
+    "noun_match": false
    },
    {
     "slug": "overhead_crane",
@@ -9139,7 +9372,8 @@
     ],
     "url": "https://polyhaven.com/a/overhead_crane",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/overhead_crane.png"
+    "thumb": "sourcing/polyhaven/thumbs/overhead_crane.png",
+    "noun_match": false
    }
   ],
   "fit": "none"
@@ -9186,7 +9420,8 @@
     ],
     "url": "https://polyhaven.com/a/lantern_chandelier_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/lantern_chandelier_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/lantern_chandelier_01.png",
+    "noun_match": true
    },
    {
     "slug": "chinese_chandelier",
@@ -9221,7 +9456,8 @@
     ],
     "url": "https://polyhaven.com/a/chinese_chandelier",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/chinese_chandelier.png"
+    "thumb": "sourcing/polyhaven/thumbs/chinese_chandelier.png",
+    "noun_match": false
    },
    {
     "slug": "Lantern_01",
@@ -9261,7 +9497,8 @@
     ],
     "url": "https://polyhaven.com/a/Lantern_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/Lantern_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/Lantern_01.png",
+    "noun_match": true
    },
    {
     "slug": "wooden_lantern_01",
@@ -9302,7 +9539,8 @@
     ],
     "url": "https://polyhaven.com/a/wooden_lantern_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/wooden_lantern_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/wooden_lantern_01.png",
+    "noun_match": true
    },
    {
     "slug": "Chandelier_01",
@@ -9337,7 +9575,8 @@
     ],
     "url": "https://polyhaven.com/a/Chandelier_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/Chandelier_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/Chandelier_01.png",
+    "noun_match": false
    },
    {
     "slug": "Chandelier_03",
@@ -9373,10 +9612,11 @@
     ],
     "url": "https://polyhaven.com/a/Chandelier_03",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/Chandelier_03.png"
+    "thumb": "sourcing/polyhaven/thumbs/Chandelier_03.png",
+    "noun_match": false
    }
   ],
-  "fit": "possible"
+  "fit": "none"
  },
  "WD-02": {
   "type": "models",
@@ -9424,7 +9664,8 @@
     ],
     "url": "https://polyhaven.com/a/fir_tree_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/fir_tree_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/fir_tree_01.png",
+    "noun_match": true
    },
    {
     "slug": "pine_tree_01",
@@ -9467,7 +9708,8 @@
     ],
     "url": "https://polyhaven.com/a/pine_tree_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/pine_tree_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/pine_tree_01.png",
+    "noun_match": true
    },
    {
     "slug": "dead_tree_trunk_02",
@@ -9510,7 +9752,8 @@
     ],
     "url": "https://polyhaven.com/a/dead_tree_trunk_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/dead_tree_trunk_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/dead_tree_trunk_02.png",
+    "noun_match": true
    },
    {
     "slug": "dead_tree_trunk",
@@ -9553,7 +9796,8 @@
     ],
     "url": "https://polyhaven.com/a/dead_tree_trunk",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/dead_tree_trunk.png"
+    "thumb": "sourcing/polyhaven/thumbs/dead_tree_trunk.png",
+    "noun_match": true
    },
    {
     "slug": "jacaranda_tree",
@@ -9596,7 +9840,8 @@
     ],
     "url": "https://polyhaven.com/a/jacaranda_tree",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/jacaranda_tree.png"
+    "thumb": "sourcing/polyhaven/thumbs/jacaranda_tree.png",
+    "noun_match": true
    },
    {
     "slug": "island_tree_01",
@@ -9639,10 +9884,11 @@
     ],
     "url": "https://polyhaven.com/a/island_tree_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/island_tree_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/island_tree_01.png",
+    "noun_match": true
    }
   ],
-  "fit": "possible"
+  "fit": "strong"
  },
  "WD-04": {
   "type": "models",
@@ -9684,7 +9930,8 @@
     ],
     "url": "https://polyhaven.com/a/wooden_stool_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/wooden_stool_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/wooden_stool_01.png",
+    "noun_match": true
    },
    {
     "slug": "WoodenChair_01",
@@ -9720,7 +9967,8 @@
     ],
     "url": "https://polyhaven.com/a/WoodenChair_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/WoodenChair_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/WoodenChair_01.png",
+    "noun_match": true
    },
    {
     "slug": "chinese_stool",
@@ -9754,7 +10002,8 @@
     ],
     "url": "https://polyhaven.com/a/chinese_stool",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/chinese_stool.png"
+    "thumb": "sourcing/polyhaven/thumbs/chinese_stool.png",
+    "noun_match": true
    },
    {
     "slug": "folding_wooden_stool",
@@ -9791,7 +10040,8 @@
     ],
     "url": "https://polyhaven.com/a/folding_wooden_stool",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/folding_wooden_stool.png"
+    "thumb": "sourcing/polyhaven/thumbs/folding_wooden_stool.png",
+    "noun_match": true
    },
    {
     "slug": "wooden_stool_02",
@@ -9828,7 +10078,8 @@
     ],
     "url": "https://polyhaven.com/a/wooden_stool_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/wooden_stool_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/wooden_stool_02.png",
+    "noun_match": true
    },
    {
     "slug": "vintage_day_bed",
@@ -9867,7 +10118,8 @@
     ],
     "url": "https://polyhaven.com/a/vintage_day_bed",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/vintage_day_bed.png"
+    "thumb": "sourcing/polyhaven/thumbs/vintage_day_bed.png",
+    "noun_match": true
    }
   ],
   "fit": "possible"
@@ -9918,7 +10170,8 @@
     ],
     "url": "https://polyhaven.com/a/dead_tree_trunk",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/dead_tree_trunk.png"
+    "thumb": "sourcing/polyhaven/thumbs/dead_tree_trunk.png",
+    "noun_match": false
    },
    {
     "slug": "dead_tree_trunk_02",
@@ -9961,7 +10214,8 @@
     ],
     "url": "https://polyhaven.com/a/dead_tree_trunk_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/dead_tree_trunk_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/dead_tree_trunk_02.png",
+    "noun_match": true
    },
    {
     "slug": "tree_stump_01",
@@ -10004,7 +10258,8 @@
     ],
     "url": "https://polyhaven.com/a/tree_stump_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/tree_stump_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/tree_stump_01.png",
+    "noun_match": true
    },
    {
     "slug": "tree_stump_02",
@@ -10047,7 +10302,8 @@
     ],
     "url": "https://polyhaven.com/a/tree_stump_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/tree_stump_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/tree_stump_02.png",
+    "noun_match": true
    },
    {
     "slug": "dead_quiver_trunk",
@@ -10088,7 +10344,8 @@
     ],
     "url": "https://polyhaven.com/a/dead_quiver_trunk",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/dead_quiver_trunk.png"
+    "thumb": "sourcing/polyhaven/thumbs/dead_quiver_trunk.png",
+    "noun_match": false
    },
    {
     "slug": "bark_debris_01",
@@ -10124,10 +10381,11 @@
     ],
     "url": "https://polyhaven.com/a/bark_debris_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/bark_debris_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/bark_debris_01.png",
+    "noun_match": false
    }
   ],
-  "fit": "possible"
+  "fit": "strong"
  },
  "WD-06": {
   "type": "models",
@@ -10175,7 +10433,8 @@
     ],
     "url": "https://polyhaven.com/a/tree_stump_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/tree_stump_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/tree_stump_01.png",
+    "noun_match": true
    },
    {
     "slug": "tree_stump_02",
@@ -10218,7 +10477,8 @@
     ],
     "url": "https://polyhaven.com/a/tree_stump_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/tree_stump_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/tree_stump_02.png",
+    "noun_match": true
    },
    {
     "slug": "dead_tree_trunk_02",
@@ -10261,7 +10521,8 @@
     ],
     "url": "https://polyhaven.com/a/dead_tree_trunk_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/dead_tree_trunk_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/dead_tree_trunk_02.png",
+    "noun_match": true
    },
    {
     "slug": "dead_tree_trunk",
@@ -10304,7 +10565,8 @@
     ],
     "url": "https://polyhaven.com/a/dead_tree_trunk",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/dead_tree_trunk.png"
+    "thumb": "sourcing/polyhaven/thumbs/dead_tree_trunk.png",
+    "noun_match": false
    },
    {
     "slug": "dead_quiver_trunk",
@@ -10345,7 +10607,8 @@
     ],
     "url": "https://polyhaven.com/a/dead_quiver_trunk",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/dead_quiver_trunk.png"
+    "thumb": "sourcing/polyhaven/thumbs/dead_quiver_trunk.png",
+    "noun_match": false
    },
    {
     "slug": "bark_debris_01",
@@ -10381,7 +10644,8 @@
     ],
     "url": "https://polyhaven.com/a/bark_debris_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/bark_debris_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/bark_debris_01.png",
+    "noun_match": false
    }
   ],
   "fit": "strong"
@@ -10427,7 +10691,8 @@
     ],
     "url": "https://polyhaven.com/a/brick_wall_09",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/brick_wall_09.png"
+    "thumb": "sourcing/polyhaven/thumbs/brick_wall_09.png",
+    "noun_match": true
    },
    {
     "slug": "red_bricks_04",
@@ -10464,7 +10729,8 @@
     ],
     "url": "https://polyhaven.com/a/red_bricks_04",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/red_bricks_04.png"
+    "thumb": "sourcing/polyhaven/thumbs/red_bricks_04.png",
+    "noun_match": true
    },
    {
     "slug": "brick_wall_001",
@@ -10501,7 +10767,8 @@
     ],
     "url": "https://polyhaven.com/a/brick_wall_001",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/brick_wall_001.png"
+    "thumb": "sourcing/polyhaven/thumbs/brick_wall_001.png",
+    "noun_match": true
    },
    {
     "slug": "red_brick",
@@ -10536,7 +10803,8 @@
     ],
     "url": "https://polyhaven.com/a/red_brick",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/red_brick.png"
+    "thumb": "sourcing/polyhaven/thumbs/red_brick.png",
+    "noun_match": true
    },
    {
     "slug": "exterior_wall_cladding_02",
@@ -10576,7 +10844,8 @@
     ],
     "url": "https://polyhaven.com/a/exterior_wall_cladding_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/exterior_wall_cladding_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/exterior_wall_cladding_02.png",
+    "noun_match": true
    },
    {
     "slug": "red_bricks_02",
@@ -10618,7 +10887,8 @@
     ],
     "url": "https://polyhaven.com/a/red_bricks_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/red_bricks_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/red_bricks_02.png",
+    "noun_match": true
    }
   ],
   "fit": "strong"
@@ -10664,7 +10934,8 @@
     ],
     "url": "https://polyhaven.com/a/stone_block_wall",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/stone_block_wall.png"
+    "thumb": "sourcing/polyhaven/thumbs/stone_block_wall.png",
+    "noun_match": true
    },
    {
     "slug": "medieval_blocks_06",
@@ -10705,7 +10976,8 @@
     ],
     "url": "https://polyhaven.com/a/medieval_blocks_06",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/medieval_blocks_06.png"
+    "thumb": "sourcing/polyhaven/thumbs/medieval_blocks_06.png",
+    "noun_match": true
    },
    {
     "slug": "stone_wall_05",
@@ -10742,7 +11014,8 @@
     ],
     "url": "https://polyhaven.com/a/stone_wall_05",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/stone_wall_05.png"
+    "thumb": "sourcing/polyhaven/thumbs/stone_wall_05.png",
+    "noun_match": true
    },
    {
     "slug": "stone_brick_wall_001",
@@ -10778,7 +11051,8 @@
     ],
     "url": "https://polyhaven.com/a/stone_brick_wall_001",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/stone_brick_wall_001.png"
+    "thumb": "sourcing/polyhaven/thumbs/stone_brick_wall_001.png",
+    "noun_match": true
    },
    {
     "slug": "medieval_blocks_03",
@@ -10813,7 +11087,8 @@
     ],
     "url": "https://polyhaven.com/a/medieval_blocks_03",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/medieval_blocks_03.png"
+    "thumb": "sourcing/polyhaven/thumbs/medieval_blocks_03.png",
+    "noun_match": true
    },
    {
     "slug": "rough_block_wall",
@@ -10854,7 +11129,8 @@
     ],
     "url": "https://polyhaven.com/a/rough_block_wall",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/rough_block_wall.png"
+    "thumb": "sourcing/polyhaven/thumbs/rough_block_wall.png",
+    "noun_match": true
    }
   ],
   "fit": "possible"
@@ -10903,7 +11179,8 @@
     ],
     "url": "https://polyhaven.com/a/concrete_wall_001",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/concrete_wall_001.png"
+    "thumb": "sourcing/polyhaven/thumbs/concrete_wall_001.png",
+    "noun_match": true
    },
    {
     "slug": "beige_wall_002",
@@ -10942,7 +11219,8 @@
     ],
     "url": "https://polyhaven.com/a/beige_wall_002",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/beige_wall_002.png"
+    "thumb": "sourcing/polyhaven/thumbs/beige_wall_002.png",
+    "noun_match": true
    },
    {
     "slug": "beige_wall_001",
@@ -10980,7 +11258,8 @@
     ],
     "url": "https://polyhaven.com/a/beige_wall_001",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/beige_wall_001.png"
+    "thumb": "sourcing/polyhaven/thumbs/beige_wall_001.png",
+    "noun_match": true
    },
    {
     "slug": "white_bricks",
@@ -11017,7 +11296,8 @@
     ],
     "url": "https://polyhaven.com/a/white_bricks",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/white_bricks.png"
+    "thumb": "sourcing/polyhaven/thumbs/white_bricks.png",
+    "noun_match": true
    },
    {
     "slug": "preconcrete_wall_001",
@@ -11058,7 +11338,8 @@
     ],
     "url": "https://polyhaven.com/a/preconcrete_wall_001",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/preconcrete_wall_001.png"
+    "thumb": "sourcing/polyhaven/thumbs/preconcrete_wall_001.png",
+    "noun_match": true
    },
    {
     "slug": "castle_brick_02_white",
@@ -11092,7 +11373,8 @@
     ],
     "url": "https://polyhaven.com/a/castle_brick_02_white",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/castle_brick_02_white.png"
+    "thumb": "sourcing/polyhaven/thumbs/castle_brick_02_white.png",
+    "noun_match": true
    }
   ],
   "fit": "possible"
@@ -11141,7 +11423,8 @@
     ],
     "url": "https://polyhaven.com/a/park_dirt",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/park_dirt.png"
+    "thumb": "sourcing/polyhaven/thumbs/park_dirt.png",
+    "noun_match": true
    },
    {
     "slug": "grass_ground",
@@ -11177,7 +11460,8 @@
     ],
     "url": "https://polyhaven.com/a/grass_ground",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/grass_ground.png"
+    "thumb": "sourcing/polyhaven/thumbs/grass_ground.png",
+    "noun_match": false
    },
    {
     "slug": "grass_path_3",
@@ -11213,7 +11497,8 @@
     ],
     "url": "https://polyhaven.com/a/grass_path_3",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/grass_path_3.png"
+    "thumb": "sourcing/polyhaven/thumbs/grass_path_3.png",
+    "noun_match": false
    },
    {
     "slug": "park_sand",
@@ -11247,7 +11532,8 @@
     ],
     "url": "https://polyhaven.com/a/park_sand",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/park_sand.png"
+    "thumb": "sourcing/polyhaven/thumbs/park_sand.png",
+    "noun_match": true
    },
    {
     "slug": "grass_path_2",
@@ -11283,7 +11569,8 @@
     ],
     "url": "https://polyhaven.com/a/grass_path_2",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/grass_path_2.png"
+    "thumb": "sourcing/polyhaven/thumbs/grass_path_2.png",
+    "noun_match": false
    },
    {
     "slug": "rocky_terrain_02",
@@ -11324,7 +11611,8 @@
     ],
     "url": "https://polyhaven.com/a/rocky_terrain_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/rocky_terrain_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/rocky_terrain_02.png",
+    "noun_match": false
    }
   ],
   "fit": "possible"
@@ -11367,7 +11655,8 @@
     ],
     "url": "https://polyhaven.com/a/fire_alarm",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/fire_alarm.png"
+    "thumb": "sourcing/polyhaven/thumbs/fire_alarm.png",
+    "noun_match": true
    },
    {
     "slug": "tea_set_01",
@@ -11409,7 +11698,8 @@
     ],
     "url": "https://polyhaven.com/a/tea_set_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/tea_set_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/tea_set_01.png",
+    "noun_match": true
    },
    {
     "slug": "vintage_telephone_wall_clock",
@@ -11445,7 +11735,8 @@
     ],
     "url": "https://polyhaven.com/a/vintage_telephone_wall_clock",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/vintage_telephone_wall_clock.png"
+    "thumb": "sourcing/polyhaven/thumbs/vintage_telephone_wall_clock.png",
+    "noun_match": true
    },
    {
     "slug": "ArmChair_01",
@@ -11482,7 +11773,8 @@
     ],
     "url": "https://polyhaven.com/a/ArmChair_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/ArmChair_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/ArmChair_01.png",
+    "noun_match": true
    },
    {
     "slug": "stone_01",
@@ -11519,7 +11811,8 @@
     ],
     "url": "https://polyhaven.com/a/stone_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/stone_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/stone_01.png",
+    "noun_match": false
    },
    {
     "slug": "ClassicNightstand_01",
@@ -11553,7 +11846,8 @@
     ],
     "url": "https://polyhaven.com/a/ClassicNightstand_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/ClassicNightstand_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/ClassicNightstand_01.png",
+    "noun_match": true
    }
   ],
   "fit": "none"
@@ -11599,7 +11893,8 @@
     ],
     "url": "https://polyhaven.com/a/moon_rock_04",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/moon_rock_04.png"
+    "thumb": "sourcing/polyhaven/thumbs/moon_rock_04.png",
+    "noun_match": false
    },
    {
     "slug": "rock_face_02",
@@ -11641,7 +11936,8 @@
     ],
     "url": "https://polyhaven.com/a/rock_face_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/rock_face_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/rock_face_02.png",
+    "noun_match": false
    },
    {
     "slug": "cross_pein_hammer",
@@ -11679,7 +11975,8 @@
     ],
     "url": "https://polyhaven.com/a/cross_pein_hammer",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/cross_pein_hammer.png"
+    "thumb": "sourcing/polyhaven/thumbs/cross_pein_hammer.png",
+    "noun_match": true
    },
    {
     "slug": "mountainside",
@@ -11721,7 +12018,8 @@
     ],
     "url": "https://polyhaven.com/a/mountainside",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/mountainside.png"
+    "thumb": "sourcing/polyhaven/thumbs/mountainside.png",
+    "noun_match": false
    },
    {
     "slug": "moon_rock_07",
@@ -11759,7 +12057,8 @@
     ],
     "url": "https://polyhaven.com/a/moon_rock_07",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/moon_rock_07.png"
+    "thumb": "sourcing/polyhaven/thumbs/moon_rock_07.png",
+    "noun_match": false
    },
    {
     "slug": "moon_rock_06",
@@ -11797,7 +12096,8 @@
     ],
     "url": "https://polyhaven.com/a/moon_rock_06",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/moon_rock_06.png"
+    "thumb": "sourcing/polyhaven/thumbs/moon_rock_06.png",
+    "noun_match": false
    }
   ],
   "fit": "none"
@@ -11846,7 +12146,8 @@
     ],
     "url": "https://polyhaven.com/a/ornate_mirror_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/ornate_mirror_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/ornate_mirror_01.png",
+    "noun_match": true
    },
    {
     "slug": "ClassicNightstand_01",
@@ -11880,7 +12181,8 @@
     ],
     "url": "https://polyhaven.com/a/ClassicNightstand_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/ClassicNightstand_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/ClassicNightstand_01.png",
+    "noun_match": true
    },
    {
     "slug": "lantern_chandelier_01",
@@ -11919,7 +12221,8 @@
     ],
     "url": "https://polyhaven.com/a/lantern_chandelier_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/lantern_chandelier_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/lantern_chandelier_01.png",
+    "noun_match": true
    },
    {
     "slug": "ClassicConsole_01",
@@ -11953,7 +12256,8 @@
     ],
     "url": "https://polyhaven.com/a/ClassicConsole_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/ClassicConsole_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/ClassicConsole_01.png",
+    "noun_match": true
    },
    {
     "slug": "GreenChair_01",
@@ -11988,7 +12292,8 @@
     ],
     "url": "https://polyhaven.com/a/GreenChair_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/GreenChair_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/GreenChair_01.png",
+    "noun_match": true
    },
    {
     "slug": "wooden_candlestick",
@@ -12023,7 +12328,8 @@
     ],
     "url": "https://polyhaven.com/a/wooden_candlestick",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/wooden_candlestick.png"
+    "thumb": "sourcing/polyhaven/thumbs/wooden_candlestick.png",
+    "noun_match": true
    }
   ],
   "fit": "none"
@@ -12073,7 +12379,8 @@
     ],
     "url": "https://polyhaven.com/a/gate_latch_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/gate_latch_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/gate_latch_01.png",
+    "noun_match": false
    },
    {
     "slug": "large_iron_gate",
@@ -12109,7 +12416,8 @@
     ],
     "url": "https://polyhaven.com/a/large_iron_gate",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/large_iron_gate.png"
+    "thumb": "sourcing/polyhaven/thumbs/large_iron_gate.png",
+    "noun_match": false
    },
    {
     "slug": "wooden_stool_01",
@@ -12146,7 +12454,8 @@
     ],
     "url": "https://polyhaven.com/a/wooden_stool_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/wooden_stool_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/wooden_stool_01.png",
+    "noun_match": false
    },
    {
     "slug": "chinese_stool",
@@ -12180,7 +12489,8 @@
     ],
     "url": "https://polyhaven.com/a/chinese_stool",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/chinese_stool.png"
+    "thumb": "sourcing/polyhaven/thumbs/chinese_stool.png",
+    "noun_match": false
    },
    {
     "slug": "folding_wooden_stool",
@@ -12217,7 +12527,8 @@
     ],
     "url": "https://polyhaven.com/a/folding_wooden_stool",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/folding_wooden_stool.png"
+    "thumb": "sourcing/polyhaven/thumbs/folding_wooden_stool.png",
+    "noun_match": false
    },
    {
     "slug": "wooden_stool_02",
@@ -12254,10 +12565,11 @@
     ],
     "url": "https://polyhaven.com/a/wooden_stool_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/wooden_stool_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/wooden_stool_02.png",
+    "noun_match": false
    }
   ],
-  "fit": "possible"
+  "fit": "none"
  },
  "TN-16": {
   "type": "models",
@@ -12300,7 +12612,8 @@
     ],
     "url": "https://polyhaven.com/a/standing_chalkboard_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/standing_chalkboard_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/standing_chalkboard_01.png",
+    "noun_match": false
    },
    {
     "slug": "modular_street_seating",
@@ -12337,7 +12650,8 @@
     ],
     "url": "https://polyhaven.com/a/modular_street_seating",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/modular_street_seating.png"
+    "thumb": "sourcing/polyhaven/thumbs/modular_street_seating.png",
+    "noun_match": false
    },
    {
     "slug": "CheeseBox_01",
@@ -12377,7 +12691,8 @@
     ],
     "url": "https://polyhaven.com/a/CheeseBox_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/CheeseBox_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/CheeseBox_01.png",
+    "noun_match": false
    },
    {
     "slug": "CoffeeCart_01",
@@ -12419,7 +12734,8 @@
     ],
     "url": "https://polyhaven.com/a/CoffeeCart_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/CoffeeCart_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/CoffeeCart_01.png",
+    "noun_match": false
    },
    {
     "slug": "mountainside",
@@ -12461,7 +12777,8 @@
     ],
     "url": "https://polyhaven.com/a/mountainside",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/mountainside.png"
+    "thumb": "sourcing/polyhaven/thumbs/mountainside.png",
+    "noun_match": false
    },
    {
     "slug": "wooden_crate_01",
@@ -12501,10 +12818,11 @@
     ],
     "url": "https://polyhaven.com/a/wooden_crate_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/wooden_crate_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/wooden_crate_01.png",
+    "noun_match": false
    }
   ],
-  "fit": "possible"
+  "fit": "none"
  },
  "LN-01": {
   "type": "textures",
@@ -12546,7 +12864,8 @@
     ],
     "url": "https://polyhaven.com/a/yellow_bricks",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/yellow_bricks.png"
+    "thumb": "sourcing/polyhaven/thumbs/yellow_bricks.png",
+    "noun_match": true
    },
    {
     "slug": "yellow_brick",
@@ -12581,7 +12900,8 @@
     ],
     "url": "https://polyhaven.com/a/yellow_brick",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/yellow_brick.png"
+    "thumb": "sourcing/polyhaven/thumbs/yellow_brick.png",
+    "noun_match": true
    },
    {
     "slug": "yellow_stone_wall",
@@ -12621,7 +12941,8 @@
     ],
     "url": "https://polyhaven.com/a/yellow_stone_wall",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/yellow_stone_wall.png"
+    "thumb": "sourcing/polyhaven/thumbs/yellow_stone_wall.png",
+    "noun_match": true
    },
    {
     "slug": "painted_worn_brick",
@@ -12655,7 +12976,8 @@
     ],
     "url": "https://polyhaven.com/a/painted_worn_brick",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/painted_worn_brick.png"
+    "thumb": "sourcing/polyhaven/thumbs/painted_worn_brick.png",
+    "noun_match": true
    },
    {
     "slug": "brown_brick_02",
@@ -12691,7 +13013,8 @@
     ],
     "url": "https://polyhaven.com/a/brown_brick_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/brown_brick_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/brown_brick_02.png",
+    "noun_match": true
    },
    {
     "slug": "dark_brick_wall",
@@ -12728,7 +13051,8 @@
     ],
     "url": "https://polyhaven.com/a/dark_brick_wall",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/dark_brick_wall.png"
+    "thumb": "sourcing/polyhaven/thumbs/dark_brick_wall.png",
+    "noun_match": true
    }
   ],
   "fit": "possible"
@@ -12777,7 +13101,8 @@
     ],
     "url": "https://polyhaven.com/a/medieval_blocks_06",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/medieval_blocks_06.png"
+    "thumb": "sourcing/polyhaven/thumbs/medieval_blocks_06.png",
+    "noun_match": true
    },
    {
     "slug": "stone_brick_wall_001",
@@ -12813,7 +13138,8 @@
     ],
     "url": "https://polyhaven.com/a/stone_brick_wall_001",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/stone_brick_wall_001.png"
+    "thumb": "sourcing/polyhaven/thumbs/stone_brick_wall_001.png",
+    "noun_match": true
    },
    {
     "slug": "medieval_blocks_03",
@@ -12848,7 +13174,8 @@
     ],
     "url": "https://polyhaven.com/a/medieval_blocks_03",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/medieval_blocks_03.png"
+    "thumb": "sourcing/polyhaven/thumbs/medieval_blocks_03.png",
+    "noun_match": true
    },
    {
     "slug": "white_sandstone_blocks_02",
@@ -12882,7 +13209,8 @@
     ],
     "url": "https://polyhaven.com/a/white_sandstone_blocks_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/white_sandstone_blocks_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/white_sandstone_blocks_02.png",
+    "noun_match": true
    },
    {
     "slug": "seaworn_stone_tiles",
@@ -12921,7 +13249,8 @@
     ],
     "url": "https://polyhaven.com/a/seaworn_stone_tiles",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/seaworn_stone_tiles.png"
+    "thumb": "sourcing/polyhaven/thumbs/seaworn_stone_tiles.png",
+    "noun_match": true
    },
    {
     "slug": "rough_block_wall",
@@ -12962,7 +13291,8 @@
     ],
     "url": "https://polyhaven.com/a/rough_block_wall",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/rough_block_wall.png"
+    "thumb": "sourcing/polyhaven/thumbs/rough_block_wall.png",
+    "noun_match": true
    }
   ],
   "fit": "possible"
@@ -13011,7 +13341,8 @@
     ],
     "url": "https://polyhaven.com/a/utility_box_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/utility_box_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/utility_box_02.png",
+    "noun_match": true
    },
    {
     "slug": "modular_street_seating",
@@ -13048,7 +13379,8 @@
     ],
     "url": "https://polyhaven.com/a/modular_street_seating",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/modular_street_seating.png"
+    "thumb": "sourcing/polyhaven/thumbs/modular_street_seating.png",
+    "noun_match": true
    },
    {
     "slug": "street_lamp_02",
@@ -13087,7 +13419,8 @@
     ],
     "url": "https://polyhaven.com/a/street_lamp_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/street_lamp_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/street_lamp_02.png",
+    "noun_match": true
    },
    {
     "slug": "utility_box_01",
@@ -13128,7 +13461,8 @@
     ],
     "url": "https://polyhaven.com/a/utility_box_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/utility_box_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/utility_box_01.png",
+    "noun_match": false
    },
    {
     "slug": "metal_tool_chest",
@@ -13172,7 +13506,8 @@
     ],
     "url": "https://polyhaven.com/a/metal_tool_chest",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/metal_tool_chest.png"
+    "thumb": "sourcing/polyhaven/thumbs/metal_tool_chest.png",
+    "noun_match": true
    },
    {
     "slug": "fire_alarm",
@@ -13207,7 +13542,8 @@
     ],
     "url": "https://polyhaven.com/a/fire_alarm",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/fire_alarm.png"
+    "thumb": "sourcing/polyhaven/thumbs/fire_alarm.png",
+    "noun_match": true
    }
   ],
   "fit": "none"
@@ -13256,7 +13592,8 @@
     ],
     "url": "https://polyhaven.com/a/modular_chainlink_fence",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/modular_chainlink_fence.png"
+    "thumb": "sourcing/polyhaven/thumbs/modular_chainlink_fence.png",
+    "noun_match": false
    },
    {
     "slug": "caged_hanging_light",
@@ -13294,7 +13631,8 @@
     ],
     "url": "https://polyhaven.com/a/caged_hanging_light",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/caged_hanging_light.png"
+    "thumb": "sourcing/polyhaven/thumbs/caged_hanging_light.png",
+    "noun_match": false
    },
    {
     "slug": "concrete_road_barrier_02",
@@ -13330,7 +13668,8 @@
     ],
     "url": "https://polyhaven.com/a/concrete_road_barrier_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/concrete_road_barrier_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/concrete_road_barrier_02.png",
+    "noun_match": false
    },
    {
     "slug": "rollershutter_window_03",
@@ -13366,7 +13705,8 @@
     ],
     "url": "https://polyhaven.com/a/rollershutter_window_03",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/rollershutter_window_03.png"
+    "thumb": "sourcing/polyhaven/thumbs/rollershutter_window_03.png",
+    "noun_match": false
    },
    {
     "slug": "gate_latch_01",
@@ -13408,7 +13748,8 @@
     ],
     "url": "https://polyhaven.com/a/gate_latch_01",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/gate_latch_01.png"
+    "thumb": "sourcing/polyhaven/thumbs/gate_latch_01.png",
+    "noun_match": false
    },
    {
     "slug": "security_camera_02",
@@ -13448,10 +13789,11 @@
     ],
     "url": "https://polyhaven.com/a/security_camera_02",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/security_camera_02.png"
+    "thumb": "sourcing/polyhaven/thumbs/security_camera_02.png",
+    "noun_match": false
    }
   ],
-  "fit": "possible"
+  "fit": "none"
  },
  "SH-75": {
   "type": "hdris",
@@ -13488,7 +13830,8 @@
     ],
     "url": "https://polyhaven.com/a/pizzo_pernice_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/pizzo_pernice_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/pizzo_pernice_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "kloofendal_43d_clear_puresky",
@@ -13520,7 +13863,8 @@
     ],
     "url": "https://polyhaven.com/a/kloofendal_43d_clear_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/kloofendal_43d_clear_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/kloofendal_43d_clear_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "syferfontein_1d_clear_puresky",
@@ -13552,7 +13896,8 @@
     ],
     "url": "https://polyhaven.com/a/syferfontein_1d_clear_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/syferfontein_1d_clear_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/syferfontein_1d_clear_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "qwantani_sunrise_puresky",
@@ -13584,7 +13929,8 @@
     ],
     "url": "https://polyhaven.com/a/qwantani_sunrise_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/qwantani_sunrise_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/qwantani_sunrise_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "qwantani_afternoon_puresky",
@@ -13616,7 +13962,8 @@
     ],
     "url": "https://polyhaven.com/a/qwantani_afternoon_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/qwantani_afternoon_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/qwantani_afternoon_puresky.png",
+    "noun_match": true
    },
    {
     "slug": "syferfontein_6d_clear_puresky",
@@ -13648,7 +13995,8 @@
     ],
     "url": "https://polyhaven.com/a/syferfontein_6d_clear_puresky",
     "licence": "CC0 1.0 (public domain)",
-    "thumb": "sourcing/polyhaven/thumbs/syferfontein_6d_clear_puresky.png"
+    "thumb": "sourcing/polyhaven/thumbs/syferfontein_6d_clear_puresky.png",
+    "noun_match": true
    }
   ],
   "fit": "strong"

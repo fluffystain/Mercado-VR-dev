@@ -156,6 +156,22 @@ def score_candidate(e, q, slug, meta, search_score):
     s = 0.65 * (search_score if search_score is not None else 0.0) + 0.25 * overlap + 0.10 * res_ok
     return round(s, 3), round(overlap, 2)
 
+def stem(w):
+    w = w.lower()
+    for suf in ('ies', 'es', 's'):
+        if len(w) > 4 and w.endswith(suf): return w[:-len(suf)] + ('y' if suf == 'ies' else '')
+    return w
+def fit_of(query, t, cands, strong=0.62, possible=0.45):
+    """Fit grade. A candidate only counts if its name, tags or categories contain one of the object
+    nouns of the first query (stemmed): free-text similarity alone matched vans to crates."""
+    head = {stem(w) for w in tokens(query.split(' | ')[0]) if w not in STOP}
+    def hit(c): return bool(head & {stem(w) for w in tokens(' '.join([c.get('name') or ''] + c.get('tags', []) + c.get('categories', [])))})
+    ok = [c for c in cands if hit(c)]
+    for c in cands: c['noun_match'] = hit(c)
+    if t == 'models': strong, possible = 0.58, 0.5
+    best = max((c['score'] for c in ok), default=0)
+    return 'strong' if best >= strong else 'possible' if best >= possible else 'none'
+
 def search(q, t, limit=20):
     try:
         r = api('/search', q=q, t=t, limit=limit)
@@ -208,7 +224,7 @@ def cmd_shortlist(a):
         for c in cands: c['thumb'] = thumb(c['slug'], cats[t][c['slug']])
         best = cands[0]['score'] if cands else 0
         sl[i] = {'type': t, 'query': r['query'], 'shortlisted_at': now(), 'candidates': cands,
-                 'fit': 'strong' if best >= a.strong else 'possible' if best >= a.possible else 'none'}
+                 'fit': fit_of(r['query'], t, cands, a.strong, a.possible)}
         print(f"{i:7} {t:8} '{r['query']}' -> " + (', '.join(f"{c['slug']} {c['score']}" for c in cands[:3]) or 'no match') + f"  [{sl[i]['fit']}]")
     os.makedirs(OUT, exist_ok=True); json.dump(sl, open(path, 'w'), indent=1)
 
@@ -435,6 +451,8 @@ def cmd_register(a):
 def cmd_report(a):
     audit = json.load(open(os.path.join(OUT, 'audit.json')))
     sl = json.load(open(os.path.join(OUT, 'shortlist.json'))) if os.path.exists(os.path.join(OUT, 'shortlist.json')) else {}
+    for i, v in sl.items(): v['fit'] = fit_of(v['query'], v['type'], v['candidates'])   # current grading rules
+    json.dump(sl, open(os.path.join(OUT, 'shortlist.json'), 'w'), indent=1)
     _, lock = lockfile()
     by = lambda f: [r for r in audit if f(r)]
     eligible = by(lambda r: r['ph_type']); strong = [r for r in eligible if sl.get(r['id'], {}).get('fit') == 'strong']
