@@ -105,6 +105,8 @@ def classify(e):
     if cat in ('Prop', 'Landmark', 'Vegetation model', 'Vegetation') and f.endswith(('.glb', '.gltf')):
         if 'none' in e['replaces'].lower() and cat != 'Prop': return None, 'nothing to replace'
         return 'models', '3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score'
+    if cat == 'Vegetation' and 'grass' not in e['replaces'].lower():   # art direction: real trees and plants instead of leaf cards
+        return 'models', 'vegetation: a CC0 tree or plant model replaces the leaf cards (dense: goes through the model pipeline LODs)'
     if cat == 'Decal': return None, 'decal with transparency: Poly Haven textures are opaque tiling materials'
     return None, {'Character': 'characters are bespoke (rigged, regional clothing)', 'Interface': 'interface art', 'Signage': 'bespoke lettering',
                   'Trim sheet / facade atlas': 'bespoke atlas', 'Building kit': 'bespoke modular kit', 'Goods atlas': 'bespoke atlas',

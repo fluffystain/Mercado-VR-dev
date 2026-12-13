@@ -264,9 +264,9 @@
   "pack": "shared",
   "category": "Vegetation",
   "replaces": "Lollipop tree canopies",
-  "ph_type": null,
-  "query": null,
-  "reason": "alpha cards / shader grass",
+  "ph_type": "models",
+  "query": "Leaf-card texture atlas game trees | eight clusters oak | beech",
+  "reason": "vegetation: a CC0 tree or plant model replaces the leaf cards (dense: goes through the model pipeline LODs)",
   "bespoke_kept": false
  },
  {
@@ -274,9 +274,9 @@
   "pack": "shared",
   "category": "Vegetation",
   "replaces": "Cone trees",
-  "ph_type": null,
-  "query": null,
-  "reason": "alpha cards / shader grass",
+  "ph_type": "models",
+  "query": "Leaf-card texture atlas conifer branches | Scots pine yew sprays | even lighting",
+  "reason": "vegetation: a CC0 tree or plant model replaces the leaf cards (dense: goes through the model pipeline LODs)",
   "bespoke_kept": false
  },
  {
@@ -284,9 +284,9 @@
   "pack": "shared",
   "category": "Vegetation",
   "replaces": "Box hedges",
-  "ph_type": null,
-  "query": null,
-  "reason": "alpha cards / shader grass",
+  "ph_type": "models",
+  "query": "Seamless tileable texture straight-on flat even lighting no",
+  "reason": "vegetation: a CC0 tree or plant model replaces the leaf cards (dense: goes through the model pipeline LODs)",
   "bespoke_kept": false
  },
  {
@@ -854,9 +854,9 @@
   "pack": "mercado",
   "category": "Vegetation",
   "replaces": "Plaza trees and pot plants",
-  "ph_type": null,
-  "query": null,
-  "reason": "alpha cards / shader grass",
+  "ph_type": "models",
+  "query": "Leaf-card texture atlas transparent background | Indian laurel fig | bougainvillea magenta bracts",
+  "reason": "vegetation: a CC0 tree or plant model replaces the leaf cards (dense: goes through the model pipeline LODs)",
   "bespoke_kept": false
  },
  {
@@ -1444,9 +1444,9 @@
   "pack": "london",
   "category": "Vegetation",
   "replaces": "Lollipop trees",
-  "ph_type": null,
-  "query": null,
-  "reason": "alpha cards / shader grass",
+  "ph_type": "models",
+  "query": "Leaf-card texture atlas London plane trees | eight clusters large maple-like leaves | plus two patches mottled peeling bark",
+  "reason": "vegetation: a CC0 tree or plant model replaces the leaf cards (dense: goes through the model pipeline LODs)",
   "bespoke_kept": false
  },
  {
