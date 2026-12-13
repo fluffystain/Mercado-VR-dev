@@ -515,7 +515,7 @@
   "category": "Prop",
   "replaces": "Box-built stalls (styles market, shop, kiosk)",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "modular market stall kit | steel tube frame | timber trestle counter",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -525,7 +525,7 @@
   "category": "Prop",
   "replaces": "Town square gazebos",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "white pop-up market gazebo straight legs scalloped",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -535,7 +535,7 @@
   "category": "Prop",
   "replaces": "Box-built CCTV cameras",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "CCTV cameras | wall-mounted bullet camera bracket | dome camera",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -545,7 +545,7 @@
   "category": "Prop",
   "replaces": "Lamp posts (London style and others)",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "street lamps | black Victorian cast-iron lamp post | modern grey LED column",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -555,7 +555,7 @@
   "category": "Prop",
   "replaces": "Box benches",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "benches | park bench wooden slats cast-iron | wrought-iron plaza bench",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -565,7 +565,7 @@
   "category": "Prop",
   "replaces": "Postbox, phone box, bins, bollards",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "british street furniture kit | red pillar postbox without royal cypher | red telephone kiosk",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -575,7 +575,7 @@
   "category": "Prop",
   "replaces": "Box-built cars",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "generic modern cars no badges | small hatchback | family estate",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -585,7 +585,7 @@
   "category": "Prop",
   "replaces": "Line bicycles",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "bicycles | Japanese mamachari front basket | city hybrid",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -595,7 +595,7 @@
   "category": "Prop",
   "replaces": "Box ice cream van",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "classic British ice cream van cream pastel",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -605,7 +605,7 @@
   "category": "Prop",
   "replaces": "Cone umbrellas (v6)",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "open umbrellas | black classic | clear plastic Japanese umbrella",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -755,7 +755,7 @@
   "category": "Material (tileable PBR)",
   "replaces": "Stucco walls (procedural 'stucco' set)",
   "ph_type": "textures",
-  "query": "lime-washed plaster wall from Oaxaca faded pastel pink with patches",
+  "query": "lime-washed plaster wall Oaxaca faded pastel pink patches",
   "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
   "bespoke_kept": true
  },
@@ -805,7 +805,7 @@
   "category": "Landmark",
   "replaces": "Box church front",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "baroque Mexican parish church facade green cantera",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -815,7 +815,7 @@
   "category": "Landmark",
   "replaces": "Cylinder fountain",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "colonial plaza fountain octagonal stone basin",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -865,7 +865,7 @@
   "category": "Vegetation model",
   "replaces": "Sphere-cluster trees",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "plaza trees Mexican town square | clipped Indian laurel fig | jacaranda bloom",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -945,7 +945,7 @@
   "category": "Prop",
   "replaces": "Canvas papel picado",
   "ph_type": "models",
-  "query": "Flat front-on texture of a string of Mexican papel picado",
+  "query": "Flat front-on texture string Mexican",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -955,7 +955,7 @@
   "category": "Prop",
   "replaces": "Box carts",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "Mexican street vendor carts | tricycle cart umbrella | elote cart steaming pot",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -995,7 +995,7 @@
   "category": "Material (tileable PBR)",
   "replaces": "Shop shutters",
   "ph_type": "textures",
-  "query": "painted roller shutter of a small Japanese shop horizontal slats",
+  "query": "painted roller shutter small Japanese shop horizontal slats",
   "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
   "bespoke_kept": false
  },
@@ -1095,7 +1095,7 @@
   "category": "Prop",
   "replaces": "Box vending machines",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "Japanese street vending machines lit drinks display",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -1105,7 +1105,7 @@
   "category": "Prop",
   "replaces": "Line utility poles",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "Japanese concrete utility poles transformers crossarms street",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -1115,7 +1115,7 @@
   "category": "Prop",
   "replaces": "None (sound only)",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "japanese railway level crossing yellow black",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -1125,7 +1125,7 @@
   "category": "Prop",
   "replaces": "None",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "white paper chochin lanterns vertical nobori",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -1155,7 +1155,7 @@
   "category": "Vegetation model",
   "replaces": "Sphere-cluster and cone trees",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "English woodland trees shown whole trunk | pedunculate oak | beech",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -1175,7 +1175,7 @@
   "category": "Prop",
   "replaces": "Box boardwalk, posts and benches",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "english woodland path furniture kit | timber boardwalk sections | wooden stile",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -1185,7 +1185,7 @@
   "category": "Prop",
   "replaces": "Flat pond disc",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "woodland pond edge kit | muddy bank pieces | fallen log",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -1195,7 +1195,7 @@
   "category": "Prop",
   "replaces": "None",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "pieces woodland deadwood | fallen mossy log | tree stump",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -1235,7 +1235,7 @@
   "category": "Material (tileable PBR)",
   "replaces": "Town centre stone buildings",
   "ph_type": "textures",
-  "query": "honey-coloured Cotswold limestone rubble wall with dressed blocks warm golden",
+  "query": "honey-coloured Cotswold limestone rubble wall dressed blocks warm golden",
   "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
   "bespoke_kept": false
  },
@@ -1245,7 +1245,7 @@
   "category": "Material (tileable PBR)",
   "replaces": "Rendered houses",
   "ph_type": "textures",
-  "query": "painted pebbledash render on a British semi-detached house off-white",
+  "query": "painted pebbledash render British semi-detached house off-white",
   "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
   "bespoke_kept": false
  },
@@ -1255,7 +1255,7 @@
   "category": "Material (tileable PBR)",
   "replaces": "Park lawn base",
   "ph_type": "textures",
-  "query": "mown park lawn seen from above mixed grasses and a",
+  "query": "mown park lawn mixed grasses",
   "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
   "bespoke_kept": false
  },
@@ -1295,7 +1295,7 @@
   "category": "Landmark",
   "replaces": "Box station front",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "small Victorian English railway station building red",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -1345,7 +1345,7 @@
   "category": "Landmark",
   "replaces": "Box memorial",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "english market cross monument honey limestone stepped",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -1355,7 +1355,7 @@
   "category": "Landmark",
   "replaces": "Cylinder bandstand",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "victorian park bandstand octagonal green cast-iron columns ornate",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -1365,7 +1365,7 @@
   "category": "Prop",
   "replaces": "Box barn, hedges and gates",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "english rural kit | timber field gate | wooden stile",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -1375,7 +1375,7 @@
   "category": "Prop",
   "replaces": "Box kiosk, benches, bins",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "english country park kit | timber caf kiosk serving hatch | park benches plaques",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -1395,7 +1395,7 @@
   "category": "Material (tileable PBR)",
   "replaces": "Brick walls (procedural 'brick' set)",
   "ph_type": "textures",
-  "query": "london yellow stock brick wall in Flemish bond soot-darkened and",
+  "query": "london yellow stock brick wall Flemish bond soot-darkened",
   "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
   "bespoke_kept": false
  },
@@ -1405,7 +1405,7 @@
   "category": "Material (tileable PBR)",
   "replaces": "Stone dressings, banks",
   "ph_type": "textures",
-  "query": "portland limestone ashlar blocks pale cream with fossil shell flecks",
+  "query": "portland limestone ashlar blocks pale cream fossil shell flecks",
   "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
   "bespoke_kept": false
  },
@@ -1455,7 +1455,7 @@
   "category": "Prop",
   "replaces": "None (traffic sound only)",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "generic modern red double-decker city bus no",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },
@@ -1465,7 +1465,7 @@
   "category": "Prop",
   "replaces": "Painted stripes only",
   "ph_type": "models",
-  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "query": "british zebra crossing kit | pair Belisha beacons black | guard railings",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
   "bespoke_kept": false
  },

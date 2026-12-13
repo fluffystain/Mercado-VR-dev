@@ -1,14 +1,14 @@
 # Poly Haven coverage of the asset manifest
 
-Generated 2026-12-13T11:18:05Z by tools/polyhaven/ph.py.
+Generated 2026-12-13T11:21:53Z by tools/polyhaven/ph.py.
 
 | | Entries |
 | --- | --- |
 | Manifest entries audited | 149 |
 | Poly Haven asset type (textures, HDRIs, models) | 58 |
-| Strong match found | 17 |
-| Possible match (needs an artistic look) | 11 |
-| Searched, no suitable match | 30 |
+| Strong match found | 19 |
+| Possible match (needs an artistic look) | 28 |
+| Searched, no suitable match | 11 |
 | Not yet searched | 0 |
 | Not a Poly Haven asset type | 91 |
 | Approved so far | 2 |
@@ -19,7 +19,7 @@ Generated 2026-12-13T11:18:05Z by tools/polyhaven/ph.py.
 | --- | --- | --- | --- | --- |
 | textures | 22 | 12 | 10 | 0 |
 | hdris | 6 | 5 | 1 | 0 |
-| models | 30 | 0 | 0 | 30 |
+| models | 30 | 2 | 17 | 11 |
 
 ## Entries
 
@@ -37,51 +37,51 @@ Generated 2026-12-13T11:18:05Z by tools/polyhaven/ph.py.
 | SH-31 | Procedural sky (fair) | hdris | strong | Kloofendal 38d Partly Cloudy (Pure Sky) | 0.732 |
 | SH-32 | Procedural sky (overcast, drizzle, rain) | hdris | strong | Overcast Soil (Pure Sky) | 0.682 |
 | SH-33 | Procedural sky (mist) | hdris | strong | Kloofendal Misty Morning | 0.733 |
-| SH-52 | Box-built stalls (styles market, shop, k | models | none | Quiver Tree 01 | 0.402 |
-| SH-53 | Town square gazebos | models | none | Quiver Tree 01 | 0.402 |
-| SH-54 | Box-built CCTV cameras | models | none | Quiver Tree 01 | 0.402 |
-| SH-55 | Lamp posts (London style and others) | models | none | Quiver Tree 01 | 0.402 |
-| SH-56 | Box benches | models | none | Quiver Tree 01 | 0.402 |
-| SH-57 | Postbox, phone box, bins, bollards | models | none | Quiver Tree 01 | 0.402 |
-| SH-58 | Box-built cars | models | none | Quiver Tree 01 | 0.402 |
-| SH-59 | Line bicycles | models | none | Quiver Tree 01 | 0.402 |
-| SH-60 | Box ice cream van | models | none | Quiver Tree 01 | 0.402 |
-| SH-61 | Cone umbrellas (v6) | models | none | Quiver Tree 01 | 0.402 |
+| SH-52 | Box-built stalls (styles market, shop, k | models | possible | Steel Frame Shelves 03 | 0.498 |
+| SH-53 | Town square gazebos | models | none | Mounted Fluorescent Lights | 0.393 |
+| SH-54 | Box-built CCTV cameras | models | possible | Security Camera 01 | 0.571 |
+| SH-55 | Lamp posts (London style and others) | models | possible | Street Lamp 01 | 0.595 |
+| SH-56 | Box benches | models | possible | Painted Wooden Bench | 0.518 |
+| SH-57 | Postbox, phone box, bins, bollards | models | possible | Vintage Telephone Wall Clock | 0.52 |
+| SH-58 | Box-built cars | models | none | Covered Car | 0.445 |
+| SH-59 | Line bicycles | models | none | Fire Hydrant | 0.435 |
+| SH-60 | Box ice cream van | models | possible | Plastic Crate 01 | 0.451 |
+| SH-61 | Cone umbrellas (v6) | models | possible | Plastic Broom | 0.468 |
 | MX-01 | Plaza cobbles (procedural 'cobble' set) | textures | possible | Multicolored Pebble Floor | 0.613 |
-| MX-02 | Stucco walls (procedural 'stucco' set) | textures | possible | Plastered Wall 05 | 0.55 |
+| MX-02 | Stucco walls (procedural 'stucco' set) | textures | possible | Plastered Wall 05 | 0.551 |
 | MX-03 | Church and arcade stone | textures | strong | Medieval Blocks 06 | 0.655 |
 | MX-04 | Roof and floor tiles | textures | strong | Terracotta Floor Tiles | 0.774 |
-| MX-07 | Box church front | models | none | Quiver Tree 01 | 0.402 |
-| MX-08 | Cylinder fountain | models | none | Quiver Tree 01 | 0.402 |
-| MX-13 | Sphere-cluster trees | models | none | Quiver Tree 01 | 0.423 |
+| MX-07 | Box church front | models | none | Modular Factory Facade | 0.417 |
+| MX-08 | Cylinder fountain | models | none | Modular Fort 01 | 0.439 |
+| MX-13 | Sphere-cluster trees | models | possible | Jacaranda Tree | 0.569 |
 | MX-14 | Procedural sky (clear) | hdris | strong | Kloofendal 43d Clear (Pure Sky) | 0.716 |
-| MX-21 | Canvas papel picado | models | none | Throw Pillows 01 | 0.375 |
-| MX-22 | Box carts | models | none | Quiver Tree 01 | 0.402 |
+| MX-21 | Canvas papel picado | models | none | Moon Rock 07 | 0.405 |
+| MX-22 | Box carts | models | possible | Tool Cart | 0.496 |
 | JP-01 | Japanese roof tiles | textures | strong | Grey Roof 01 | 0.655 |
 | JP-02 | Wooden walls | textures | strong | Japanese Cedar Planks | 0.733 |
-| JP-03 | Shop shutters | textures | possible | Rusty Metal Shutter | 0.544 |
+| JP-03 | Shop shutters | textures | possible | Rusty Metal Shutter | 0.537 |
 | JP-09 | Procedural sky (Shōtengai default) | hdris | possible | Qwantani Sunrise (Pure Sky) | 0.597 |
-| JP-13 | Box vending machines | models | none | Quiver Tree 01 | 0.402 |
-| JP-14 | Line utility poles | models | none | Mounted Fluorescent Lights | 0.421 |
-| JP-15 | None (sound only) | models | none | Quiver Tree 01 | 0.402 |
-| JP-16 | None | models | none | Quiver Tree 01 | 0.402 |
-| WD-02 | Sphere-cluster and cone trees | models | none | Quiver Tree 01 | 0.421 |
-| WD-04 | Box boardwalk, posts and benches | models | none | Quiver Tree 01 | 0.402 |
-| WD-05 | Flat pond disc | models | none | Quiver Tree 01 | 0.402 |
-| WD-06 | None | models | none | Quiver Tree 01 | 0.402 |
+| JP-13 | Box vending machines | models | possible | Street Lamp 02 | 0.457 |
+| JP-14 | Line utility poles | models | strong | Modular Electricity Poles | 0.662 |
+| JP-15 | None (sound only) | models | none | Yellow Onion | 0.392 |
+| JP-16 | None | models | possible | Lantern Chandelier 01 | 0.474 |
+| WD-02 | Sphere-cluster and cone trees | models | possible | Fir Tree 01 | 0.588 |
+| WD-04 | Box boardwalk, posts and benches | models | possible | Wooden Stool 01 | 0.509 |
+| WD-05 | Flat pond disc | models | possible | Dead Tree Trunk | 0.607 |
+| WD-06 | None | models | strong | Tree Stump 01 | 0.706 |
 | TN-01 | Red brick houses and station | textures | strong | Brick Wall 09 | 0.623 |
-| TN-02 | Town centre stone buildings | textures | possible | Stone Block Wall | 0.573 |
-| TN-03 | Rendered houses | textures | possible | Concrete Wall 001 | 0.491 |
-| TN-04 | Park lawn base | textures | possible | Park Dirt | 0.492 |
-| TN-08 | Box station front | models | none | Quiver Tree 01 | 0.402 |
-| TN-13 | Box memorial | models | none | Quiver Tree 01 | 0.402 |
-| TN-14 | Cylinder bandstand | models | none | Quiver Tree 01 | 0.402 |
-| TN-15 | Box barn, hedges and gates | models | none | Quiver Tree 01 | 0.402 |
-| TN-16 | Box kiosk, benches, bins | models | none | Quiver Tree 01 | 0.402 |
-| LN-01 | Brick walls (procedural 'brick' set) | textures | possible | Yellow Bricks | 0.579 |
-| LN-02 | Stone dressings, banks | textures | possible | Medieval Blocks 06 | 0.553 |
-| LN-07 | None (traffic sound only) | models | none | Quiver Tree 01 | 0.402 |
-| LN-08 | Painted stripes only | models | none | Quiver Tree 01 | 0.402 |
+| TN-02 | Town centre stone buildings | textures | possible | Stone Block Wall | 0.578 |
+| TN-03 | Rendered houses | textures | possible | Concrete Wall 001 | 0.482 |
+| TN-04 | Park lawn base | textures | possible | Park Dirt | 0.522 |
+| TN-08 | Box station front | models | none | Fire Alarm | 0.423 |
+| TN-13 | Box memorial | models | none | Moon Rock 04 | 0.401 |
+| TN-14 | Cylinder bandstand | models | none | Ornate Mirror 01 | 0.406 |
+| TN-15 | Box barn, hedges and gates | models | possible | Gate Latch 01 | 0.556 |
+| TN-16 | Box kiosk, benches, bins | models | possible | Standing Chalkboard 01 | 0.454 |
+| LN-01 | Brick walls (procedural 'brick' set) | textures | possible | Yellow Bricks | 0.597 |
+| LN-02 | Stone dressings, banks | textures | possible | Medieval Blocks 06 | 0.551 |
+| LN-07 | None (traffic sound only) | models | none | Utility Box 02 | 0.399 |
+| LN-08 | Painted stripes only | models | possible | Modular Chainlink Fence | 0.473 |
 | SH-75 | Procedural sky (clear) | hdris | strong | Pizzo Pernice (Pure Sky) | 0.661 |
 
 ## Not Poly Haven assets
