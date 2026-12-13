@@ -8,6 +8,7 @@ const C=(rt,rb,h,s=10)=>{const k='c'+rt+','+rb+','+h+','+s;if(!geoCache.has(k))g
 function mat4(x,y,z,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1){return new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),new THREE.Vector3(sx,sy,sz));}
 function put(geo,mt,P,x=0,y=0,z=0,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1,tint=0xffffff){
  if(__VS.suppress)return;__devPut(geo,mt,P,x,y,z,rx,ry,rz,sx,sy,sz,tint);
+ {const hf=__ASSETS.hyb&&__ASSETS.hyb.get(mt);if(hf)mt=hf(tint,__VS.hero);}   // hybrid materials: pick the regional colour variant (core/hybrid.js)
  const g=geo.index?geo.toNonIndexed():geo.clone();
  for(const k of Object.keys(g.attributes))if(k!=='position'&&k!=='normal'&&k!=='uv')g.deleteAttribute(k);
  const n=g.attributes.position.count;if(!g.attributes.uv)g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(n*2),2));

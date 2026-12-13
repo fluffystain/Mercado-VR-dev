@@ -25,4 +25,4 @@ const skyMat=new THREE.ShaderMaterial({uniforms:{sunDir:{value:sunDir},time:{val
 const skyMesh=new THREE.Mesh(new THREE.SphereGeometry(400,32,16),skyMat);skyMesh.frustumCulled=false;skyMesh.renderOrder=-1;scene.add(skyMesh);
 {const pm=new THREE.PMREMGenerator(renderer);const es=new THREE.Scene();const em=skyMat.clone();em.uniforms.envMode={value:1};em.uniforms.sunDir={value:sunDir};em.uniforms.time={value:0};const m=new THREE.Mesh(new THREE.SphereGeometry(50,32,16),em);m.frustumCulled=false;es.add(m);scene.environment=pm.fromScene(es,.03).texture;pm.dispose();}
 
-await __ASSETS.attach(renderer);   // Phase 1 seam: load the assets this pack uses (none yet)
+await __ASSETS.attach(renderer,{tier:qName});   // asset seam: load what this pack uses (1K builds on Low/VR)

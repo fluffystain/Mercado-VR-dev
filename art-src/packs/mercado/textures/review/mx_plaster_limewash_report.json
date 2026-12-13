@@ -42,8 +42,7 @@
  "outputs": [
   "public/assets/packs/mercado/textures/mx_plaster_limewash_albedo.png",
   "public/assets/packs/mercado/textures/mx_plaster_limewash_normal.png",
-  "public/assets/packs/mercado/textures/mx_plaster_limewash_orm.png",
-  "public/assets/packs/mercado/textures/mx_plaster_limewash_albedo_neutral.png"
+  "public/assets/packs/mercado/textures/mx_plaster_limewash_orm.png"
  ],
  "stats": {
   "mean_hsv_0_255": [

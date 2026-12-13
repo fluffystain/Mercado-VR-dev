@@ -3,7 +3,8 @@
  * - Reads public/assets/manifest.json (every asset ID, file pattern and spec).
  * - A location's pack.json says which assets it USES, by slot:
  *     "uses": {
- *       "materials": { "stucco": "MX-02", "cobble": { "id": "MX-01", "repeat": [1, 1], "vertexTint": false } },
+ *       "materials": { "stucco": "MX-02", "cobble": { "id": "MX-01", "repeat": [1, 1], "vertexTint": false },
+ *                      "plaster": { "id": "MX-02", "neutral": "MX-02-N", "palette": [...], "hero": {...} } },   // hybrid, see hybrid.js
  *       "models":    { "bench": "SH-56", "stall.market": "SH-52" }
  *     }
  *   Only those are downloaded (lazy loading); everything else keeps its procedural fallback.
@@ -13,6 +14,7 @@
  * The asset preview (preview/) uses the same class, so what passes there loads here.
  */
 import * as THREE from 'three';
+import { LOOK_MODES, makeResolver, patchBakeable, snapshot, restore, albedoFor, toLinear, luminance } from './hybrid.js';
 
 const CDN_ADDONS = 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/';
 function addonURL(path) {
@@ -31,6 +33,11 @@ export class AssetManager {
     this.models = new Map();         // slot -> THREE.Object3D (template, cloned on use)
     this.log = [];
     this._loaders = {};
+    this.tier = null;
+    this.lowRes = false;              // Low and VR tiers prefer the 1K KTX2 builds
+    this.hybrids = new Map();         // slot -> hybrid slot state (hybrid.js)
+    this.hyb = new Map();             // game material -> resolver used by put() at build time
+    this.look = null;                 // current look mode of the hybrid slots
   }
 
   /* ---------- set-up ---------- */
@@ -44,12 +51,16 @@ export class AssetManager {
     this.byId = new Map((this.manifest.assets || []).map(a => [a.id, a]));
   }
   /** Called by the game once its renderer exists; loads what the pack uses. */
-  async attach(renderer) {
+  async attach(renderer, { tier = null } = {}) {
     this.renderer = renderer;
+    this.tier = tier;
+    this.lowRes = tier === 'low' || tier === 'vr';
     const uses = (this.pack && this.pack.uses) || {};
     const jobs = [];
     for (const [slot, spec] of Object.entries(uses.materials || {})) {
       const o = typeof spec === 'string' ? { id: spec } : spec;
+      if (o.awaiting) { this.info(slot, `${o.id} awaiting delivery: procedural look kept`); continue; }
+      if (o.palette) { jobs.push(this._hybridAttach(slot, o)); continue; }
       jobs.push(this.loadMaterialSet(o.id).then(set => { if (set) this.materialSets.set(slot, { set, options: o }); }));
     }
     for (const [slot, spec] of Object.entries(uses.models || {})) {
@@ -69,7 +80,142 @@ export class AssetManager {
       const m = M[slot];
       if (!m) { this.warn('material slot', 'no material named ' + slot); continue; }
       applySet(m, set, options);
+      // a pre-coloured texture on an ordinary slot: keep only the lightness of the game's colour (no double tint)
+      if (options.tint === 'lightness') patchBakeable(m, luminance(toLinear(options.refTint || '#ffffff')), options.minShade ?? 0.62).hBake.value = 1;
     }
+    for (const h of this.hybrids.values()) this._hybridBind(h, M);
+    if (this.hybrids.size) this._lookControls();
+  }
+
+  /* ---------- hybrid material slots (hybrid.js) ---------- */
+  _initialLook(spec) {
+    let q = null;
+    try { q = new URLSearchParams(location.search).get('look'); } catch (e) { /* no location */ }
+    if (LOOK_MODES.includes(q)) return q;
+    const m = spec.modes || {};
+    return (m.tiers && m.tiers[this.tier]) || m.default || 'palette';
+  }
+  /** Albedo sources of a hybrid slot: key -> manifest ID ('original' is the base asset's own albedo). */
+  _albedoIds(spec) {
+    const ids = { original: spec.id, neutral: spec.neutral };
+    for (const v of spec.palette) ids[v.key] = v.id;
+    for (const [name, hv] of Object.entries(spec.hero || {})) if (hv.id) ids['hero:' + name] = hv.id;
+    return ids;
+  }
+  _albedoURL(id) {
+    const e = this.entry(id); if (!e) { this.warn(id, 'not in manifest'); return null; }
+    const f = this.files(e); return f.albedo || f.main;
+  }
+  /** Albedo keys a look mode needs on screen. */
+  _keysFor(h, mode) {
+    if (mode === 'procedural') return [];
+    const keys = new Set(['neutral']);
+    if (mode === 'original') keys.add('original');
+    if (mode === 'palette') { h.spec.palette.forEach(v => keys.add(v.key)); for (const n of Object.keys(h.spec.hero || {})) keys.add('hero:' + n); }
+    return [...keys].filter(k => h.ids[k]);
+  }
+  async _loadAlbedos(h, keys) {
+    await Promise.all(keys.filter(k => !h.albedo.has(k)).map(async k => {
+      const t = await this.loadTexture(this._albedoURL(h.ids[k]), true);
+      if (t) { t.userData.assetId = h.ids[k]; h.albedo.set(k, t); }
+    }));
+  }
+  async _hybridAttach(slot, spec) {
+    const f = this.files(this.entry(spec.id) || { file: '' });
+    const h = { slot, spec, ids: this._albedoIds(spec), albedo: new Map(), resolver: makeResolver(spec), mats: [], heroMats: {}, base: null, proc: null };
+    h.mode = this._initialLook(spec);
+    const [normalMap, orm] = await Promise.all([f.normal ? this.loadTexture(f.normal, false) : null, f.orm ? this.loadTexture(f.orm, false) : null]);
+    h.normalMap = normalMap; h.orm = orm;
+    // progressive: the neutral albedo is enough to start; regional colours load in the background
+    // and replace it as soon as they arrive (normally while the start menu is still up)
+    await this._loadAlbedos(h, ['neutral']);
+    h.pending = this._loadAlbedos(h, this._keysFor(h, h.mode));
+    this.hybrids.set(slot, h); this.look = h.mode;
+    this.info('hybrid ' + slot, `${h.mode} look, ${h.albedo.size} albedos${this.lowRes ? ' (1K builds preferred)' : ''}`);
+  }
+  _hybridBind(h, M) {
+    const base = M[h.slot];
+    if (!base) { this.warn('hybrid slot', 'no material named ' + h.slot); return; }
+    h.base = base; h.proc = snapshot(base);
+    const minShade = h.spec.minShade ?? 0.62;
+    h.mats = h.spec.palette.map((v, i) => {
+      const m = base.clone(); m.name = h.slot + '@' + v.key; m.userData.hybridKey = v.key;
+      patchBakeable(m, h.resolver.refLum[i], minShade); return m;
+    });
+    for (const [name, hv] of Object.entries(h.spec.hero || {})) {
+      const m = base.clone(); m.name = h.slot + '@hero:' + name; m.userData.hybridKey = 'hero:' + name; m.userData.heroFallback = hv.fallback;
+      const fi = h.spec.palette.findIndex(v => v.key === hv.fallback);
+      patchBakeable(m, fi >= 0 ? h.resolver.refLum[fi] : 1, minShade); h.heroMats[name] = m;
+    }
+    const resolve = h.resolver.resolve, keys = h.spec.palette.map(v => v.key);
+    h.counts = {};   // surfaces built per variant, for the preview stats and tests
+    this.hyb.set(base, (tint, hero) => {
+      const r = resolve(tint, hero), k = r === -1 ? 'tinted' : typeof r === 'string' ? r : keys[r];
+      h.counts[k] = (h.counts[k] || 0) + 1;
+      return r === -1 ? base : typeof r === 'string' ? h.heroMats[r.slice(5)] : h.mats[r];
+    });
+    this._applyLook(h, h.mode);
+    h.ready = h.pending.then(() => this._applyLook(h, h.mode));
+  }
+  /** Resolves when every hybrid slot shows its full look (all albedos loaded). */
+  get ready() { return Promise.all([...this.hybrids.values()].map(h => h.ready || h.pending)); }
+  _applyLook(h, mode) {
+    const avail = new Set(h.albedo.keys());
+    const rep = h.spec.repeat ? { repeat: h.spec.repeat } : {};
+    const put = (m, key, bakeable) => {
+      if (key === null) { restore(m, h.proc); if (bakeable) m.userData.hybridUniforms.hBake.value = 0; m.userData.hybridShows = 'procedural'; return; }
+      applySet(m, { map: h.albedo.get(key) || null, normalMap: h.normalMap, orm: h.orm }, rep);
+      if (bakeable) m.userData.hybridUniforms.hBake.value = key === 'neutral' ? 0 : 1;
+      m.userData.hybridShows = key;
+    };
+    put(h.base, mode === 'procedural' ? null : (avail.has('neutral') ? 'neutral' : null), false);
+    for (const m of h.mats) put(m, albedoFor(mode, m.userData.hybridKey, avail), true);
+    for (const m of Object.values(h.heroMats)) {
+      const k = m.userData.hybridKey;
+      const key = mode === 'palette' && avail.has(k) ? k : albedoFor(mode, m.userData.heroFallback, avail);
+      put(m, key, true);
+    }
+    // a slot whose neutral albedo is missing cannot tint: fall back to the procedural look for tinted surfaces
+    h.mode = mode;
+  }
+  /** Switch the look of every hybrid slot at run time (same geometry, same lighting). */
+  async setLook(mode) {
+    if (!LOOK_MODES.includes(mode)) return this.look;
+    for (const h of this.hybrids.values()) { await this._loadAlbedos(h, this._keysFor(h, mode)); this._applyLook(h, mode); }
+    this.look = mode; this._lookToast(mode);
+    return mode;
+  }
+  lookState() {
+    return [...this.hybrids.values()].map(h => ({ slot: h.slot, mode: h.mode, tier: this.tier, lowRes: this.lowRes, counts: h.counts || {}, albedos: [...h.albedo.keys()],
+      materials: [h.base, ...h.mats, ...Object.values(h.heroMats)].filter(Boolean).map(m => {
+        const id = m.map && m.map.userData && m.map.userData.assetId, u = m.userData.hybridUniforms;
+        const bake = m !== h.base && u && u.hBake ? u.hBake.value : null;   // the base (tinted) material has no bake switch
+        return { name: m === h.base ? h.slot : m.name, shows: m.userData.hybridShows, bake: typeof bake === 'number' ? bake : null, map: typeof id === 'string' ? id : null };
+      }) }));
+  }
+  _lookControls() {
+    if (typeof document === 'undefined' || this._lookUI) return;
+    this._lookUI = true;
+    const self = this, label = { palette: 'Palette (regional colours)', original: 'Original MX-02 pink', neutral: 'Neutral + game tint', procedural: 'Procedural (live game look)' };
+    this._lookLabel = label;
+    globalThis.__mercadoLook = { modes: LOOK_MODES, get mode() { return self.look; }, get ready() { return self.ready; }, set: m => self.setLook(m), state: () => self.lookState() };
+    const next = () => self.setLook(LOOK_MODES[(LOOK_MODES.indexOf(self.look) + 1) % LOOK_MODES.length]);
+    addEventListener('keydown', e => { if (e.code === 'KeyL' && !e.repeat && !(e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName))) next(); });
+    let q = null; try { q = new URLSearchParams(location.search); } catch (e) { /* none */ }
+    if (q && q.has('compare')) {
+      const b = document.createElement('button'); b.id = 'lookBtn';
+      b.style.cssText = 'position:fixed;right:10px;top:50%;z-index:60;padding:10px 12px;border-radius:10px;border:0;background:rgba(15,16,20,.78);color:#ffc93c;font:600 13px system-ui';
+      b.textContent = 'Look: ' + self.look; b.onclick = e => { e.stopPropagation(); next(); };
+      document.body.appendChild(b); this._lookBtn = b;
+    }
+  }
+  _lookToast(mode) {
+    if (typeof document === 'undefined') return;
+    if (this._lookBtn) this._lookBtn.textContent = 'Look: ' + mode;
+    let t = document.getElementById('lookToast');
+    if (!t) { t = document.createElement('div'); t.id = 'lookToast'; t.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:60;padding:8px 14px;border-radius:10px;background:rgba(15,16,20,.82);color:#fff;font:600 14px system-ui;pointer-events:none;transition:opacity .4s'; document.body.appendChild(t); }
+    t.textContent = 'Look: ' + ((this._lookLabel && this._lookLabel[mode]) || mode) + '  ·  L to switch'; t.style.opacity = 1;
+    clearTimeout(this._lookT); this._lookT = setTimeout(() => { t.style.opacity = 0; }, 2500);
   }
 
   /* ---------- loading ---------- */
@@ -98,7 +244,9 @@ export class AssetManager {
     // A KTX2 file that is not built yet falls back to the processed PNG (or WebP) of the same name,
     // so assets can be tried in the game before compression.
     if (/\.ktx2$/i.test(url)) {
-      for (const u of [url, url.replace(/\.ktx2$/i, '.png'), url.replace(/\.ktx2$/i, '.webp')]) {
+      const tries = [url, url.replace(/\.ktx2$/i, '.png'), url.replace(/\.ktx2$/i, '.webp')];
+      if (this.lowRes) tries.unshift(url.replace(/\.ktx2$/i, '.1k.ktx2'));
+      for (const u of tries) {
         if (await this._exists(u)) { const t = await this._loadTexture(u, srgb); if (t) return t; }
       }
       this.warn(url, 'no KTX2, PNG or WebP file found');
@@ -160,6 +308,8 @@ export class AssetManager {
     const seen = new Set();
     const free = t => { if (t && !seen.has(t)) { seen.add(t); t.dispose(); } };
     for (const { set } of this.materialSets.values()) { free(set.map); free(set.normalMap); free(set.orm); }
+    for (const h of this.hybrids.values()) { h.albedo.forEach(free); free(h.normalMap); free(h.orm); h.mats.forEach(m => m.dispose()); }
+    this.hybrids.clear(); this.hyb.clear();
     for (const s of this.models.values()) s.traverse(m => { if (m.isMesh) { m.geometry.dispose(); [].concat(m.material).forEach(mt => { for (const k in mt) if (mt[k] && mt[k].isTexture) free(mt[k]); mt.dispose(); }); } });
     this.materialSets.clear(); this.models.clear();
   }

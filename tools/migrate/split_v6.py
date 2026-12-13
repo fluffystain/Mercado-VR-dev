@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# HISTORICAL: this one-off migration produced the first fragments. Since Phase 2 the fragments in
+# src/ are edited directly; re-running this script would overwrite those edits.
 """One-time migration: split the live single-file game (live-v6.html) into the
 layered dev repository without changing any gameplay statement.
 

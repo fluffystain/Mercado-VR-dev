@@ -1,0 +1,15 @@
+{
+ "id": "MX-02-TC",
+ "variantOf": "MX-02",
+ "key": "terracotta",
+ "note": "PROVISIONAL: derived from public/assets/packs/mercado/textures/mx_plaster_limewash_albedo.png to #c06e50 (lightness x1.0, chroma x0.5); shares normal/ORM with MX-02",
+ "mean_srgb": [
+  191.7,
+  109.7,
+  80.0
+ ],
+ "review": "art-src/packs/mercado/textures/review/mx_plaster_limewash_variant_terracotta.jpg",
+ "status": "provisional",
+ "sharesMaps": true,
+ "output": "public/assets/packs/mercado/textures/mx_plaster_limewash_albedo_terracotta.png"
+}

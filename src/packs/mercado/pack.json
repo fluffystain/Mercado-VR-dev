@@ -46,7 +46,118 @@
   ]
  },
  "uses": {
-  "materials": {},
+  "materials": {
+   "plaster": {
+    "id": "MX-02",
+    "neutral": "MX-02-N",
+    "repeat": [
+     1.5,
+     1.5
+    ],
+    "palette": [
+     {
+      "key": "coral",
+      "id": "MX-02",
+      "name": "Coral pink",
+      "match": [
+       "#d77091",
+       "#b84a6b"
+      ]
+     },
+     {
+      "key": "ochre",
+      "id": "MX-02-OC",
+      "name": "Golden ochre",
+      "match": [
+       "#d9a441",
+       "#f0c75a",
+       "#e2b54e"
+      ]
+     },
+     {
+      "key": "terracotta",
+      "id": "MX-02-TC",
+      "name": "Weathered terracotta",
+      "match": [
+       "#c9563e",
+       "#e58a3a"
+      ]
+     },
+     {
+      "key": "turquoise",
+      "id": "MX-02-TQ",
+      "name": "Faded turquoise",
+      "match": [
+       "#3f8f8a",
+       "#8fb6a8"
+      ]
+     },
+     {
+      "key": "limestone",
+      "id": "MX-02-LS",
+      "name": "Warm limestone",
+      "match": [
+       "#e9d3a6"
+      ]
+     },
+     {
+      "key": "limewash",
+      "id": "MX-02-LW",
+      "name": "Neutral limewash",
+      "match": [
+       "#ece6d6",
+       "#efe7d6",
+       "#f1e9d6",
+       "#f4f1ea",
+       "#f6f4ee",
+       "#f0ece2"
+      ]
+     }
+    ],
+    "maxDistance": 26,
+    "minShade": 0.62,
+    "hero": {
+     "church": {
+      "id": null,
+      "fallback": "ochre",
+      "note": "Bespoke church plaster from MX-07 when delivered; until then the church uses the ochre palette colour as its own material."
+     }
+    },
+    "modes": {
+     "default": "palette",
+     "tiers": {
+      "low": "neutral"
+     }
+    },
+    "notes": "Hybrid material: regional pre-coloured plaster where a building colour matches the palette, neutral tinted plaster elsewhere (blue and green stucco, dark plinths, painted food counters, listed in exclude). Low tier uses neutral only; VR and Low prefer the 1K builds.",
+    "exclude": [
+     "#c62828",
+     "#1565c0",
+     "#2e7d32"
+    ]
+   },
+   "cobble": {
+    "id": "MX-01",
+    "awaiting": true,
+    "notes": "Plaza floor. UVs: 1 tile = 2.5 m. Pre-coloured; the floor has no game tint."
+   },
+   "stone": {
+    "id": "MX-03",
+    "awaiting": true,
+    "tint": "lightness",
+    "refTint": "#e8dfcc",
+    "notes": "Cornices, sills, columns, church dressings. UVs: 1 tile = 3 m. Pre-coloured cantera: the game cream tints only shade it."
+   },
+   "tarp": {
+    "id": "SH-03",
+    "awaiting": true,
+    "repeat": [
+     3.9,
+     3.2
+    ],
+    "notes": "Stall canopies and back sheets. Neutral tintable: each stall keeps its tarp colour. Repeat gives a 1 m weave tile on the 3.9 x 3.2 m canopy."
+   }
+  },
   "models": {}
  }
 }

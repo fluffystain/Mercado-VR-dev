@@ -46,7 +46,13 @@ human.position.set(-2.4, 0.875, 0.6); human.castShadow = true;
 const puddle = new THREE.Mesh(new THREE.CircleGeometry(1.1, 40), new THREE.MeshStandardMaterial({ color: 0x15181b, roughness: 0.03, metalness: 0.1, transparent: true, opacity: 0 }));
 puddle.rotation.x = -Math.PI / 2; puddle.position.set(1.2, 0.01, 2.2);
 const stage = new THREE.Group(); scene.add(ground, wall, ball, human, puddle, stage);
+/* comparison walls: two materials side by side, same light */
+mats.wallA = mk(); mats.wallB = mk();
+const wallA = new THREE.Mesh(new THREE.BoxGeometry(3.95, 3.2, 0.3), mats.wallA), wallB = new THREE.Mesh(new THREE.BoxGeometry(3.95, 3.2, 0.3), mats.wallB);
+wallA.position.set(-2.0, 1.6, -3); wallB.position.set(2.0, 1.6, -3);
+for (const w of [wallA, wallB]) { w.castShadow = w.receiveShadow = true; w.visible = false; scene.add(w); }
 for (const k in mats) mats[k].userData.r0 = mats[k].roughness;
+mats.wallA.userData.r0 = mats.wallB.userData.r0 = 0.85;
 
 /* rain streaks: the game's shader */
 function makeRain(N) {
@@ -309,6 +315,40 @@ async function loadId(id) {
   status('Loaded ' + e.id);
 }
 
+/* ---------------- material comparison (hybrid system) ---------------- */
+let hybridSpec = null;
+const cmpCache = new Map();
+function cmpOptions() {
+  if (!hybridSpec) return [];
+  return [{ v: 'original', label: 'Original MX-02 pink (as delivered)' },
+    ...hybridSpec.palette.filter(p => p.key !== 'coral').map(p => ({ v: p.key, label: `${p.name} (${p.id}${(manifest.find(e => e.id === p.id) || {}).source?.startsWith('AI image (edit') ? ', provisional until delivered' : ''})` })),
+    { v: 'neutral', label: 'Neutral + game colour (MX-02-N)' }, { v: 'procedural', label: 'Procedural (live game)' }];
+}
+async function cmpTexture(key) {
+  if (cmpCache.has(key)) return cmpCache.get(key);
+  const id = key === 'original' ? hybridSpec.id : key === 'neutral' ? hybridSpec.neutral : (hybridSpec.palette.find(p => p.key === key) || {}).id;
+  const e = manifest.find(x => x.id === id); if (!e) return null;
+  const f = assets.files(e), t = await assets.loadTexture(f.albedo || f.main, true);
+  cmpCache.set(key, t); return t;
+}
+async function applyCompare() {
+  const on = $('cmpOn').checked; wall.visible = !on; wallA.visible = wallB.visible = on;
+  if (!on || !hybridSpec) { $('cmpNote').textContent = ''; return; }
+  const base = assets.files(manifest.find(x => x.id === hybridSpec.id));
+  if (!cmpCache.has('_n')) cmpCache.set('_n', [await assets.loadTexture(base.normal, false), await assets.loadTexture(base.orm, false)]);
+  const [normalMap, orm] = cmpCache.get('_n'), size = +$('tile').value, tint = new THREE.Color($('cmpTint').value);
+  for (const [m, key] of [[mats.wallA, $('cmpA').value], [mats.wallB, $('cmpB').value]]) {
+    if (key === 'procedural') { Object.assign(m, { map: null, normalMap: null, aoMap: null, roughnessMap: null, metalnessMap: null, roughness: .85, metalness: 0 }); m.color.copy(tint); m.userData.r0 = .85; m.needsUpdate = true; continue; }
+    const map = await cmpTexture(key); if (!map) continue;
+    const own = { map: map.clone(), normalMap: normalMap && normalMap.clone(), orm: orm && orm.clone() };
+    for (const k in own) if (own[k]) own[k].needsUpdate = true;
+    applySet(m, own, { repeat: [3.95 / size, 3.2 / size] }); m.userData.r0 = 1;
+    if (key === 'neutral') m.color.copy(tint);   // the game multiplies the neutral texture by the building colour; pre-coloured ones are never tinted
+  }
+  $('cmpNote').textContent = `Left: ${$('cmpA').selectedOptions[0].text}. Right: ${$('cmpB').selectedOptions[0].text}. Both share MX-02's normal and ORM maps.`;
+  applyConditions();
+}
+
 /* ---------------- UI ---------------- */
 function updateStats() {
   const i = renderer.info.render, s = report.stats;
@@ -338,6 +378,8 @@ $('loc').onchange = () => {
 for (const id of ['wx', 'sun', 'sunAz', 'tier', 'exp']) $(id).oninput = applyConditions;
 for (const id of ['target', 'tile', 'neutral']) $(id).oninput = applyTextures;
 $('tint').onchange = applyTint;
+for (const id of ['cmpOn', 'cmpA', 'cmpB', 'cmpTint']) $(id).onchange = () => applyCompare().catch(e => status('Compare: ' + e.message));
+$('tile').addEventListener('input', () => { if ($('cmpOn').checked) applyCompare(); });
 $('wire').onchange = () => { scene.traverse(o => { if (o.isMesh && o !== skyMesh) [].concat(o.material).forEach(m => { m.wireframe = $('wire').checked; }); }); };
 $('human').onchange = () => { human.visible = $('human').checked; };
 
@@ -355,6 +397,15 @@ async function start() {
   $('ids').innerHTML = manifest.map(e => `<option value="${e.id}">${e.id} · ${e.replaces}</option>`).join('');
   $('loc').innerHTML = PACK_IDS.map(id => `<option value="${id}">${packs[id].name}</option>`).join('');
   $('loc').onchange();
+  hybridSpec = (((packs.mercado.uses || {}).materials || {}).plaster) || null;
+  if (hybridSpec && hybridSpec.palette) {
+    const o = cmpOptions().map(x => `<option value="${x.v}">${x.label}</option>`).join('');
+    $('cmpA').innerHTML = o; $('cmpB').innerHTML = o; $('cmpA').value = 'original'; $('cmpB').value = 'neutral';
+    const stucco = ['#d77091', '#b84a6b', '#d9a441', '#c9563e', '#e9d3a6', '#3f8f8a', '#6c90bf', '#ece6d6', '#a6c262', '#e58a3a', '#f0c75a', '#8fb6a8'];
+    $('cmpTint').innerHTML = stucco.map(c => `<option value="${c}" style="background:${c}">${c}${c === '#d77091' ? ' (the game\'s pink stucco)' : ''}</option>`).join('');
+  } else { $('cmpOn').disabled = true; }
+  const P = new URLSearchParams(location.search);
+  if (P.has('compare')) { $('cmpOn').checked = true; if (P.get('a')) $('cmpA').value = P.get('a'); if (P.get('b')) $('cmpB').value = P.get('b'); applyCompare(); }
   const q = new URLSearchParams(location.search).get('id');
   if (q) { $('assetId').value = q; $('loadId').click(); }
   status(`${manifest.length} manifest entries · drop files or load an ID`);

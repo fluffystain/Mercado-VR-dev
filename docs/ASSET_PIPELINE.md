@@ -17,6 +17,22 @@ artwork (ChatGPT or a person) is the section **Delivery rules**.
 6. **Integrate** (Phase 2, not yet authorised): name the asset in the pack's `pack.json` `uses` map, run
    the parity and gameplay tests, then check on iPhone, Quest 3 and desktop.
 
+## Recipes (`tools/textures/build_all.py`)
+Every processed texture is rebuilt from a recipe next to its source, so outputs never need committing.
+
+| Kind | Fields | Does |
+| --- | --- | --- |
+| `material` (default) | `id`, `source`, `material`, `strength` | Validates and makes albedo, normal and ORM |
+| `variant` | `id`, `source`, `base` | A delivered colour variant: validates it and checks that its surface matches the base. If it matches, only the albedo is produced and the base normal and ORM are shared; if not, it gets its own maps |
+| `derive` | `id`, `base`, `colour`, `chroma` | A provisional colour variant made by recolouring the base in Lab space (weathering kept). Replaced automatically when a `variant` recipe exists for the same ID |
+
+## Colour variants and hybrid materials
+* Variant IDs are the base ID plus a code: `MX-02-OC`. Their file is `<stem>_albedo_<colour>.ktx2`.
+* In `pack.json` a hybrid slot lists `palette` entries with the game colours they stand for (`match`),
+  a `neutral` ID for tinted surfaces, optional `hero` materials and `exclude` colours. See ARCHITECTURE.md.
+* An ordinary slot with a pre-coloured texture uses `"tint": "lightness"` and a `refTint`.
+* `"awaiting": true` keeps a slot wired but skipped until its artwork is delivered.
+
 ## Texture processing (`tools/textures/process_texture.py`)
 | Step | What it does |
 | --- | --- |
@@ -30,6 +46,8 @@ artwork (ChatGPT or a person) is the section **Delivery rules**.
 | Review | Contact sheet (maps, 2×2 tiling, half-offset seam test) and a JSON report |
 
 ## KTX2 settings (`tools/textures/encode_ktx2.sh`)
+Every map wider than 1024 px also gets a `.1k.ktx2` build, which the Low and VR tiers load first.
+
 | Map | Encoding | Colour space | Reason |
 | --- | --- | --- | --- |
 | Albedo | ETC1S, quality 224, mipmaps | sRGB | Smallest files; colour tolerates ETC1S |
@@ -37,6 +55,9 @@ artwork (ChatGPT or a person) is the section **Delivery rules**.
 | Normal | UASTC (RDO 1.25) + zstd, mipmaps | Linear | ETC1S blocks show on normals |
 
 ## Delivery rules (brief for asset production)
+**Production briefs** with exact filenames, scales, colours and prompts: `docs/briefs/` (batch 1 is the
+first five Mexican assets).
+
 **Textures (materials, facades, ground)**
 * Square, **2048 × 2048** or larger, and a power of two (1024, 2048, 4096). Do not deliver odd sizes
   such as 1254; if the generator cannot output 2048, use a dedicated AI upscaler rather than leaving it
@@ -47,10 +68,13 @@ artwork (ChatGPT or a person) is the section **Delivery rules**.
 * Viewed straight on, no perspective, no objects or people, no text, no watermark, no frame.
 * **Albedo only.** The pipeline makes the normal and ORM maps. Supply them only when they come from a
   real scan (for example a CC0 scanned material), named `_normal` (OpenGL, green up) and `_orm`.
-* **Tintable materials** (plaster, paint, render, stucco, tarps, awnings, plain fabric): deliver a
-  **neutral, low-saturation** version (near white or light grey with the texture's tonal variation),
-  because the game colours each building itself. A coloured version may come as well, named
-  `…_hero`, for single landmark buildings.
+* **Two kinds of colour** (the hybrid material system):
+  * **Regional, pre-coloured**: authentic pigment and weathering (for example coral pink plaster).
+    Colour variants of one material are **edits of the base image** that keep every crack and mark in
+    place, so they share its normal and ORM maps.
+  * **Universal, tintable**: neutral and low in saturation, for surfaces the game colours itself
+    (tarps, ordinary walls). The pipeline can derive the neutral version of a regional material.
+  * **Hero**: bespoke materials for landmarks, named in the brief.
 * Real-world scale: state roughly how many metres one tile covers (plaster, render: 2 m; cobbles,
   paving: 1.5–2 m; bricks: 1–1.5 m).
 

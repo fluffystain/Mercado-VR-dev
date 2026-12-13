@@ -36,7 +36,8 @@ put(B(1.1,.34,.03),plateMat('CALLEJÓN DEL SOL'),null,21.96,3.2,-2.9,0,-Math.PI/
  for(const z of[-14,-4.5,6,15.5]){put(C(.32,.32,.03,16),M.steel,null,-20.7,.74,z);put(C(.03,.03,.72,6),M.steel,null,-20.7,.37,z);put(C(.2,.2,.02,10),M.steel,null,-20.7,.01,z);
   for(const dz of[-.55,.55]){put(B(.4,.04,.4),M.matte,null,-20.7,.45,z+dz,0,0,0,1,1,1,'#b71c1c');put(B(.4,.42,.04),M.matte,null,-20.7,.68,z+dz*1.45,0,0,0,1,1,1,'#b71c1c');for(const lx of[-.17,.17])for(const lz of[-.17,.17])put(C(.012,.012,.45,5),M.steel,null,-20.7+lx,.22,z+dz+lz);}
   obs(-21.2,-20.2,z-1,z+1);}}
-{const P=mat4(0,0,-24),Y='#e2b54e',W='#f1e9d6',T=.4;
+{__VS.hero='church';   // hero material context (core/hybrid.js)
+ const P=mat4(0,0,-24),Y='#e2b54e',W='#f1e9d6',T=.4;
  const ops=[{x0:-1.6,x1:1.6,y0:0,y1:5.8},{x0:-1.25,x1:1.25,y0:7.4,y1:9.9}];
  for(const[x0,x1,y0,y1]of wallRects(19,12,ops))wbox(P,M.plaster,x0,x1,y0,y1,-T,0,Y);
  wbox(P,M.plaster,-9.5,9.5,0,12,-24,-T,Y);wbox(P,M.plaster,-6.5,6.5,0,10,-26,-24,Y);
@@ -60,7 +61,7 @@ put(B(1.1,.34,.03),plateMat('CALLEJÓN DEL SOL'),null,21.96,3.2,-2.9,0,-Math.PI/
   put(G.hemi,M.tile,null,tx,17.5,-25.8,0,0,0,1.5,1.45,1.5);put(C(.25,.28,.7,8),M.plaster,null,tx,19.3,-25.8,0,0,0,1,1,1,W);put(B(.08,.8,.08),M.iron,null,tx,20.05,-25.8);put(B(.45,.08,.08),M.iron,null,tx,20.2,-25.8);}
  put(C(3.2,3.2,2,16),M.plaster,null,0,11,-36,0,0,0,1,1,1,Y);put(G.hemi,M.tile,null,0,12,-36,0,0,0,3.2,3,3.2);put(C(.5,.6,1.2,8),M.plaster,null,0,15.4,-36,0,0,0,1,1,1,W);
  for(let k=0;k<3;k++)wbox(P,M.stone,-3.2+k*.25,3.2-k*.25,0,.16+k*.16,.2,1.45-k*.4,'#d8cfbe');
- obs(-3.3,3.3,-24,-22.5);}
+ obs(-3.3,3.3,-24,-22.5);__VS.hero=null;}
 for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8;put(B(1.95,.55,.34),M.stone,null,Math.sin(a)*2.31,.275,Math.cos(a)*2.31,0,a,0,1,1,1,'#e3dccb');put(B(2.0,.08,.46),M.stone,null,Math.sin(a)*2.33,.59,Math.cos(a)*2.33,0,a,0,1,1,1,'#d8cfbc');}
 const waterMesh=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,.04,8),M.water);waterMesh.position.y=.42;waterMesh.rotation.y=Math.PI/8;waterMesh.receiveShadow=true;scene.add(waterMesh);
 put(G.ped,M.stone,null,0,0,0,0,0,0,1.1,1.3,1.1,'#e3dccb');put(G.bowl,M.stone,null,0,1.62,0,0,0,0,1.05,1.1,1.05,'#e3dccb');put(G.ped,M.stone,null,0,1.75,0,0,0,0,.45,.5,.45,'#e3dccb');put(G.bowl,M.stone,null,0,2.42,0,0,0,0,.5,.7,.5,'#e3dccb');put(G.sph,M.stone,null,0,2.62,0,0,0,0,.12,.16,.12,'#e3dccb');

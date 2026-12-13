@@ -30,6 +30,7 @@ jobs:
         run: |
           python -c "import json,glob;[json.load(open(f)) for f in glob.glob('src/**/*.json',recursive=True)+['public/assets/manifest.json']];print('json ok')"
           for f in src/core/*.js preview/*.js; do node --check "$f"; done
+          node tests/test_resolver.mjs
       - name: Site
         run: |
           mkdir -p _site

@@ -45,6 +45,7 @@ def serve_factory(find=READY, repl=READY, three_name='three_real.js', target=Non
             return await r.fulfill(body=live.replace(find, repl, 1), content_type='text/html')
         full = os.path.join(ROOT, path)
         if not os.path.isfile(full): return await r.fulfill(status=404, body='')
+        if r.request.method == 'HEAD': return await r.fulfill(status=200, body='')   # existence check only, as a real server answers
         ctype = mimetypes.guess_type(full)[0] or 'application/octet-stream'
         if full.endswith('.js'): ctype = 'application/javascript'
         if ctype.startswith('text') or ctype in ('application/javascript', 'application/json'):

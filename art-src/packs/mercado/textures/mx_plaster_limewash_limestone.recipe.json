@@ -1,0 +1,8 @@
+{
+ "kind": "derive",
+ "id": "MX-02-LS",
+ "base": "public/assets/packs/mercado/textures/mx_plaster_limewash_albedo.png",
+ "colour": "#dcc9a5",
+ "chroma": 0.4,
+ "notes": "Provisional colour variant derived from the MX-02 pink until authentic artwork is delivered (then add a \"variant\" recipe for this ID)."
+}

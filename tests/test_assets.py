@@ -15,7 +15,8 @@ from harness import serve_factory, launch, wait_ready, ROOT, READY
 from playwright.async_api import async_playwright
 
 PACK = json.load(open(os.path.join(ROOT, 'src/packs/mercado/pack.json')))
-PACK['uses'] = {'materials': {'plaster': 'MX-02', 'cobble': {'id': 'MX-01', 'repeat': [2, 2], 'vertexTint': False}},
+PACK['uses'] = {'materials': {'plaster': 'MX-02', 'cobble': {'id': 'MX-01', 'repeat': [2, 2], 'vertexTint': False},
+                              'stone': {'id': 'MX-03', 'tint': 'lightness', 'refTint': '#e8dfcc'}, 'tarp': {'id': 'SH-03', 'awaiting': True}},
                 'models': {'bench': 'SH-56', 'stall.market': 'SH-52'}}
 SHIM = '''
 AssetManager.prototype.loadTexture=async function(url,srgb){const t=new THREE.Texture();t.userData={testUrl:url};return t;};
@@ -39,7 +40,8 @@ async def main():
         res = await pg.evaluate('''(()=>{const d=window.__mercadoDev,M=window.__dbg.M,A=window.__ASSETS;
           const root=window.__dbg&&A?null:null;return {ok:true,drawCount:d.drawCount,layout:d.layoutChecksum,
           slots:[...A.models.keys()],mats:[...A.materialSets.keys()],plasterMap:!!(M.plaster.map&&M.plaster.map.userData&&M.plaster.map.userData.testUrl),
-          plasterUrl:M.plaster.map&&M.plaster.map.userData?M.plaster.map.userData.testUrl:null,cobbleTint:M.cobble.vertexColors,log:A.log}})()''') if ok else {'ok': False}
+          plasterUrl:M.plaster.map&&M.plaster.map.userData?M.plaster.map.userData.testUrl:null,cobbleTint:M.cobble.vertexColors,stoneBake:M.stone.userData.hybridUniforms&&M.stone.userData.hybridUniforms.hBake.value,
+          tarpSkipped:A.log.some(l=>l[1]==='tarp'&&/awaiting/.test(l[2])),log:A.log}})()''') if ok else {'ok': False}
         placed = await pg.evaluate("(()=>{let n=0;const walk=o=>{if(o.name==='asset-slots')n=o.children.length;(o.children||[]).forEach(walk)};return n})()") if ok else 0
         await b.close()
     base_draws = 5135
@@ -47,7 +49,9 @@ async def main():
         ('game started', res.get('ok')),
         ('no page errors', not errs),
         ('model slots loaded', sorted(res.get('slots', [])) == ['bench', 'stall.market']),
-        ('material slots loaded', sorted(res.get('mats', [])) == ['cobble', 'plaster']),
+        ('material slots loaded', sorted(res.get('mats', [])) == ['cobble', 'plaster', 'stone']),
+        ('pre-coloured stone keeps lightness only (no double tint)', res.get('stoneBake') == 1),
+        ('awaiting slot is skipped, procedural kept', res.get('tarpSkipped') is True),
         ('plaster uses the MX-02 albedo', res.get('plasterMap') and 'mx_plaster_limewash_albedo' in (res.get('plasterUrl') or '')),
         ('cobble vertex tint switched off', res.get('cobbleTint') is False),
         ('procedural geometry suppressed for slots', res.get('drawCount', base_draws) < base_draws),

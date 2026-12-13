@@ -6,7 +6,7 @@
    __devLayoutCapture : records the gameplay layout (walkable shapes, obstacles, stalls, seats,
                   cameras, exits) and its checksum (window.__mercadoDev.layoutChecksum).
    __slot       : model slots, see core/kit/slots.part.js. */
-const __VS={suppress:0};
+const __VS={suppress:0,hero:null};   // hero: names the landmark being built, for hero materials
 const __dev={drawHash:2166136261,drawCount:0,layout:null,layoutChecksum:null};
 window.__mercadoDev=__dev;
 const __fnv=(h,s)=>{for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h;};

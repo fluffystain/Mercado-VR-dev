@@ -54,6 +54,7 @@ def main():
     ap.add_argument('id'); ap.add_argument('source')
     ap.add_argument('--material', default=None); ap.add_argument('--neutral', action='store_true')
     ap.add_argument('--strength', type=float, default=None); ap.add_argument('--no-fix-seams', action='store_true')
+    ap.add_argument('--out-suffix', default='', help='e.g. _ochre: writes albedo_ochre, normal_ochre, orm_ochre')
     a = ap.parse_args()
     man = {e['id']: e for e in json.load(open(os.path.join(ROOT, 'public/assets/manifest.json')))['assets']}
     if a.id not in man: sys.exit('unknown manifest ID ' + a.id)
@@ -125,7 +126,7 @@ def main():
         hsvn[..., 1] *= 0.18; hsvn[..., 2] = np.clip(hsvn[..., 2] * (205 / max(1, hsvn[..., 2].mean())), 0, 255)
         files['albedo_neutral'] = cv2.cvtColor(hsvn.astype(np.uint8), cv2.COLOR_HSV2BGR)
     for k, img in files.items():
-        p = base + k + '.png'; cv2.imwrite(p, img); rep['outputs'].append(os.path.relpath(p, ROOT))
+        p = base + k + a.out_suffix + '.png'; cv2.imwrite(p, img); rep['outputs'].append(os.path.relpath(p, ROOT))
     # contact sheet for review
     cell = 512
     tile = cv2.resize(np.tile(im, (2, 2, 1)), (cell, cell), interpolation=cv2.INTER_AREA)

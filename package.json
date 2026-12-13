@@ -1,0 +1,7 @@
+{
+  "name": "mercado-vr-dev",
+  "private": true,
+  "type": "module",
+  "description": "El Mercado development build. No build step: serve the folder statically.",
+  "scripts": { "test:resolver": "node tests/test_resolver.mjs" }
+}

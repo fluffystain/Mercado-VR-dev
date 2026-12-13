@@ -25,12 +25,23 @@ async def main():
         for loc in ['japan', 'london', 'woodland', 'town']:
             await pg.select_option('#loc', loc)
         await pg.select_option('#wx', 'downpour')
+        await pg.goto('http://example.test/preview/index.html?compare&a=original&b=neutral')
+        for _ in range(60):
+            note = await pg.evaluate("document.getElementById('cmpNote').textContent")
+            if note: break
+            await pg.wait_for_timeout(100)
+        cmp_opts = await pg.evaluate("[...document.querySelectorAll('#cmpA option')].map(o=>o.value)")
+        await pg.select_option('#cmpB', 'turquoise'); await pg.wait_for_timeout(500)
+        note2 = await pg.evaluate("document.getElementById('cmpNote').textContent")
         await b.close()
-    checks = [('started without errors', not errs), ('149 manifest IDs', info['ids'] == 149),
+    checks = [('started without errors', not errs), ('155 manifest IDs (149 + 6 plaster colour variants)', info['ids'] == 155),
               ('five location looks', info['locs'] == ['mercado', 'japan', 'london', 'woodland', 'town']),
               ('seven weather states', info['wx'] == 7), ('MX-02 spec shown', info['spec'].startswith('MX-02')),
               ('MX-02 loaded', info['status'].startswith('Loaded MX-02')), ('validation ran', len(info['checks']) >= 6),
-              ('no failed checks', not any(c.startswith('fail') for c in info['checks']))]
+              ('no failed checks', not any(c.startswith('fail') for c in info['checks'])),
+              ('compare: original pink vs neutral + game colour', note.startswith('Left: Original MX-02 pink') and 'Neutral + game colour' in note),
+              ('compare offers the six palette colours, neutral and procedural', cmp_opts == ['original', 'ochre', 'terracotta', 'turquoise', 'limestone', 'limewash', 'neutral', 'procedural']),
+              ('compare switches a wall', 'Faded turquoise' in note2)]
     for n, g in checks: print(('PASS ' if g else 'FAIL ') + n)
     for c in info['checks']: print('   ', c)
     if errs: print('   errors:', errs[:3])

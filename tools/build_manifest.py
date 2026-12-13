@@ -16,6 +16,9 @@ for r in rows:
          'replaces': r['Replaces'], 'size': r['Size'], 'format': r['Format'], 'alpha': r['Alpha'], 'lod': r['LOD'],
          'source': r['Source'], 'priority': r['Priority'], 'prompt': r['PromptFull']}
     if extra: e['also'] = extra
+    m = re.match(r'^([A-Z]{2}-\d\d)-[A-Z]{1,2}$', r['ID'])
+    if m:   # colour variant: albedo only, shares the base material's normal and ORM
+        e['variantOf'] = m.group(1); e['variantKey'] = re.search(r'albedo_([a-z]+)', f).group(1)
     m = re.search(r'(\d{3,4})x(\d{3,4})', r['Size'])
     if m and not r['Size'].startswith(('5 ', '2 ')): e['width'], e['height'] = int(m.group(1)), int(m.group(2))
     m = re.search(r'([\d.]+)k tris', r['Size'])

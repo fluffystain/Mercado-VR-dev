@@ -1,0 +1,15 @@
+{
+ "id": "MX-02-TQ",
+ "variantOf": "MX-02",
+ "key": "turquoise",
+ "note": "PROVISIONAL: derived from public/assets/packs/mercado/textures/mx_plaster_limewash_albedo.png to #76ada5 (lightness x1.0, chroma x0.45); shares normal/ORM with MX-02",
+ "mean_srgb": [
+  117.6,
+  173.0,
+  165.1
+ ],
+ "review": "art-src/packs/mercado/textures/review/mx_plaster_limewash_variant_turquoise.jpg",
+ "status": "provisional",
+ "sharesMaps": true,
+ "output": "public/assets/packs/mercado/textures/mx_plaster_limewash_albedo_turquoise.png"
+}

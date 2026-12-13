@@ -1,0 +1,15 @@
+{
+ "id": "MX-02-LW",
+ "variantOf": "MX-02",
+ "key": "limewash",
+ "note": "PROVISIONAL: derived from public/assets/packs/mercado/textures/mx_plaster_limewash_albedo.png to #ebe6dc (lightness x1.0, chroma x0.3); shares normal/ORM with MX-02",
+ "mean_srgb": [
+  234.2,
+  228.7,
+  219.5
+ ],
+ "review": "art-src/packs/mercado/textures/review/mx_plaster_limewash_variant_limewash.jpg",
+ "status": "provisional",
+ "sharesMaps": true,
+ "output": "public/assets/packs/mercado/textures/mx_plaster_limewash_albedo_limewash.png"
+}
