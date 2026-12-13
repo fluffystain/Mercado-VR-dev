@@ -1,0 +1,39 @@
+# Model sourcing from other libraries (Sketchfab API, registered direct-download libraries), run by hand.
+# Search is public; Sketchfab downloads use the optional SKETCHFAB_TOKEN secret (a free account's API token).
+# Only CC0 / CC BY candidates are kept. No purchases or paid requests: none of these suppliers charge for this.
+name: Model sourcing
+on:
+  workflow_dispatch:
+    inputs:
+      task: { description: 'search = search + fetch + batches; fetch; batches', type: choice, options: [search, fetch, batches], default: search }
+      ids: { description: 'Slots (blank = all priority slots)', default: '' }
+permissions: { contents: write }
+concurrency: { group: models, cancel-in-progress: false }
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    env: { SKETCHFAB_TOKEN: '${{ secrets.SKETCHFAB_TOKEN }}', TASK: '${{ inputs.task }}', IDS: '${{ inputs.ids }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install numpy scipy
+      - uses: actions/cache@v4
+        with: { path: .cache/models, key: 'models-${{ github.run_id }}', restore-keys: 'models-' }
+      - name: Run
+        run: |
+          set -euo pipefail
+          m() { python tools/sourcing/models.py "$@"; }
+          ids=$(echo "$IDS" | tr ',' ' ')
+          case "$TASK" in
+            search) m search $ids; m fetch; m batches ;;
+            fetch) m fetch; m batches ;;
+            batches) m batches ;;
+          esac
+      - name: Commit
+        run: |
+          git config user.name 'mercado-asset-pipeline[bot]'; git config user.email 'mercado-asset-pipeline@users.noreply.github.com'
+          git add sourcing/models
+          git diff --cached --quiet && exit 0
+          git commit -m "Model sourcing: ${TASK} ${IDS}"
+          ok=; for n in 1 2 3; do git pull --rebase --autostash -X theirs && git push && { ok=1; break; }; sleep 5; done; [ -n "$ok" ]
