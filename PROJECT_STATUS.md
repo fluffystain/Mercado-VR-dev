@@ -14,23 +14,14 @@
 - Software-rendered (SwiftShader) checks: fountain variants, overcast sky. Sunny-sky sheets pending (Visual check run).
 - Real device (iPhone / Quest 3): NOT tested. Nothing is validated there.
 
-## Latest task: MX-11A/B produce models + small people and pigeon pass (Mexican pilot)
-- MX-11A crate (2,204 tris) and MX-11B basket (2,688 tris, source above the 2,500 LOD0 max, so LOD0 is simplified to 1,500): validated as props
-  (Y-up, ground origin, groups container + produce). ChatGPT programmatic geometry, not Meshy; no credit needed. Used by mangos (baskets),
-  jitomates, aguacates, apples (crates): procedural piles/slabs suppressed (hidden original kept), models tile the same counter area at 0.855 m,
-  'produce' material swapped per stall type (colour + gloss/matte), per-fruit shade by vertex colour. Container colours are the model's own wood/wicker
-  until SH-11 / a wicker map exist. Other goods (limones, chiles, nopales, oranges...) unchanged. No random numbers drawn, layout checksum unchanged.
-- People (Mexican only, `E.style==='mx'`, src/sim/npc.part.js + skinned.part.js): per-person stable posture lean, arm hang, elbow bend, stride and
-  idle weight shift / head tilt (no RNG); gestures, phone, leash, umbrella, police/PI looks untouched. Skin palette 7 -> 10 tones (warmer mestizo range),
-  4 new shirt colours, slightly wider height range. Software-render check only showed no crash; I did not inspect the people close up.
-- Pigeons: a rigged GLB needs skinned LODs and animation infrastructure (vinish.dev Pigeon is 46k tris, 53 bones): deferred to ROADMAP #4.
-  Instead the existing pigeons (Mexican only) got a better mesh: iridescent neck, pale rump, wing bars, tail band, eye, pink legs; same behaviour.
-- LODs of the three props are made by CI. Their budget overrun is a warning (`lod_budget: warn`), not a build failure, because the optimiser limits are untested.
-- Tests: targeted test_produce (new), test_stallbody, assets, hybrid, layout, models, polyhaven, preview, runs, sources, weather, winflow, parity passed locally;
-  automated plus one software-rendered frame. No real device.
-- Commits: 649aca6 (produce) and the people/pigeon commit that follows. Deployment: Pages deploy and Visual check run on push. https://github.com/fluffystain/Mercado-VR-dev/actions
-- Blockers: user real-device check; stall/produce need a look in the CI sheets or preview.
-
-## Recommended next task
-Look at the new stalls, produce, people and pigeons in the preview; fix whatever looks wrong (one focused visual pass). Preview:
-https://fluffystain.github.io/Mercado-VR-dev/#mercado (market lanes; `?gfx=original` or G shows the old look).
+## Latest task: mobile visual diagnostic (stalls, produce, people, pigeons)
+- Findings (from CI logs and CI renders; not from the phone): MX-24 and MX-11A/B built in the last Pages run, all LODs within budget (stall 4,620 / 2,490 / 798 tris;
+  crate 1,516 / 598 / 140; basket 2,348 / 598 / 148). The CI render shows the teal stall frame and crates, so models load and materials are assigned on the full tier.
+  No bug found in loading or material assignment. The mobile tier loads LOD1 + LOD2 only (same files, same materials).
+- Why stalls still look simple: the model only replaces posts, rails, counter, crates; the visible mass is the flat canopy and the 3.5 x 1.95 m back panels,
+  which are untextured flat colours because SH-03 (canvas) and SH-11 (planks) were never delivered, and the produce on most stall types (limes, chiles, flowers,
+  pottery, bread...) is still procedural spheres. The back panels do not hide the frame (they sit behind the vendor at z -1.32).
+- People/pigeons: pose code styles all 51 people when it runs (checked in a test); pigeons build the new mesh (checked). Confirm on the phone with `?diag=1`.
+- Added `?diag=1` asset readout: build commit (from build.json written by the Pages build), tier, slots with asset IDs, LOD counts, materials missing (flat colour),
+  fallback status, people styled n/N, pigeon mesh. Targeted tests pass (stallbody incl. readout, produce, assets, layout, runs, hybrid). Automated only.
+- Next (user decision): textures for the canopy canvas SH-03 and timber SH-11, then produce models for the remaining stall types.

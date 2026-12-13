@@ -63,6 +63,7 @@ jobs:
           cp -r index.html src public preview data _site/
           [ -d sourcing ] && cp -r sourcing _site/ || true
           touch _site/.nojekyll
+          echo "{\"commit\":\"${GITHUB_SHA}\",\"built\":\"$(date -u +%FT%TZ)\"}" > _site/build.json
       - name: Model reports (for the visual-check job)
         run: mkdir -p _site/review && cp -r art-src/packs/mercado/models/review _site/review/models 2>/dev/null || true
       - uses: actions/upload-pages-artifact@v3

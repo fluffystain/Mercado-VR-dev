@@ -47,7 +47,14 @@ const __DEV=(()=>{
  let frames=0,last=performance.now(),acc={calls:0,tris:0},worst=0,prevT=last;
  D.diag=false;
  D.setDiag=v=>{D.diag=v;dg.classList.toggle('on',v);renderer.info.autoReset=!v;if(v)renderer.info.reset();};
- function lods(){const o=[];if(typeof __slotRoot!=='undefined')__slotRoot.traverse(x=>{if(x.isLOD)o.push(x.name.replace('slot:','')+' L'+x.getCurrentLevel());});return o.join(' ');}
+ function lods(){const m={};if(typeof __slotRoot!=='undefined')__slotRoot.traverse(x=>{if(x.isLOD){const k=x.name.replace('slot:','')||'?',e=m[k]||(m[k]=[0,0,0,0]);e[0]++;e[1+Math.min(2,x.getCurrentLevel())]++;}});return Object.entries(m).map(([k,e])=>k+' x'+e[0]+' (L0 '+e[1]+', L1 '+e[2]+', L2 '+e[3]+')').join('; ');}
+ /* asset readout (optional, ?diag=1): which model slots loaded, LODs in use, fallbacks, people/pigeon upgrades, build commit */
+ let build='dev';fetch('build.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.commit)build=j.commit.slice(0,7);}).catch(()=>{});
+ function assets(){const A=window.__ASSETS;if(!A)return'';const want=Object.keys((A.pack&&A.pack.uses&&A.pack.uses.models)||{}),have=[...A.models.keys()],miss=want.filter(k=>!have.includes(k));
+  const mw=Object.keys((A.pack&&A.pack.uses&&A.pack.uses.materials)||{}),mh=[...A.materialSets.keys()],mm=mw.filter(k=>!mh.includes(k)),slots=have.map(k=>{const o=A.slotOptions(k)||{};return k+'='+(o.id||'?');}).join(' ');
+  const warns=A.log.filter(l=>l[0]==='warn'||/procedural kept|no model file/.test(l[2])).map(l=>l[1]+': '+l[2].slice(0,40));
+  const ppl=typeof chars!=='undefined'?chars.filter(c=>c._ps!==undefined).length+'/'+chars.length:'-',pg=typeof pigeons!=='undefined'&&pigeons.length?(pigeons[0].g.children[0].geometry.attributes.color?'new mesh':'old mesh')+' x'+pigeons.length:'-';
+  return `build ${build}   tier ${A.lowRes?'low (LOD1+2 only)':'full'}\nslots ${slots||'none'}\nmaterials ${mh.join(',')||'none'}${mm.length?'   missing '+mm.join(',')+' (flat colour)':''}\nfallback ${miss.length?miss.join(',')+' (procedural)':'none'}${warns.length?'   warn '+warns.slice(0,2).join(' | '):''}\npeople styled ${ppl}   pigeons ${pg}`;}
  D.sample=()=>{const i=renderer.info.render;acc.calls+=i.calls;acc.tris+=i.triangles;renderer.info.reset();};
  (function tick(t){requestAnimationFrame(tick);if(!D.diag)return;frames++;worst=Math.max(worst,t-prevT);prevT=t;D.sample();
   if(t-last<500)return;const fps=frames*1000/(t-last),n=Math.max(1,frames);
@@ -56,7 +63,7 @@ const __DEV=(()=>{
    `draw calls ${Math.round(acc.calls/n)}   triangles ${(acc.tris/n/1000).toFixed(0)}k\n`+
    `quality ${qName}   pixel ratio ${renderer.getPixelRatio().toFixed(2)}   shadows ${sh}\n`+
    `post ${Q.post?'on':'off'}${Q.bloom?' +bloom':''}${Q.ao?' +AO':''}   look ${__GFX.mode}\n`+
-   `sky ${cur}   weather ${WX.state}${wxMode==='auto'?'':' (held)'}`+(lods()?`\nmodels ${lods()}`:'');
+   `sky ${cur}   weather ${WX.state}${wxMode==='auto'?'':' (held)'}`+(lods()?`\nmodels ${lods()}`:'')+'\n'+assets();
   frames=0;last=t;worst=0;acc={calls:0,tris:0};})(performance.now());
  if(P.get('diag')==='1')D.setDiag(true);
  // a first look without starting a run: the panel is also on the start menu in comparison mode

@@ -37,7 +37,7 @@ async def main():
     async with async_playwright() as p:
         b = await launch(p); pg = await b.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)));pg.on('console',lambda m: errs.append('C:'+m.text) if m.type in('error','warning') and 'Failed to load resource' not in m.text else None)
-        await pg.route('**/*', route); await pg.goto('http://example.test/#mercado')
+        await pg.route('**/*', route); await pg.goto('http://example.test/?diag=1#mercado')
         ok = await wait_ready(pg)
         if not ok: print('NOT READY', await pg.evaluate("document.getElementById('loadTxt').textContent"))
         res = await pg.evaluate('''(()=>{const d=window.__mercadoDev,M=window.__dbg.M,A=window.__ASSETS;
@@ -47,6 +47,8 @@ async def main():
           tarpSkipped:A.log.some(l=>l[1]==='tarp'&&/awaiting/.test(l[2])),log:A.log}})()''') if ok else {'ok': False}
         placed = await pg.evaluate("(()=>window.__clones||0)()") if ok else 0
         info = await pg.evaluate('''(()=>({names:window.__named||[],market:window.__dbg.stalls.filter(s=>s.style==='market').length}))()''') if ok else {}
+        dtxt = await pg.evaluate('(async()=>{await new Promise(r=>setTimeout(r,1500));const e=document.getElementById("diag");return e?e.textContent:"none"})()') if ok else ''
+        print('DIAG', repr(dtxt[-420:]))
         await b.close()
     base_draws = 5135
     checks = [
@@ -56,6 +58,7 @@ async def main():
         ('named groups get engine materials (steel, wood, countertop)', sorted(n.split(':')[0] for n in info.get('names', [])) == ['countertop', 'steel', 'wood']),
         ('one body per market stall', placed == info.get('market') and placed > 0),
         ('procedural posts, rails, counter and crates suppressed', res.get('drawCount', base_draws) < base_draws),
+        ('diagnostic readout lists slots, fallback, build', 'slots stallbody=MX-24' in dtxt and 'fallback none' in dtxt and 'materials ' in dtxt and 'build ' in dtxt and 'people styled' in dtxt),
         ('layout checksum unchanged (collision, stalls, NPC spots)', res.get('layout') == REF['checksum']),
     ]
     for name, good in checks: print(('PASS ' if good else 'FAIL ') + name)
