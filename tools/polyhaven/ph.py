@@ -89,7 +89,7 @@ def manifest():
 BOILER = re.compile(r'^(seamless tileable texture|orthographic[^,]*|flat even lighting|no shadows|no highlights|no perspective|no text|photographic detail|'
                     r'game-ready[^,]*|low poly[^,]*|pbr[^,]*|real-world scale[^,]*|centred[^,]*|clean topology[^,]*|square 1:1)$', re.I)
 QUERY_OVERRIDES = {   # hand-tuned searches for the pilot; others are derived from the manifest prompt
-    'MX-01': 'cobblestone basalt plaza paving', 'MX-03': 'green stone blocks wall ashlar', 'MX-04': 'terracotta floor tiles',
+    'MX-01': ['cobblestone basalt plaza paving', 'rounded river stone cobbles', 'medieval cobblestone uneven street', 'pebble stone path mortar', 'volcanic rock cobbles'], 'MX-03': 'green stone blocks wall ashlar', 'MX-04': 'terracotta floor tiles',
     'MX-14': 'clear sky sunny midday', 'SH-31': 'partly cloudy sky', 'SH-32': 'overcast sky', 'SH-33': 'misty morning fog',
     'SH-75': 'clear sky temperate', 'JP-09': 'golden hour sunset sky', 'SH-03': 'fabric canvas woven',
     'SH-05': 'paving slabs stone', 'SH-06': 'asphalt road', 'SH-07': 'slate roof tiles', 'SH-08': 'forest floor leaves',
@@ -111,7 +111,9 @@ def classify(e):
                   'Shared system': 'engine system', 'Vegetation': 'alpha cards / shader grass'}.get(cat, 'not a Poly Haven asset type')
 
 def query_for(e):
-    if e['id'] in QUERY_OVERRIDES: return QUERY_OVERRIDES[e['id']]
+    """One query, or several joined with ' | ' (each is searched; a candidate keeps its best score)."""
+    if e['id'] in QUERY_OVERRIDES:
+        q = QUERY_OVERRIDES[e['id']]; return ' | '.join(q) if isinstance(q, list) else q
     p = re.split(r',\s*cinematic stylised realism', e.get('prompt', ''), flags=re.I)[0]
     parts = [x.strip() for x in p.split(',') if x.strip() and not BOILER.match(x.strip())]
     q = ' '.join(parts[:2]) or e['replaces']
@@ -181,7 +183,11 @@ def cmd_shortlist(a):
     for i in ids:
         e, r = man[i], audit[i]; t = r['ph_type']
         cats.setdefault(t, catalogue(t))
-        found = search(r['query'], t)
+        best = {}
+        for q in r['query'].split(' | '):
+            for slug, ss in search(q, t):
+                best[slug] = max(best.get(slug, 0), ss)
+        found = sorted(best.items(), key=lambda x: -x[1])
         cands = []
         for slug, ss in found:
             meta = cats[t].get(slug)

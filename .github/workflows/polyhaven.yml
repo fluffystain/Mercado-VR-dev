@@ -49,7 +49,9 @@ jobs:
           case "$TASK" in
             audit-all)  ph shortlist ;;
             shortlist)  ph shortlist $ids ;;
-            candidates) ph shortlist $ids; ph candidates $ids ;;
+            candidates)
+              ph shortlist $ids; ph candidates $ids
+              for i in $ids; do python tools/polyhaven/compare.py "$i" 2>/dev/null || true; done ;;
             pilot)
               ph shortlist $ids; ph candidates $ids
               for i in $ids; do
