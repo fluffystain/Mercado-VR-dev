@@ -20,9 +20,12 @@
   page's `?ph=` candidate view is empty otherwise).
 - Integrated MX-25 bench, MX-26/27/28 mango, watermelon and corn crates, MX-29 animated pigeon (tools/models/
   derive_props.py). Faded canvas back sheets and canopy creases. iOS refused-audio error box fixed.
-- Branch `npc-pilot` (NOT on main, waiting for the licence decision): MX-30 realistic shopper, Microsoft Rocketbox
-  Male_Adult_02 (MIT, not on the CC0 / CC BY list in CLAUDE.md), idle + walk, sit/head turn/gesture/phone layered on,
-  procedural fallback, original look unchanged, `?people=procedural`. 7,312 tris, 2.5 MB, no LODs.
+- MX-30 realistic people (user approved MIT for Microsoft Rocketbox, 2026-12-13): 18 rigged adults matched to the
+  Mexican character profiles, all roles from the same pool, hats / aprons / bags / shades kept, procedural fallback
+  and original look unchanged, `?people=procedural` to switch off. Loads in the background (~10 MB).
+  Female police keep the procedural figure (no suitable uniform). Repeats: about 3 characters share a person.
+  SwiftShader, medium, surveillance run: about 458 draw calls and 2.4M triangles (292 and 1.35M before), measured
+  before the far-detail distance was tightened. Real-device frame rate NOT tested.
 - Not done: tree pilot, contact shadows, fountain water. Draw calls about 220 -> 292 (SwiftShader, medium); crates are
   not instanced. Real devices: NOT tested.
 

@@ -1,0 +1,365 @@
+{
+ "licence": "Microsoft Rocketbox, MIT, Copyright (c) 2020 Microsoft",
+ "clips": {
+  "f": {
+   "file": "clips_f.json",
+   "walkSpeed": 1.2138,
+   "hip": 89.44
+  },
+  "m": {
+   "file": "clips_m.json",
+   "walkSpeed": 1.0117,
+   "hip": 87.77
+  }
+ },
+ "people": [
+  {
+   "id": "f01",
+   "sex": "f",
+   "groups": [
+    "trousers"
+   ],
+   "desc": "a pink blouse and jeans",
+   "source": "Adults/Female_Adult_01",
+   "height": 1.739,
+   "hip": 92.33,
+   "headTop": 173.9,
+   "faceZ": 6.6,
+   "bellyZ": 11.6,
+   "chestZ": 9.9,
+   "tris": [
+    8732,
+    3825
+   ]
+  },
+  {
+   "id": "f02",
+   "sex": "f",
+   "groups": [
+    "skirt"
+   ],
+   "desc": "a white blouse and denim skirt",
+   "source": "Adults/Female_Adult_02",
+   "height": 1.731,
+   "hip": 92.33,
+   "headTop": 173.1,
+   "faceZ": 7.6,
+   "bellyZ": 11.4,
+   "chestZ": 9.3,
+   "tris": [
+    8940,
+    3755
+   ]
+  },
+  {
+   "id": "f03",
+   "sex": "f",
+   "groups": [
+    "trousers"
+   ],
+   "desc": "a purple top and black trousers",
+   "source": "Adults/Female_Adult_03",
+   "height": 1.739,
+   "hip": 92.33,
+   "headTop": 173.9,
+   "faceZ": 6.4,
+   "bellyZ": 11.3,
+   "chestZ": 10,
+   "tris": [
+    9208,
+    4175
+   ]
+  },
+  {
+   "id": "f05",
+   "sex": "f",
+   "groups": [
+    "trousers"
+   ],
+   "desc": "a pink jacket and jeans",
+   "source": "Adults/Female_Adult_05",
+   "height": 1.736,
+   "hip": 92.33,
+   "headTop": 173.6,
+   "faceZ": 7.3,
+   "bellyZ": 12.3,
+   "chestZ": 10.9,
+   "tris": [
+    8288,
+    3772
+   ]
+  },
+  {
+   "id": "f08",
+   "sex": "f",
+   "groups": [
+    "trousers"
+   ],
+   "desc": "a grey t-shirt and jeans",
+   "source": "Adults/Female_Adult_08",
+   "height": 1.735,
+   "hip": 92.33,
+   "headTop": 173.5,
+   "faceZ": 7.2,
+   "bellyZ": 10.4,
+   "chestZ": 10.4,
+   "tris": [
+    8276,
+    3886
+   ]
+  },
+  {
+   "id": "f09",
+   "sex": "f",
+   "groups": [
+    "trousers",
+    "old"
+   ],
+   "desc": "a brown cardigan and dark trousers",
+   "source": "Adults/Female_Adult_09",
+   "height": 1.735,
+   "hip": 92.33,
+   "headTop": 173.5,
+   "faceZ": 7.2,
+   "bellyZ": 11.5,
+   "chestZ": 10.2,
+   "tris": [
+    9032,
+    3935
+   ]
+  },
+  {
+   "id": "f11",
+   "sex": "f",
+   "groups": [
+    "skirt"
+   ],
+   "desc": "a brown dress",
+   "source": "Adults/Female_Adult_11",
+   "height": 1.736,
+   "hip": 92.33,
+   "headTop": 173.6,
+   "faceZ": 6.5,
+   "bellyZ": 11.2,
+   "chestZ": 9.8,
+   "tris": [
+    8896,
+    3869
+   ]
+  },
+  {
+   "id": "f15",
+   "sex": "f",
+   "groups": [
+    "skirt"
+   ],
+   "desc": "a blue blouse and dark skirt",
+   "source": "Adults/Female_Adult_15",
+   "height": 1.739,
+   "hip": 92.33,
+   "headTop": 173.9,
+   "faceZ": 7.3,
+   "bellyZ": 11.2,
+   "chestZ": 11,
+   "tris": [
+    9832,
+    4392
+   ]
+  },
+  {
+   "id": "m02",
+   "sex": "m",
+   "groups": [
+    "casual"
+   ],
+   "desc": "a cream sweater and dark trousers",
+   "source": "Adults/Male_Adult_02",
+   "height": 1.822,
+   "hip": 89.52,
+   "headTop": 182.2,
+   "faceZ": 13.3,
+   "bellyZ": 15.5,
+   "chestZ": 14.6,
+   "tris": [
+    7312,
+    3425
+   ]
+  },
+  {
+   "id": "m05",
+   "sex": "m",
+   "groups": [
+    "casual",
+    "old"
+   ],
+   "desc": "a tan waistcoat over a green shirt",
+   "source": "Adults/Male_Adult_05",
+   "height": 1.812,
+   "hip": 89.52,
+   "headTop": 181.2,
+   "faceZ": 13.8,
+   "bellyZ": 20.4,
+   "chestZ": 18.5,
+   "tris": [
+    7836,
+    3621
+   ]
+  },
+  {
+   "id": "m06",
+   "sex": "m",
+   "groups": [
+    "casual"
+   ],
+   "desc": "a red top and jeans",
+   "source": "Adults/Male_Adult_06",
+   "height": 1.831,
+   "hip": 89.52,
+   "headTop": 183.1,
+   "faceZ": 12.5,
+   "bellyZ": 14.6,
+   "chestZ": 14.5,
+   "tris": [
+    7456,
+    3593
+   ]
+  },
+  {
+   "id": "m07",
+   "sex": "m",
+   "groups": [
+    "casual"
+   ],
+   "desc": "a dark jacket and jeans",
+   "source": "Adults/Male_Adult_07",
+   "height": 1.82,
+   "hip": 89.52,
+   "headTop": 182,
+   "faceZ": 13.5,
+   "bellyZ": 16.7,
+   "chestZ": 14.6,
+   "tris": [
+    7588,
+    3469
+   ]
+  },
+  {
+   "id": "m08",
+   "sex": "m",
+   "groups": [
+    "casual",
+    "shirt"
+   ],
+   "desc": "a light blue shirt and dark trousers",
+   "source": "Adults/Male_Adult_08",
+   "height": 1.825,
+   "hip": 89.52,
+   "headTop": 182.5,
+   "faceZ": 13.6,
+   "bellyZ": 16.2,
+   "chestZ": 14.4,
+   "tris": [
+    7364,
+    3394
+   ]
+  },
+  {
+   "id": "m09",
+   "sex": "m",
+   "groups": [
+    "casual"
+   ],
+   "desc": "a dark t-shirt and jeans",
+   "source": "Adults/Male_Adult_09",
+   "height": 1.821,
+   "hip": 89.52,
+   "headTop": 182.1,
+   "faceZ": 12.2,
+   "bellyZ": 15.7,
+   "chestZ": 13.4,
+   "tris": [
+    7428,
+    3559
+   ]
+  },
+  {
+   "id": "m11",
+   "sex": "m",
+   "groups": [
+    "casual",
+    "polo"
+   ],
+   "desc": "a black polo shirt and jeans",
+   "source": "Adults/Male_Adult_11",
+   "height": 1.802,
+   "hip": 89.52,
+   "headTop": 180.2,
+   "faceZ": 14.5,
+   "bellyZ": 15.1,
+   "chestZ": 13.6,
+   "tris": [
+    6740,
+    3101
+   ]
+  },
+  {
+   "id": "m14",
+   "sex": "m",
+   "groups": [
+    "casual",
+    "old",
+    "khaki"
+   ],
+   "desc": "a grey shirt and chinos",
+   "source": "Adults/Male_Adult_14",
+   "height": 1.795,
+   "hip": 89.52,
+   "headTop": 179.5,
+   "faceZ": 15.1,
+   "bellyZ": 14.2,
+   "chestZ": 14.2,
+   "tris": [
+    6842,
+    3092
+   ]
+  },
+  {
+   "id": "b01",
+   "sex": "m",
+   "groups": [
+    "suit"
+   ],
+   "desc": "a dark suit and red tie",
+   "source": "Professions/Business_Male_01",
+   "height": 1.806,
+   "hip": 89.52,
+   "headTop": 180.6,
+   "faceZ": 15.1,
+   "bellyZ": 15.6,
+   "chestZ": 15.5,
+   "tris": [
+    7435,
+    3282
+   ]
+  },
+  {
+   "id": "p01",
+   "sex": "m",
+   "groups": [
+    "police"
+   ],
+   "desc": "police uniform",
+   "source": "Professions/Police_Male_01",
+   "height": 1.808,
+   "hip": 89.52,
+   "headTop": 180.8,
+   "faceZ": 19.8,
+   "bellyZ": 16,
+   "chestZ": 16.4,
+   "tris": [
+    8140,
+    3729
+   ]
+  }
+ ]
+}

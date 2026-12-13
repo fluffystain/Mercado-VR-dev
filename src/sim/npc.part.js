@@ -14,7 +14,7 @@ class Char{
   this.bub=new THREE.Sprite(bubbleMat('…'));this.bub.scale.set(1.5,.33,1);this.bub.position.y=2.32;this.bub.visible=false;this.root.add(this.bub);
   this.cap=role==='shopper'?(R()<.15?1:.72):role==='vendor'?.8:1;this.tagged=false;this.phoneT=0;this.burnT=0;this.glance=false;this.glanceT=0;this.radioT=rr(5,30);this.thinkT=0;
   this.tagMk=new THREE.Sprite(tagMat);this.tagMk.scale.set(.24,.24,1);this.tagMk.position.y=2.2;this.tagMk.visible=false;this.root.add(this.tagMk);
-  chars.push(this);}
+  chars.push(this);if(globalThis.__dress)globalThis.__dress(this);}
  say(text,voice){this.bub.material=bubbleMat(text);this.bub.visible=true;this.bubbleT=2.8;if(voice&&this.pdist<7)speak(text,this.o.female?1.25:.85);}
  place(x,z,yaw){this.pos.set(x,0,z);this.yaw=this.tyaw=yaw||0;}
  goTo(x,z,cb){this.path=findPath(this.pos.x,this.pos.z,x,z);this.pi=0;this.onArrive=cb;this.state='walk';this.stuckT=0;this.lastP={x:this.pos.x,z:this.pos.z};this.goal={x,z};this.repaths=0;}

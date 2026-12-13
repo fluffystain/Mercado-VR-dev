@@ -2740,16 +2740,16 @@
    "id": "MX-30",
    "pack": "mercado",
    "category": "Character",
-   "file": "packs/mercado/models/mx_pilot_shopper.glb",
+   "file": "packs/mercado/people/people.json",
    "usedBy": "MX",
-   "replaces": "One procedural shopper (visual only)",
-   "size": "7312 tris, 1024/512 textures",
-   "format": "glTF binary, skinned, idle + walk clips",
+   "replaces": "Procedural people (visual only)",
+   "size": "18 people, 6.7-9.8k tris near, 3.1-4.4k far, 1024x614 atlas each",
+   "format": "glTF binary skinned + WebP; shared idle and walk clips (JSON)",
    "alpha": "Hair and lashes (alpha test)",
-   "lod": "LOD0",
-   "source": "Microsoft Rocketbox Male_Adult_02, MIT licence, Copyright (c) 2020 Microsoft",
+   "lod": "LOD0/1",
+   "source": "Microsoft Rocketbox avatars, MIT licence, Copyright (c) 2020 Microsoft (tools/models/rocketbox)",
    "priority": "P1",
-   "prompt": "Ordinary adult shopper (NPC-01)."
+   "prompt": "Ordinary adults matching the existing character profiles."
   }
  ]
 }

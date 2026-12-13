@@ -16,6 +16,7 @@
 - Meshy only for bespoke models not sourceable elsewhere; free plan has no API; Pro ($20/mo) needed for API. No
   spend without approval.
 - NPCs: Rocketbox (MIT) / MakeHuman (CC0 output) recommended, Mixamo animations baked into own clips. (docs/research/NPC_AND_MESHY.md)
+- 2026-12-13: user approved MIT-licensed Rocketbox people for the dev repo and site (tools/models/rocketbox).
 - Heavy processing in CI (`pages.yml`, `visual.yml` separate so renders never block deploys).
 - MX-24 stall body: ChatGPT programmatic GLB (boxes/cylinders, named groups steel/wood/countertop), no Meshy. Only the structure is replaced; canopy, oilcloth, back panel, goods, collision stay procedural so per-stall variety and gameplay are kept. Procedural crates (random colours) are replaced by the model's four fixed crates.
 - MX-11A/B produce: ChatGPT programmatic GLBs, models replace the piled goods only for mangos, tomatoes, avocados, apples; fruit recoloured per stall type in engine. Prop LOD budget overrun is a warning (optimiser limits untested).

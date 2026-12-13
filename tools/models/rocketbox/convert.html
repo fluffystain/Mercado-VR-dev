@@ -1,39 +1,55 @@
 <script type="importmap">{"imports":{"three":"/t/build/three.module.js","three/addons/":"/t/examples/jsm/"}}</script>
 <script type="module">
+/* Run by build_people.py. */
 import * as THREE from 'three'; import {FBXLoader} from 'three/addons/loaders/FBXLoader.js'; import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
-const L=new FBXLoader(), load=f=>L.loadAsync('/c/'+f+'.fbx');
-const av=await load('Male_Adult_02'); let mesh; av.traverse(o=>{if(o.isSkinnedMesh)mesh=o;});
-const TL=new THREE.TextureLoader();
-const tex=async(f,srgb)=>{const t=await TL.loadAsync('/c/'+f);if(srgb)t.colorSpace=THREE.SRGBColorSpace;if(f.endsWith('jpg'))t.userData.mimeType='image/jpeg';return t;};
-const mk=async(n,o)=>new THREE.MeshStandardMaterial({name:n,roughness:.85,metalness:0,...o});
-const mats=[await mk('pilot_body',{map:await tex('body_color.jpg',1),normalMap:await tex('body_normal.jpg')}),
-  await mk('pilot_head',{map:await tex('head_color.jpg',1),normalMap:await tex('head_normal.jpg'),roughness:.7}),
-  await mk('pilot_hair',{map:await tex('opacity_color.png',1),alphaTest:.45,side:THREE.DoubleSide})];
-/* merge the groups by material: three draw calls instead of one per FBX group */
-const g=mesh.geometry, idx=[[],[],[]]; for(const q of g.groups)for(let i=q.start;i<q.start+q.count;i++)idx[q.materialIndex].push(i);
-const ng=new THREE.BufferGeometry(), order=idx.flat();
-for(const k of ['position','normal','uv','skinIndex','skinWeight']){const a=g.attributes[k], out=new a.array.constructor(order.length*a.itemSize);
-  order.forEach((v,i)=>{for(let c=0;c<a.itemSize;c++)out[i*a.itemSize+c]=a.array[v*a.itemSize+c];});ng.setAttribute(k,new THREE.BufferAttribute(out,a.itemSize,a.normalized));}
-let s=0; idx.forEach((l,i)=>{ng.addGroup(s,l.length,i);s+=l.length;}); mesh.geometry=ng; mesh.material=mats; mesh.name='pilot_mesh';
-/* drop lights and exporter helpers */
-av.children.slice().forEach(c=>{if(c!==mesh&&!c.isBone)av.remove(c);});
-const bones=new Map(); av.traverse(o=>{if(o.isBone)bones.set(o.name,o);});
-let speed=0;
-function clip(o,name,walk){const c=o.animations[0], tr=[];
-  for(const t of c.tracks){const [bn,prop]=t.name.split('.'); const b=bones.get(bn); if(!b||prop==='scale'||bn==='Bip01_Footsteps')continue;
-    if(prop==='position'&&bn!=='Bip01'&&bn!=='Bip01_Pelvis')continue;
-    const n=t.values.length/t.times.length, v=Float32Array.from(t.values);
-    if(prop==='position'&&bn==='Bip01'){ /* in place: remove forward travel and sideways drift, keep the sway and bob */
-      const N=t.times.length,T=t.times[N-1]; for(const ax of [0,2]){const x0=v[ax],d=v[(N-1)*3+ax]-x0; if(ax===2&&walk)speed=d/100/T; for(let i=0;i<N;i++)v[i*3+ax]-=d*t.times[i]/T;}}
-    const bind=prop==='quaternion'?b.quaternion.toArray():b.position.toArray();
-    if(v.every((x,i)=>Math.abs(x-bind[i%n])<1e-4))continue;
-    tr.push(new t.constructor(t.name,t.times,v));}
-  return new THREE.AnimationClip(name,c.duration,tr);}
-const clips=[clip(await load('m_idle_neutral_01_static'),'idle'),clip(await load('m_walk_neutral_01_xy'),'walk',1)];
-av.name='pilot'; av.animations=[]; av.updateMatrixWorld(true);
-const height=new THREE.Box3().setFromObject(mesh).max.y/100;
-mesh.userData={walkSpeed:+speed.toFixed(4),height:+height.toFixed(3),unit:'cm'};
-const buf=await new GLTFExporter().parseAsync(av,{binary:true,animations:clips,onlyVisible:false});
-let b='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=32768)b+=String.fromCharCode(...u.subarray(i,i+32768));
-window.__out={files:{'pilot.glb':btoa(b)},bytes:u.length,speed,height,tracks:clips.map(c=>c.tracks.length),tris:order.length/3};
+const L=new FBXLoader(), load=f=>L.loadAsync('/c/'+f+'.fbx'), r4=x=>Math.round(x*1e4)/1e4;
+
+window.__clips=async sex=>{const out=[];let walkSpeed=1,hip=90;
+  for(const kind of['idle','walk']){const o=await load(sex+'_'+kind), c=o.animations[0], tracks=[];
+    for(const t of c.tracks){const [bone,prop]=t.name.split('.');if(bone==='Bip01_Footsteps'||!bone.startsWith('Bip01'))continue;
+      if(prop!=='quaternion'&&!(prop==='position'&&bone==='Bip01'))continue;
+      const n=prop==='quaternion'?4:3, N=t.times.length, v=Array.from(t.values);
+      if(prop==='position'){ /* in place; heights relative to the clip mean, so any body can use them */
+        const T=t.times[N-1]; if(kind==='walk'){walkSpeed=(v[(N-1)*3+2]-v[2])/100/T;} let mean=0;for(let i=0;i<N;i++)mean+=v[i*3+1]/N; hip=mean;
+        for(const ax of[0,2]){const x0=v[ax],d=v[(N-1)*3+ax]-x0;for(let i=0;i<N;i++)v[i*3+ax]-=x0+d*t.times[i]/T;} for(let i=0;i<N;i++)v[i*3+1]-=mean;}
+      const step=kind==='idle'?2:1, idx=[];for(let i=0;i<N;i+=step)idx.push(i);if(idx[idx.length-1]!==N-1)idx.push(N-1);
+      const still=v.every((x,i)=>Math.abs(x-v[i%n])<2e-3), keep=still?[0,N-1]:idx;
+      tracks.push({name:t.name,type:prop==='quaternion'?'quaternion':'vector',times:keep.map(i=>r4(t.times[i])),values:keep.flatMap(i=>v.slice(i*n,i*n+n).map(r4))});}
+    out.push({name:kind,duration:c.duration,tracks});}
+  return{clips:out,walkSpeed:+walkSpeed.toFixed(4),hip:+hip.toFixed(2)};};
+
+window.__person=async(id,REGION,AW,AH)=>{
+  const av=await load(id);let mesh;av.traverse(o=>{if(o.isSkinnedMesh&&!mesh)mesh=o;});
+  const g=mesh.geometry, mats=[].concat(mesh.material), P=g.attributes.position, N=g.attributes.normal, U=g.attributes.uv, J=g.attributes.skinIndex, W=g.attributes.skinWeight;
+  /* bake the bind matrix into the points, so a position in the game is in centimetres, y up, z forward */
+  g.applyMatrix4(mesh.bindMatrix);mesh.bindMatrix.identity();mesh.bindMatrixInverse.identity();mesh.position.set(0,0,0);mesh.quaternion.identity();mesh.scale.set(1,1,1);mesh.updateMatrixWorld(true);
+  const groups=g.groups.length?g.groups:[{start:0,count:P.count,materialIndex:0}];
+  const verts=[], seen=new Map(), tris=[]; let bad=0;
+  for(const q of groups){const name=mats[q.materialIndex].name;if(/pistol$/.test(name))continue;
+    let key=(name.match(/(body|head|opacity|equipment)$/)||[0,(bad++,'body')])[1];if(key==='equipment')key='opacity';const [x,y,w,h]=REGION[key];
+    for(let i=q.start;i<q.start+q.count;i++){
+      const wrap=t=>t<0||t>1?t-Math.floor(t):t;
+      const v={p:[P.getX(i),P.getY(i),P.getZ(i)],n:[N.getX(i),N.getY(i),N.getZ(i)],u:[(x+wrap(U.getX(i))*w)/AW,1-(y+h)/AH+wrap(U.getY(i))*h/AH],j:[J.getX(i),J.getY(i),J.getZ(i),J.getW(i)],w:[W.getX(i),W.getY(i),W.getZ(i),W.getW(i)],key};
+      const k=v.p.map(a=>Math.round(a*100))+'|'+v.u.map(a=>Math.round(a*1e4))+'|'+v.n.map(a=>Math.round(a*50));
+      let id=seen.get(k);if(id===undefined){id=verts.length;verts.push(v);seen.set(k,id);}tris.push(id);}}
+  /* far level of detail: merge vertices that share a 3 cm cell, texture patch and main bone */
+  const cell=new Map(), rep=verts.map((v,i)=>{let b=0;for(let c=1;c<4;c++)if(v.w[c]>v.w[b])b=c;
+    const k=v.p.map(a=>Math.floor(a/3.4))+'|'+Math.floor(v.u[0]*36)+','+Math.floor(v.u[1]*24)+'|'+v.j[b]+v.key;if(!cell.has(k))cell.set(k,i);return cell.get(k);});
+  const far=[];for(let i=0;i<tris.length;i+=3){const a=rep[tris[i]],b=rep[tris[i+1]],c=rep[tris[i+2]];if(a!==b&&b!==c&&a!==c)far.push(a,b,c);}
+  const build=(index,name)=>{const used=[...new Set(index)], at=new Map(used.map((v,i)=>[v,i])), G=new THREE.BufferGeometry();
+    const attr=(n,size,f,T=Float32Array)=>{const a=new T(used.length*size);used.forEach((v,i)=>a.set(f(verts[v]),i*size));G.setAttribute(n,new THREE.BufferAttribute(a,size));};
+    attr('position',3,v=>v.p);attr('normal',3,v=>{const l=Math.hypot(...v.n)||1;return v.n.map(a=>a/l);});attr('uv',2,v=>v.u.map(a=>Math.round(a*65535)),Uint16Array);attr('skinIndex',4,v=>v.j,Uint8Array);
+    attr('skinWeight',4,v=>{const s=v.w.reduce((a,b)=>a+b,0)||1,q=v.w.map(a=>Math.round(a/s*255)),m=q.indexOf(Math.max(...q));q[m]+=255-q.reduce((a,b)=>a+b,0);return q;},Uint8Array);
+    G.attributes.uv.normalized=true;G.attributes.skinWeight.normalized=true;
+    G.setIndex(index.map(v=>at.get(v)));const m=new THREE.SkinnedMesh(G,new THREE.MeshStandardMaterial({name:'person',roughness:.85}));m.name=name;m.bind(mesh.skeleton,mesh.bindMatrix);return m;};
+  av.updateMatrixWorld(true);
+  const lod0=build(tris,'lod0'), lod1=build(far,'lod1'); lod0.position.copy(mesh.position);lod1.position.copy(mesh.position);lod0.quaternion.copy(mesh.quaternion);lod1.quaternion.copy(mesh.quaternion);lod0.scale.copy(mesh.scale);lod1.scale.copy(mesh.scale);
+  const box=new THREE.Box3().setFromObject(mesh), hipV=new THREE.Vector3();av.getObjectByName('Bip01').getWorldPosition(hipV);
+  const top=box.max.y, front=(y0,y1)=>{let z=0;const v=new THREE.Vector3();for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(mesh.matrixWorld);if(v.y>y0&&v.y<y1&&Math.abs(v.x)<5&&v.z>z)z=v.z;}return+z.toFixed(1);};
+  const meta={height:+(top/100).toFixed(3),hip:+hipV.y.toFixed(2),headTop:+top.toFixed(1),faceZ:front(top-15,top-9),bellyZ:front(hipV.y-6,hipV.y+10),chestZ:front(hipV.y+28,hipV.y+44),tris:[tris.length/3,far.length/3],unknownMaterials:bad};
+  av.children.slice().forEach(c=>{if(!c.isBone&&!/^Bip01/.test(c.name))av.remove(c);});av.add(lod0,lod1);av.name='person';av.animations=[];
+  const buf=await new GLTFExporter().parseAsync(av,{binary:true,onlyVisible:false});
+  let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));
+  return{glb:btoa(s),...meta};};
+window.__ready=true;
 </script>

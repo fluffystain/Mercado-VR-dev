@@ -11,6 +11,7 @@ docs/research/MODEL_SOURCES.md. Do not duplicate them here.
 - No live third-party API dependency in the shipped game; approved assets are hosted with it.
 - No purchases, paid APIs, subscriptions or paywall bypass without the user's explicit approval (Meshy included).
 - Licences: CC0 / CC BY only (credit via ATTRIBUTION.json). Refuse NC/ND/editorial/store licences; CC BY-SA flagged.
+  Exception approved by the user (2026-12-13): MIT for Microsoft Rocketbox people, shipped with its licence notice.
 - Poly Haven: User-Agent `Mercado-VR-AssetPipeline/1.0 (+https://github.com/fluffystain/Mercado-VR-dev)`, cached.
 - Keep bespoke MX-01 basalt cobbles default and bespoke plaster; hybrid material architecture stays.
 - Never claim real-device (iPhone / Quest 3) performance is validated. Label results as: automated test /
