@@ -32,6 +32,7 @@
  "core/characters/skinned.part.js",
  "core/sprites.part.js",
  "sim/npc.part.js",
+ "sim/npc-pilot.part.js",
  "sim/fauna.part.js",
  "sim/surveillance.part.js",
  "sim/tasks.part.js",
