@@ -99,7 +99,7 @@ def analyse(path):
     try:
         for mi, mesh in enumerate(g.get('meshes', [])):
             for p in mesh['primitives']:
-                if 'KHR_draco_mesh_compression' in p.get('extensions', {}): raise StopIteration
+                if 'KHR_draco_mesh_compression' in p.get('extensions', {}) or 'EXT_meshopt_compression' in info['extensions'] or 'KHR_mesh_quantization' in info['extensions']: raise StopIteration   # compressed: bbox from accessor bounds only
                 for v in positions(g, binc, p['attributes']['POSITION']):
                     r = math.hypot(v[0] - (lo[0] + hi[0]) / 2, v[2] - (lo[2] + hi[2]) / 2); rmax = max(rmax, r)
                     b = round(r * 10) / 10; prof[b] = max(prof.get(b, -1e9), v[1])
