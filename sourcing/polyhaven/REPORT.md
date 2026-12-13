@@ -1,15 +1,15 @@
 # Poly Haven coverage of the asset manifest
 
-Generated 2026-12-13T11:13:59Z by tools/polyhaven/ph.py.
+Generated 2026-12-13T11:18:05Z by tools/polyhaven/ph.py.
 
 | | Entries |
 | --- | --- |
 | Manifest entries audited | 149 |
 | Poly Haven asset type (textures, HDRIs, models) | 58 |
-| Strong match found | 1 |
-| Possible match (needs an artistic look) | 1 |
-| Searched, no suitable match | 0 |
-| Not yet searched | 56 |
+| Strong match found | 17 |
+| Possible match (needs an artistic look) | 11 |
+| Searched, no suitable match | 30 |
+| Not yet searched | 0 |
 | Not a Poly Haven asset type | 91 |
 | Approved so far | 2 |
 
@@ -17,72 +17,72 @@ Generated 2026-12-13T11:13:59Z by tools/polyhaven/ph.py.
 
 | Type | Eligible | Strong | Possible | None |
 | --- | --- | --- | --- | --- |
-| textures | 22 | 0 | 1 | 0 |
-| hdris | 6 | 1 | 0 | 0 |
-| models | 30 | 0 | 0 | 0 |
+| textures | 22 | 12 | 10 | 0 |
+| hdris | 6 | 5 | 1 | 0 |
+| models | 30 | 0 | 0 | 30 |
 
 ## Entries
 
 | ID | Replaces | Type | Fit | Best candidate | Score |
 | --- | --- | --- | --- | --- | --- |
-| SH-03 | Stall tarps and awnings | textures | not searched |  |  |
-| SH-04 | Tin roofs, shutters | textures | not searched |  |  |
-| SH-05 | Pavements (procedural 'slab' set) | textures | not searched |  |  |
-| SH-06 | Roads (procedural 'asphalt' set) | textures | not searched |  |  |
-| SH-07 | Roofs | textures | not searched |  |  |
-| SH-08 | Woodland ground (procedural 'forest' set | textures | not searched |  |  |
-| SH-09 | Footpaths, rural track (procedural 'grav | textures | not searched |  |  |
-| SH-10 | Tree trunks | textures | not searched |  |  |
-| SH-11 | Stall counters, benches, boardwalk | textures | not searched |  |  |
-| SH-31 | Procedural sky (fair) | hdris | not searched |  |  |
-| SH-32 | Procedural sky (overcast, drizzle, rain) | hdris | not searched |  |  |
-| SH-33 | Procedural sky (mist) | hdris | not searched |  |  |
-| SH-52 | Box-built stalls (styles market, shop, k | models | not searched |  |  |
-| SH-53 | Town square gazebos | models | not searched |  |  |
-| SH-54 | Box-built CCTV cameras | models | not searched |  |  |
-| SH-55 | Lamp posts (London style and others) | models | not searched |  |  |
-| SH-56 | Box benches | models | not searched |  |  |
-| SH-57 | Postbox, phone box, bins, bollards | models | not searched |  |  |
-| SH-58 | Box-built cars | models | not searched |  |  |
-| SH-59 | Line bicycles | models | not searched |  |  |
-| SH-60 | Box ice cream van | models | not searched |  |  |
-| SH-61 | Cone umbrellas (v6) | models | not searched |  |  |
-| MX-01 | Plaza cobbles (procedural 'cobble' set) | textures | possible | Pavement 05 | 0.599 |
-| MX-02 | Stucco walls (procedural 'stucco' set) | textures | not searched |  |  |
-| MX-03 | Church and arcade stone | textures | not searched |  |  |
-| MX-04 | Roof and floor tiles | textures | not searched |  |  |
-| MX-07 | Box church front | models | not searched |  |  |
-| MX-08 | Cylinder fountain | models | not searched |  |  |
-| MX-13 | Sphere-cluster trees | models | not searched |  |  |
+| SH-03 | Stall tarps and awnings | textures | possible | Fabric Pattern 05 | 0.587 |
+| SH-04 | Tin roofs, shutters | textures | strong | Corrugated Iron 03 | 0.681 |
+| SH-05 | Pavements (procedural 'slab' set) | textures | strong | Square Tiles 03 | 0.654 |
+| SH-06 | Roads (procedural 'asphalt' set) | textures | strong | Asphalt 03 | 0.698 |
+| SH-07 | Roofs | textures | strong | Red Slate Roof Tiles 01 | 0.807 |
+| SH-08 | Woodland ground (procedural 'forest' set | textures | strong | Forest Leaves 04 | 0.721 |
+| SH-09 | Footpaths, rural track (procedural 'grav | textures | possible | Grass Path 3 | 0.6 |
+| SH-10 | Tree trunks | textures | strong | Jolcham Oak Bark 01 | 0.725 |
+| SH-11 | Stall counters, benches, boardwalk | textures | strong | Oak Wood Planks | 0.661 |
+| SH-31 | Procedural sky (fair) | hdris | strong | Kloofendal 38d Partly Cloudy (Pure Sky) | 0.732 |
+| SH-32 | Procedural sky (overcast, drizzle, rain) | hdris | strong | Overcast Soil (Pure Sky) | 0.682 |
+| SH-33 | Procedural sky (mist) | hdris | strong | Kloofendal Misty Morning | 0.733 |
+| SH-52 | Box-built stalls (styles market, shop, k | models | none | Quiver Tree 01 | 0.402 |
+| SH-53 | Town square gazebos | models | none | Quiver Tree 01 | 0.402 |
+| SH-54 | Box-built CCTV cameras | models | none | Quiver Tree 01 | 0.402 |
+| SH-55 | Lamp posts (London style and others) | models | none | Quiver Tree 01 | 0.402 |
+| SH-56 | Box benches | models | none | Quiver Tree 01 | 0.402 |
+| SH-57 | Postbox, phone box, bins, bollards | models | none | Quiver Tree 01 | 0.402 |
+| SH-58 | Box-built cars | models | none | Quiver Tree 01 | 0.402 |
+| SH-59 | Line bicycles | models | none | Quiver Tree 01 | 0.402 |
+| SH-60 | Box ice cream van | models | none | Quiver Tree 01 | 0.402 |
+| SH-61 | Cone umbrellas (v6) | models | none | Quiver Tree 01 | 0.402 |
+| MX-01 | Plaza cobbles (procedural 'cobble' set) | textures | possible | Multicolored Pebble Floor | 0.613 |
+| MX-02 | Stucco walls (procedural 'stucco' set) | textures | possible | Plastered Wall 05 | 0.55 |
+| MX-03 | Church and arcade stone | textures | strong | Medieval Blocks 06 | 0.655 |
+| MX-04 | Roof and floor tiles | textures | strong | Terracotta Floor Tiles | 0.774 |
+| MX-07 | Box church front | models | none | Quiver Tree 01 | 0.402 |
+| MX-08 | Cylinder fountain | models | none | Quiver Tree 01 | 0.402 |
+| MX-13 | Sphere-cluster trees | models | none | Quiver Tree 01 | 0.423 |
 | MX-14 | Procedural sky (clear) | hdris | strong | Kloofendal 43d Clear (Pure Sky) | 0.716 |
-| MX-21 | Canvas papel picado | models | not searched |  |  |
-| MX-22 | Box carts | models | not searched |  |  |
-| JP-01 | Japanese roof tiles | textures | not searched |  |  |
-| JP-02 | Wooden walls | textures | not searched |  |  |
-| JP-03 | Shop shutters | textures | not searched |  |  |
-| JP-09 | Procedural sky (Shōtengai default) | hdris | not searched |  |  |
-| JP-13 | Box vending machines | models | not searched |  |  |
-| JP-14 | Line utility poles | models | not searched |  |  |
-| JP-15 | None (sound only) | models | not searched |  |  |
-| JP-16 | None | models | not searched |  |  |
-| WD-02 | Sphere-cluster and cone trees | models | not searched |  |  |
-| WD-04 | Box boardwalk, posts and benches | models | not searched |  |  |
-| WD-05 | Flat pond disc | models | not searched |  |  |
-| WD-06 | None | models | not searched |  |  |
-| TN-01 | Red brick houses and station | textures | not searched |  |  |
-| TN-02 | Town centre stone buildings | textures | not searched |  |  |
-| TN-03 | Rendered houses | textures | not searched |  |  |
-| TN-04 | Park lawn base | textures | not searched |  |  |
-| TN-08 | Box station front | models | not searched |  |  |
-| TN-13 | Box memorial | models | not searched |  |  |
-| TN-14 | Cylinder bandstand | models | not searched |  |  |
-| TN-15 | Box barn, hedges and gates | models | not searched |  |  |
-| TN-16 | Box kiosk, benches, bins | models | not searched |  |  |
-| LN-01 | Brick walls (procedural 'brick' set) | textures | not searched |  |  |
-| LN-02 | Stone dressings, banks | textures | not searched |  |  |
-| LN-07 | None (traffic sound only) | models | not searched |  |  |
-| LN-08 | Painted stripes only | models | not searched |  |  |
-| SH-75 | Procedural sky (clear) | hdris | not searched |  |  |
+| MX-21 | Canvas papel picado | models | none | Throw Pillows 01 | 0.375 |
+| MX-22 | Box carts | models | none | Quiver Tree 01 | 0.402 |
+| JP-01 | Japanese roof tiles | textures | strong | Grey Roof 01 | 0.655 |
+| JP-02 | Wooden walls | textures | strong | Japanese Cedar Planks | 0.733 |
+| JP-03 | Shop shutters | textures | possible | Rusty Metal Shutter | 0.544 |
+| JP-09 | Procedural sky (Shōtengai default) | hdris | possible | Qwantani Sunrise (Pure Sky) | 0.597 |
+| JP-13 | Box vending machines | models | none | Quiver Tree 01 | 0.402 |
+| JP-14 | Line utility poles | models | none | Mounted Fluorescent Lights | 0.421 |
+| JP-15 | None (sound only) | models | none | Quiver Tree 01 | 0.402 |
+| JP-16 | None | models | none | Quiver Tree 01 | 0.402 |
+| WD-02 | Sphere-cluster and cone trees | models | none | Quiver Tree 01 | 0.421 |
+| WD-04 | Box boardwalk, posts and benches | models | none | Quiver Tree 01 | 0.402 |
+| WD-05 | Flat pond disc | models | none | Quiver Tree 01 | 0.402 |
+| WD-06 | None | models | none | Quiver Tree 01 | 0.402 |
+| TN-01 | Red brick houses and station | textures | strong | Brick Wall 09 | 0.623 |
+| TN-02 | Town centre stone buildings | textures | possible | Stone Block Wall | 0.573 |
+| TN-03 | Rendered houses | textures | possible | Concrete Wall 001 | 0.491 |
+| TN-04 | Park lawn base | textures | possible | Park Dirt | 0.492 |
+| TN-08 | Box station front | models | none | Quiver Tree 01 | 0.402 |
+| TN-13 | Box memorial | models | none | Quiver Tree 01 | 0.402 |
+| TN-14 | Cylinder bandstand | models | none | Quiver Tree 01 | 0.402 |
+| TN-15 | Box barn, hedges and gates | models | none | Quiver Tree 01 | 0.402 |
+| TN-16 | Box kiosk, benches, bins | models | none | Quiver Tree 01 | 0.402 |
+| LN-01 | Brick walls (procedural 'brick' set) | textures | possible | Yellow Bricks | 0.579 |
+| LN-02 | Stone dressings, banks | textures | possible | Medieval Blocks 06 | 0.553 |
+| LN-07 | None (traffic sound only) | models | none | Quiver Tree 01 | 0.402 |
+| LN-08 | Painted stripes only | models | none | Quiver Tree 01 | 0.402 |
+| SH-75 | Procedural sky (clear) | hdris | strong | Pizzo Pernice (Pure Sky) | 0.661 |
 
 ## Not Poly Haven assets
 

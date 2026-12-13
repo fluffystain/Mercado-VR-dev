@@ -745,7 +745,7 @@
   "category": "Material (tileable PBR)",
   "replaces": "Plaza cobbles (procedural 'cobble' set)",
   "ph_type": "textures",
-  "query": "cobblestone basalt plaza paving",
+  "query": "cobblestone basalt plaza paving | rounded river stone cobbles | medieval cobblestone uneven street | pebble stone path mortar | volcanic rock cobbles",
   "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
   "bespoke_kept": false
  },
