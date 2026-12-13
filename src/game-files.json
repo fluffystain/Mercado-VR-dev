@@ -51,5 +51,6 @@
  "core/lighting.part.js",
  "core/effects/remaster-fx.part.js",
  "core/compare.part.js",
+ "core/devpanel.part.js",
  "core/loop.part.js"
 ]

@@ -141,6 +141,7 @@ export class AssetManager {
   /* ---------- game-facing ---------- */
   hasModelSlots() { return !!(this.pack && this.pack.uses && Object.keys(this.pack.uses.models || {}).length); }
   model(slot) { return this.models.get(slot) || null; }
+  slotOptions(slot) { const o = this.pack && this.pack.uses && this.pack.uses.models && this.pack.uses.models[slot]; return typeof o === 'string' ? { id: o } : (o || null); }
   /** Replace the maps of procedural materials (by their key in the game's M table). */
   applyMaterialSlots(M) {
     this._applied = [];
@@ -422,11 +423,15 @@ export class AssetManager {
       m.castShadow = m.receiveShadow = true;
     });
     let root;
+    const plinth = o.plinth && mat ? (() => { const p = o.plinth, k = 1 / Math.cos(Math.PI / 8);
+      const g = new THREE.CylinderGeometry(p.apothem * k - (p.chamfer ?? .03), p.apothem * k, p.height, 8, 1); g.translate(0, p.height / 2, 0);
+      const m = new THREE.Mesh(g, mat); m.rotation.y = Math.PI / 8 + (p.rotate || 0); m.castShadow = false; m.receiveShadow = true; m.name = 'plinth'; return m; })() : null;
     if (got.length > 1) {
       root = new THREE.LOD(); root.autoUpdate = true;
       const dist = this.lowRes ? [0, o.lod2 || 32] : [0, o.lod1 || 14, o.lod2 || 32];
       got.forEach((s, i) => root.addLevel(s, dist[i] ?? 60));
     } else root = got[0];
+    if (plinth) { const g = new THREE.Group(); g.add(root, plinth); root = g; }
     root.name = 'slot:' + slot;
     this.models.set(slot, this._prepModel(root, o));
     this.info(slot, `${o.id}: ${got.length} LOD level(s)${mat ? ', triplanar ' + o.material.ashlar + '/' + (o.material.plain || o.material.ashlar) : ''}`);

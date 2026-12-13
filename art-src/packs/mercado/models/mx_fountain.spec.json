@@ -60,7 +60,7 @@
   "note": "Gameplay collision stays as it is in the game; the model only has to fit inside it (octagon corners may reach 2.8 m, as now)."
  },
  "triangles": {
-  "source_max": 300000,
+  "source_max": 2000000,
   "lod0_target": 12000,
   "lod0_max": 20000,
   "lod1_target": 5000,
@@ -71,7 +71,8 @@
    "desktop (Medium and up)": "LOD0 within 14 m, LOD1 to 32 m, LOD2 beyond",
    "mobile (Low)": "LOD1 within 32 m, LOD2 beyond",
    "Quest 3 (VR)": "LOD1 within 32 m, LOD2 beyond"
-  }
+  },
+  "note": "Meshy exports can be very dense (v1: 860k). The build decimates to the LOD targets; a LOD over its maximum fails the build."
  },
  "water": {
   "note": "The model is dry stone only. The engine adds animated water at these levels (adjusted to the model by the preview's water calibration).",

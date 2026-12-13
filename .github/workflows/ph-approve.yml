@@ -28,7 +28,7 @@ jobs:
           python - <<'PY'
           import os, re, json
           body = os.environ.get('ISSUE_BODY', '')
-          specs = re.findall(r'^\s*[-*]?\s*([A-Z]{2}-\d\d)\s*=\s*([a-z0-9_\-]+)\s*@?\s*(\dk)?', body, re.M)
+          specs = re.findall(r'^\s*[-*]?\s*([A-Z]{2}-\d\d(?:-[A-Z0-9]+)?)\s*=\s*([a-z0-9_\-]+)\s*@?\s*(\dk)?', body, re.M)
           alt = bool(re.search(r'^\s*alternate\s*:\s*yes', body, re.M | re.I))
           json.dump({'specs': [f'{i}={s}@{r or "2k"}' for i, s, r in specs], 'alternate': alt}, open('/tmp/approve.json', 'w'))
           print('approving', specs, 'alternate' if alt else '')
@@ -37,9 +37,10 @@ jobs:
           ALT=$(python -c "import json;print('--alternate' if json.load(open('/tmp/approve.json'))['alternate'] else '')")
           [ -n "$SPECS" ] || { gh issue comment "$ISSUE" --body 'No approval lines found (expected lines like `MX-01 = slug @2k`).'; exit 1; }
           python tools/polyhaven/ph.py approve $SPECS $ALT --wire --by "${{ github.event.issue.user.login }}"
-          python tools/polyhaven/ph.py materialise
+          python tools/polyhaven/ph.py materialise --wire
           python tools/polyhaven/ph.py register
           python tools/polyhaven/ph.py report
+          python tools/polyhaven/ph.py batches || true
           echo "SPECS=$SPECS" >> "$GITHUB_ENV"
       - name: Commit, redeploy, close
         run: |

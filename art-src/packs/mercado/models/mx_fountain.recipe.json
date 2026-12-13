@@ -10,7 +10,17 @@
   "author": "Meshy",
   "tool": "Meshy 6 Lite (free plan)",
   "credit": "Model created with Meshy – CC BY 4.0 License",
-  "generated": null
+  "generated": "2026-12-13"
  },
- "notes": "Drop the Meshy export at the source path (untextured GLB). The build validates it against the spec, makes LODs and credits Meshy. If the model is later regenerated on a paid plan, set licence.type to 'Meshy paid (private)' and the credit is no longer required."
+ "notes": "Drop the Meshy export at the source path (untextured GLB). The build validates it against the spec, makes LODs and credits Meshy. If the model is later regenerated on a paid plan, set licence.type to 'Meshy paid (private)' and the credit is no longer required.",
+ "provenance": {
+  "reference": "ChatGPT image (dry three-quarter view) from docs/briefs/BATCH-02-fountain.md",
+  "generator": "Meshy 6 Lite image-to-3D, free plan, untextured",
+  "meshy_file": "Stone_Garden_Fountain_Meshy_AI_2026-12-13_6efe47.glb",
+  "delivered_by": "fluffystain",
+  "delivered": "2026-12-13"
+ },
+ "accept": {
+  "proportions: basin not too small": "Compact garden-fountain proportions (3.3 m basin at the 2.8 m spec height). Accepted: a 0.17 m cantera plinth fills to the unchanged 5.2 m collision box and the water is refitted to the measured bowls (pack.json fountain.water)."
+ }
 }

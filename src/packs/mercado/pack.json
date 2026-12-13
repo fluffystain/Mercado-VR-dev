@@ -68,6 +68,17 @@
     "note": "Fountain and benches up close"
    },
    {
+    "name": "fountain_close",
+    "pos": [
+     2.5,
+     2.05,
+     3.0
+    ],
+    "yaw": 0.69,
+    "pitch": -0.32,
+    "note": "Into the fountain bowls (water fit, stone)"
+   },
+   {
     "name": "stalls",
     "pos": [
      -6,
@@ -222,11 +233,48 @@
      "plainScale": 1.2,
      "tint": "#f4efe6",
      "zone": {
-      "rMin": 1.95,
-      "yMax": 0.7
+      "rMin": 1.25,
+      "yMax": 0.78
      }
     },
-    "notes": "Until mx_fountain.glb exists the procedural fountain is used. Water, spray, sound and collision stay procedural (spec: art-src/packs/mercado/models/mx_fountain.spec.json)."
+    "notes": "Meshy v1 (compact garden fountain, 3.3 m basin at 2.8 m tall). The plinth fills the gap to the unchanged 5.2 m collision box; water levels were measured from the model (tools/models/inspect_mesh.py). Until the GLB is built the procedural fountain is used; the original look restores it and its water.",
+    "plinth": {
+     "apothem": 2.35,
+     "height": 0.17,
+     "chamfer": 0.04
+    },
+    "water": {
+     "basin": {
+      "y": 0.62,
+      "r": 1.43
+     },
+     "bowl": {
+      "y": 1.64,
+      "r": 0.71
+     },
+     "upper": {
+      "y": 2.32,
+      "r": 0.35
+     },
+     "sheet": {
+      "top": 1.66,
+      "bottom": 0.62,
+      "rTop": 0.96,
+      "rBottom": 1.06
+     },
+     "upperSheet": {
+      "top": 2.36,
+      "bottom": 1.64,
+      "rTop": 0.41,
+      "rBottom": 0.47
+     },
+     "ring": 1.03,
+     "spray": {
+      "r": 0.96,
+      "y": 1.62,
+      "spread": 0.32
+     }
+    }
    }
   },
   "environment": {

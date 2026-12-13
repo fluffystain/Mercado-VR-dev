@@ -30,6 +30,11 @@ async function boot() {
   }
   // a pack lit by an HDRI takes its sun direction from it, so shadows match the image-based light
   let envParam = null; try { envParam = new URLSearchParams(location.search).get('env'); } catch (e) { /* none */ }
+  let skyParam = null; try { skyParam = new URLSearchParams(location.search).get('sky'); } catch (e) { /* none */ }
+  for (const p of Object.values(packs)) {   // ?sky=<key>: an alternative HDRI from environment.alternates (e.g. qwantani)
+    const env = p.uses && p.uses.environment, alt = env && env.alternates && skyParam && env.alternates[skyParam];
+    if (alt) p.uses.environment = { ...env, ...alt, maxCloud: alt.maxCloud ?? env.maxCloud, sky: skyParam };
+  }
   for (const p of Object.values(packs)) {
     const env = p.uses && p.uses.environment;
     if (env && env.sun && !env.awaiting && envParam !== 'procedural') { p.look.sky.sunOriginal = [...p.look.sky.sun]; p.look.sky.sun = env.sun; }

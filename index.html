@@ -76,6 +76,12 @@ h1{font:clamp(54px,16vw,104px)/.88 Anton,Impact,sans-serif;color:#fff;margin:4px
 #loadTxt{font:600 14px Oswald,sans-serif;letter-spacing:.6px;color:#e8dcc8;max-width:90vw}
 .big{font:clamp(40px,12vw,72px)/.95 Anton,sans-serif;color:#fff;margin:8px 0;text-shadow:0 4px 0 #000}
 .win .big{color:#8be36b}.lose .big{color:#ff5a3c}
+/* narrow portrait phones: keep the tip, hint and suspicion label clear of the list, buttons and minimap */
+#heatL{flex-wrap:wrap;column-gap:6px}
+@media (orientation:portrait) and (max-width:620px){
+#tip{top:auto;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 186px);white-space:normal;width:74vw;text-align:center}
+#hint{left:162px;right:12px;width:auto;transform:none;text-align:right;font-size:14px}
+}
 @media (orientation:landscape) and (max-height:520px){.card{width:min(780px,100%)}.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}h1{font-size:58px}#mapW{width:110px}#map{width:110px;height:110px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>

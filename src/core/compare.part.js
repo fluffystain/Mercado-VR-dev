@@ -28,6 +28,7 @@ const __CMP=(()=>{
  if(on){
   const st=document.createElement('style');st.textContent='body.cmp-nohud #hud,body.cmp-nohud #touchUI,body.cmp-nohud .toast,body.cmp-nohud #minimap{display:none!important}'+
    '#cmpBar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:70;display:flex;gap:6px;align-items:center;background:rgba(15,16,20,.78);color:#fff;font:600 12px system-ui;padding:6px 8px;border-radius:12px}'+
+   'body.playing #cmpBar{left:auto;right:10px;transform:none;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 64px)}'+
    '#cmpBar button{background:#2a2e36;color:#ffc93c;border:0;border-radius:8px;padding:7px 10px;font:600 12px system-ui}';
   document.head.appendChild(st);
   const bar=document.createElement('div');bar.id='cmpBar';bar.innerHTML='<button id="cmpPrev">◀</button><span id="cmpLabel"></span><button id="cmpNext">▶</button><button id="cmpGfx">G</button><button id="cmpHud">HUD</button>';

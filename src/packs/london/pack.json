@@ -44,6 +44,63 @@
    "drizzle",
    "rain",
    "clear"
+  ],
+  "cameras": [
+   {
+    "name": "start",
+    "pos": [
+     0,
+     1.62,
+     28
+    ],
+    "yaw": 0.49,
+    "pitch": 0.0,
+    "note": "Where a run starts, towards the nearest stall"
+   },
+   {
+    "name": "stall-vinyl",
+    "pos": [
+     -5.8,
+     1.62,
+     20.8
+    ],
+    "yaw": -1.825,
+    "pitch": -0.06,
+    "note": "vinyl market and vendor"
+   },
+   {
+    "name": "stall-doughnut",
+    "pos": [
+     5.8,
+     1.62,
+     23.2
+    ],
+    "yaw": 1.317,
+    "pitch": -0.06,
+    "note": "doughnut market and vendor"
+   },
+   {
+    "name": "exit",
+    "pos": [
+     27.28,
+     1.62,
+     5.7
+    ],
+    "yaw": -0.885,
+    "pitch": 0.0,
+    "note": "Towards the exit"
+   },
+   {
+    "name": "seats",
+    "pos": [
+     3.36,
+     1.62,
+     16.05
+    ],
+    "yaw": -1.93,
+    "pitch": -0.08,
+    "note": "Benches (shade and people detail)"
+   }
   ]
  },
  "uses": {

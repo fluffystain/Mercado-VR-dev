@@ -138,7 +138,7 @@ def cmd_audit(a):
     n = sum(1 for r in rows if r['ph_type'])
     print(f'audit: {len(rows)} entries, {n} worth searching on Poly Haven')
 
-BESPOKE = {'MX-02'}   # bespoke artwork that Poly Haven must never replace (palette variants are excluded from the audit)
+BESPOKE = {'MX-02', 'MX-08'}   # bespoke artwork that Poly Haven must never replace (palette variants are excluded from the audit)
 
 # ---------------------------------------------------------------- shortlist
 def catalogue(t):
@@ -298,7 +298,7 @@ def cmd_approve(a):
     p, lock = lockfile(); man = {e['id']: e for e in manifest()}
     sl = json.load(open(os.path.join(OUT, 'shortlist.json'))) if os.path.exists(os.path.join(OUT, 'shortlist.json')) else {}
     for spec in a.specs:
-        m = re.match(r'^\s*([A-Z]{2}-\d\d)\s*=\s*([a-z0-9_\-]+)\s*(?:@\s*(\dk))?\s*(provisional)?\s*$', spec)
+        m = re.match(r'^\s*([A-Z]{2}-\d\d(?:-[A-Z0-9]+)?)\s*=\s*([a-z0-9_\-]+)\s*(?:@\s*(\dk))?\s*(provisional)?\s*$', spec)
         if not m: sys.exit(f'bad approval "{spec}": use ID=slug@2k')
         i, slug, res, prov = m.group(1), m.group(2), m.group(3) or '2k', bool(m.group(4)) or a.provisional
         if a.alternate: prov = False
@@ -318,6 +318,7 @@ def cmd_approve(a):
 SLOTS = {   # how an approved asset reaches the game: pack + slot (others are processed and wait for a seam)
     'MX-01': ('mercado', 'materials', 'cobble'), 'MX-03': ('mercado', 'materials', 'stone'), 'SH-03': ('mercado', 'materials', 'tarp'),
     'MX-14': ('mercado', 'environment', None),
+    'MX-14-QN': ('mercado', 'environment-alt', 'qwantani'),   # alternative sky: ?sky=qwantani
 }
 def wire(lock):
     """Point the game slots at approved Poly Haven assets. Bespoke assets stay available (?src=bespoke)."""
@@ -325,6 +326,12 @@ def wire(lock):
         if i not in SLOTS: continue
         pk, kind, slot = SLOTS[i]; pp = os.path.join(ROOT, 'src/packs', pk, 'pack.json'); P = json.load(open(pp))
         u = P.setdefault('uses', {})
+        if kind == 'environment-alt':
+            sun = sidecar(i); env = u.setdefault('environment', {'id': 'MX-14', 'maxCloud': 0.6})
+            alt = {'id': i, 'source': 'polyhaven', 'slug': L['slug'], 'status': L['status']}
+            if sun: alt['sun'] = sun['sun']; alt['intensity'] = sun['intensity']
+            env.setdefault('alternates', {})[slot] = alt
+            json.dump(P, open(pp, 'w'), indent=1, ensure_ascii=False); print(f'wired {i} into {pk} environment.alternates.{slot}'); continue
         if kind == 'environment':
             env = u.get('environment') or {'id': i, 'maxCloud': 0.6}
             sun = sidecar(i)
@@ -478,6 +485,47 @@ def cmd_report(a):
     open(os.path.join(OUT, 'REPORT.md'), 'w').write('\n'.join(L) + '\n')
     print(f'report: {len(eligible)} eligible, {len(strong)} strong, {len(possible)} possible, {len(none)} none, {len(unsearched)} not searched')
 
+BATCH_PRIORITY = [   # the order a reviewer sees, per the art direction: vegetation first, then furniture, ground, architecture, skies
+    ('Trees and vegetation', ('MX-12', 'MX-13', 'WD-02', 'SH-27', 'SH-28', 'SH-29', 'SH-30', 'TN-11', 'LN-05', 'SH-10')),
+    ('Benches and street furniture', ('SH-56', 'SH-55', 'SH-57', 'SH-53', 'TN-16', 'SH-61', 'SH-11', 'SH-54', 'MX-22', 'WD-04')),
+    ('Ground materials', ('SH-08', 'SH-09', 'SH-05', 'SH-06', 'TN-04', 'MX-04')),
+    ('Architectural materials', ('LN-01', 'LN-02', 'TN-01', 'TN-02', 'TN-03', 'JP-01', 'JP-02', 'JP-03', 'SH-07', 'SH-04')),
+    ('Skies (HDRI)', ('MX-14', 'JP-09', 'SH-31', 'SH-32', 'SH-33', 'SH-75')),
+]
+LOCATIONS = [('mercado', 'Mexican market', 'MX'), ('london', 'London high street', 'LN'), ('woodland', 'Woodland walk', 'WD'),
+             ('japan', 'Japanese suburb', 'JP'), ('town', 'Market town', 'TN'), ('shared', 'Shared (used in several locations)', 'SH')]
+def cmd_batches(a):
+    """Group the strongest shortlisted candidates into one approval batch per location (sourcing/polyhaven/batches.json,
+    BATCHES.md); the preview's batch page turns a batch into one approval issue. Also queues them for candidate downloads."""
+    sl = json.load(open(os.path.join(OUT, 'shortlist.json'))); _, lock = lockfile(); man = {e['id']: e for e in manifest()}
+    rank = {i: (gi, k) for gi, (_, ids) in enumerate(BATCH_PRIORITY) for k, i in enumerate(ids)}
+    group = {i: g for g, ids in BATCH_PRIORITY for i in ids}
+    out = {'generated': now(), 'note': 'Top candidates per asset, strong and possible fits only; bespoke artwork and approved assets are left out.', 'batches': []}
+    for pack, title, pre in LOCATIONS:
+        items = []
+        for i, v in sl.items():
+            if not i.startswith(pre + '-') or i in BESPOKE or lock.get(i, {}).get('status') == 'approved' or v.get('fit') == 'none': continue
+            if i not in group and not a.all: continue
+            e = man.get(i, {}); cands = [c for c in v['candidates'] if c.get('noun_match', True)][:3] or v['candidates'][:2]
+            items.append({'id': i, 'group': group.get(i, 'Other props'), 'replaces': e.get('replaces', ''), 'usedBy': e.get('usedBy', ''), 'type': v['type'], 'fit': v.get('fit'),
+                          'alternate_default': i in lock or i in BESPOKE, 'query': v['query'],
+                          'candidates': [{k: c.get(k) for k in ('slug', 'name', 'score', 'thumb', 'url', 'dimensions_mm', 'authors', 'categories')} for c in cands]})
+        items.sort(key=lambda x: (rank.get(x['id'], (9, 0)), -(x['candidates'][0]['score'] if x['candidates'] else 0)))
+        if items: out['batches'].append({'location': pack, 'title': title, 'items': items,
+                                         'approve_lines': [f"{x['id']} = {x['candidates'][0]['slug']} @2k" for x in items if x['candidates']]})
+    json.dump(out, open(os.path.join(OUT, 'batches.json'), 'w'), indent=1)
+    L = ['# Poly Haven approval batches', '', f"Generated {out['generated']}. Review on the preview's batch page (preview/batches.html): untick or switch candidates, then one button opens the approval issue for the whole batch.", '']
+    for b in out['batches']:
+        L += [f"## {b['title']} ({len(b['items'])} assets)", '', '| ID | Group | Replaces | Top candidate | Fit | Alternatives |', '| --- | --- | --- | --- | --- | --- |']
+        for x in b['items']:
+            c = x['candidates']; L.append(f"| {x['id']} | {x['group']} | {x['replaces'][:45]} | [{c[0]['name']}]({c[0]['url']}) ({c[0]['score']:.2f}) | {x['fit']} | " + ', '.join(f"[{y['name']}]({y['url']})" for y in c[1:]) + ' |')
+        L.append('')
+    open(os.path.join(OUT, 'BATCHES.md'), 'w').write('\n'.join(L))
+    qp = os.path.join(OUT, 'review.json'); q = set(json.load(open(qp))) if os.path.exists(qp) else set()
+    q |= {x['id'] for b in out['batches'] for x in b['items'] if x['type'] == 'textures'}   # textures preview in 3D; models and skies by thumbnail
+    json.dump(sorted(q), open(qp, 'w'), indent=1)
+    for b in out['batches']: print(f"{b['title']}: {len(b['items'])} -> " + ', '.join(x['id'] for x in b['items']))
+
 def cmd_pick(a):
     """Print approval specs for the top shortlisted candidate of each ID (used by the pilot workflow)."""
     sl = json.load(open(os.path.join(OUT, 'shortlist.json')))
@@ -486,6 +534,7 @@ def cmd_pick(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); sp = ap.add_subparsers(dest='cmd', required=True)
     sp.add_parser('audit')
+    b = sp.add_parser('batches'); b.add_argument('--all', action='store_true', help='include props outside the priority groups')
     s = sp.add_parser('shortlist'); s.add_argument('ids', nargs='*'); s.add_argument('--top', type=int, default=6)
     s.add_argument('--strong', type=float, default=0.62); s.add_argument('--possible', type=float, default=0.45)
     c = sp.add_parser('candidates'); c.add_argument('ids', nargs='*'); c.add_argument('--res', default='1k'); c.add_argument('--top', type=int, default=4)
@@ -497,6 +546,6 @@ def main():
     k = sp.add_parser('pick'); k.add_argument('ids', nargs='+'); k.add_argument('--res', default='2k')
     a = ap.parse_args()
     {'audit': cmd_audit, 'shortlist': cmd_shortlist, 'candidates': cmd_candidates, 'approve': cmd_approve, 'materialise': cmd_materialise,
-     'register': cmd_register, 'report': cmd_report, 'pick': cmd_pick}[a.cmd](a)
+     'register': cmd_register, 'report': cmd_report, 'pick': cmd_pick, 'batches': cmd_batches}[a.cmd](a)
 
 if __name__ == '__main__': main()

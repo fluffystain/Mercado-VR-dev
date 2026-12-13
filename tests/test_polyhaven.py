@@ -85,7 +85,7 @@ def main():
     ph = lambda *a, ok=True: subprocess.run([sys.executable, os.path.join(repo, 'tools/polyhaven/ph.py'), *a], env=env, capture_output=True, text=True, cwd=repo)
     C = []
     r = ph('audit'); audit = json.load(open(os.path.join(repo, 'sourcing/polyhaven/audit.json')))
-    C.append(('audit covers the 149 entries', len(audit) == 149 and r.returncode == 0))
+    C.append(('audit covers the 150 entries (149 + the alternative sky MX-14-QN)', len(audit) == 150 and r.returncode == 0))
     C.append(('MX-01 is a texture search, MX-14 an HDRI search, MX-02 bespoke', next(x for x in audit if x['id'] == 'MX-01')['ph_type'] == 'textures'
               and next(x for x in audit if x['id'] == 'MX-14')['ph_type'] == 'hdris' and next(x for x in audit if x['id'] == 'MX-02')['bespoke_kept']))
     r = ph('shortlist', 'MX-01', 'MX-14', 'SH-56'); sl = json.load(open(os.path.join(repo, 'sourcing/polyhaven/shortlist.json')))

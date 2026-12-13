@@ -59,7 +59,7 @@ const __FX=(()=>{
     normal=normalize(normal+(viewMatrix*vec4(g.x,0.,g.y,0.)).xyz*.35);}`);};
   pm.customProgramCacheKey=()=>'puddle-ripple1';pm.needsUpdate=true;}
  /* ---- fountain: ripple rings + falling sheet ---- */
- let sheetMesh=null;scene.traverse(o=>{if(o.isMesh&&o.material===M.sheet)sheetMesh=o;});
+ const sheetMeshes=[];scene.traverse(o=>{if(o.isMesh&&o.material===M.sheet)sheetMeshes.push(o);});const sheetMesh=sheetMeshes[0]||null;
  const ringC={value:new THREE.Vector2(0,0)},ringR={value:1.12},ringOn={value:0};
  if(M.water){const wm=M.water,prev=wm.onBeforeCompile;wm.onBeforeCompile=(sh,r)=>{if(prev)prev.call(wm,sh,r);sh.uniforms.time=T;sh.uniforms.ringC=ringC;sh.uniforms.ringR=ringR;sh.uniforms.ringOn=ringOn;
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWPW;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWPW=(modelMatrix*vec4(transformed,1.)).xyz;');
@@ -88,8 +88,8 @@ const __FX=(()=>{
   if(wetMats)for(const[m,r0,c0]of wetMats){m.roughness=r0;m.color.copy(c0);}   // the remaster does wetness in the shader
   WX.lastWet=-1;
   if(puddles)puddles.userData.opK=r?CFG.puddleOpacity/.92:1;
-  ringOn.value=r&&E.fountain?1:0;if(sheetMesh)sheetMesh.material=r?sheetRem:M.sheet;};
- fx.frame=(t)=>{T.value=t;WET.value=fx.on?WX.wet:0;
+  ringOn.value=r&&E.fountain?1:0;for(const s of sheetMeshes)s.material=r?sheetRem:M.sheet;};
+ fx.frame=(t)=>{T.value=t;if(globalThis.__ftn)ringR.value=globalThis.__ftn.ring;WET.value=fx.on?WX.wet:0;
   if(fx.on){renderer.getDrawingBufferSize(_sz);pScale.value=_sz.y/2;}};
  fx.patchAll=patchAll;
  return fx;})();

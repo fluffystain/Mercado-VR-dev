@@ -69,9 +69,11 @@ jobs:
             approve)
               [ -n "$APPROVE" ] || { echo 'nothing to approve'; exit 1; }
               if [ "$ALTERNATE" = true ]; then ph approve $APPROVE --alternate --wire; else ph approve $APPROVE --wire; fi
-              ph materialise ;;
+              ph materialise --wire ;;   # wire again: the HDR sun sidecar exists only after materialising
           esac
           ph register; ph report
+      - name: Approval batches
+        run: python tools/polyhaven/ph.py batches || true
       - name: Commit results
         run: |
           git config user.name 'mercado-asset-pipeline[bot]'

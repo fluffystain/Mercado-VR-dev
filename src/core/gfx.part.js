@@ -22,4 +22,4 @@ __GFX.add('assets',r=>__ASSETS.setRemastered&&__ASSETS.setRemastered(r));
 {const p=__PACKS[Object.keys(__PACKS).find(k=>__PACKS[k].envId===ENV_ID)];const orig=p&&p.look.sky.sunOriginal,now=[...E.sky.sun];
  if(orig)__GFX.add('sun',r=>{sunDir.set(...(r?now:orig)).normalize();if(!E.big)sun.position.copy(sunDir).multiplyScalar(90);});}
 // model slots: the procedural parts a model replaced are kept hidden (core/batching.part.js), so the original is exact
-__GFX.add('models',r=>{__slotRoot.visible=r;__altRoot.visible=!r&&__altRoot.children.length>0;});
+__GFX.add('models',r=>{__slotRoot.visible=r;__altRoot.visible=!r&&__altRoot.children.length>0;for(const f of globalThis.__modelFits||[])f(r);});

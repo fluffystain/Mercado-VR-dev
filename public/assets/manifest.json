@@ -1593,6 +1593,24 @@
    "height": 2048
   },
   {
+   "id": "MX-14-QN",
+   "pack": "mercado",
+   "category": "Sky and lighting",
+   "file": "packs/mercado/hdri/sky_qwantani_noon.hdr",
+   "usedBy": "MX",
+   "replaces": "Alternative sky for comparison (?sky=qwantani)",
+   "size": "4096x2048",
+   "format": "Radiance HDR -> PMREM",
+   "alpha": "No",
+   "lod": "Prefiltered at build",
+   "source": "Poly Haven qwantani_noon_puresky (CC0), alternate to MX-14",
+   "priority": "P2",
+   "prompt": "Search: Qwantani noon pure sky",
+   "also": ".ktx2 prefiltered",
+   "width": 4096,
+   "height": 2048
+  },
+  {
    "id": "MX-15",
    "pack": "mercado",
    "category": "Sky and lighting",

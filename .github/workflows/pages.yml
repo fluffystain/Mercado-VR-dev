@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: pip install opencv-python-headless numpy
+      - run: pip install opencv-python-headless numpy scipy
       - name: Restore asset cache (AI upscales, models, Poly Haven downloads)
         id: cache
         uses: actions/cache/restore@v4
@@ -63,8 +63,44 @@ jobs:
           cp -r index.html src public preview data _site/
           [ -d sourcing ] && cp -r sourcing _site/ || true
           touch _site/.nojekyll
+      - name: Model reports (for the visual-check job)
+        run: mkdir -p _site/review && cp -r art-src/packs/mercado/models/review _site/review/models 2>/dev/null || true
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
+  visual:
+    # Real three.js renders (headless Chrome, SwiftShader) of the BUILT site, with the deployed assets
+    # (HDR sky, KTX2, models). Software rendering: a visual check, not a performance measurement.
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: github-pages, path: /tmp/site }
+      - name: Built site over the checkout
+        run: |
+          mkdir -p /tmp/site/x && tar -xf /tmp/site/artifact.tar -C /tmp/site/x
+          cp -r /tmp/site/x/public/. public/
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install playwright opencv-python-headless numpy
+      - name: three.js r160 for the renderer
+        run: cd /tmp && npm init -y > /dev/null && npm i three@0.160.0 > /dev/null
+      - name: Renders (Mexican marketplace)
+        env: { THREE_DIR: /tmp/node_modules/three, CHROME: /usr/bin/google-chrome }
+        run: |
+          python tests/render.py --env mercado --cams church,fountain,fountain_close,shade,stalls --wx fair,downpour --gfx original,remastered --out shots --wait 15000
+          python tests/render.py --env mercado --cams church,fountain,shade --wx fair --gfx remastered --sky qwantani --tag qwantani --out shots --wait 15000 || true
+          for e in city woods suburb town; do python tests/render.py --env $e --cams 0,1 --wx fair --gfx original,remastered --out shots --wait 12000 || true; done
+          python tests/contact_sheet.py shots sheets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-check
+          path: |
+            sheets
+            shots
+            public/assets/packs/mercado/models
+            /tmp/site/x/review
+          retention-days: 14
   deploy:
     needs: build
     runs-on: ubuntu-latest

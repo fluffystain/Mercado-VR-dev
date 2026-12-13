@@ -35,14 +35,13 @@ async def shoot(p, a, env, cam, wx, gfx):
     pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
     if a.quality: await pg.add_init_script(f"try{{localStorage.setItem('mercadoQ','{a.quality}')}}catch(e){{}}")
     await pg.route('**/*', make_route(a.target))
-    q = f'?compare&cam={cam}&wx={wx}&gfx={gfx}&hud={a.hud}' + ('' if a.play else '&menu=0') + (f'&light={a.light}' if a.light else '')
+    q = f'?compare&cam={cam}&wx={wx}&gfx={gfx}&hud={a.hud}' + ('' if a.play else '&menu=0') + (f'&light={a.light}' if a.light else '') + (f'&sky={a.sky}' if a.sky else '')
     await pg.goto(f'http://example.test/{q}#{env}')
     t = time.time()
     while time.time() - t < 240 and not await pg.evaluate('!!window.__mercadoReady'): await pg.wait_for_timeout(250)
     if a.play:
-        try:
-            await pg.click('[data-sv]', timeout=3000); await pg.click('#playTouch', timeout=3000)
-        except Exception: pass
+        await pg.evaluate("(()=>{const b=document.getElementById('playTouch')||document.getElementById('playCB');if(b)b.click();})()")
+        await pg.wait_for_timeout(1500)
     await pg.wait_for_timeout(a.wait)          # let textures stream in and the crowd settle (comparison mode freezes it)
     path = os.path.join(a.out, f'{env}_{cam}_{wx}_{gfx}' + (f'_{a.tag}' if a.tag else '') + '.png')
     await pg.screenshot(path=path)
@@ -55,7 +54,7 @@ async def main():
     ap.add_argument('--env', default='mercado'); ap.add_argument('--cams', default='0'); ap.add_argument('--wx', default='fair')
     ap.add_argument('--gfx', default='remastered'); ap.add_argument('--out', default='/tmp/shots'); ap.add_argument('--quality', default='medium')
     ap.add_argument('--size', default='430x932'); ap.add_argument('--hud', default='0'); ap.add_argument('--target', default='dev')
-    ap.add_argument('--light', default=''); ap.add_argument('--tag', default='')
+    ap.add_argument('--light', default=''); ap.add_argument('--sky', default=''); ap.add_argument('--tag', default='')
     ap.add_argument('--wait', type=int, default=9000); ap.add_argument('--play', action='store_true')
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     async with async_playwright() as p:

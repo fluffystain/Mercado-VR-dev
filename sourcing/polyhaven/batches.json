@@ -1,0 +1,2258 @@
+{
+ "generated": "2026-12-13T16:12:48Z",
+ "note": "Top candidates per asset, strong and possible fits only; bespoke artwork and approved assets are left out.",
+ "batches": [
+  {
+   "location": "mercado",
+   "title": "Mexican market",
+   "items": [
+    {
+     "id": "MX-13",
+     "group": "Trees and vegetation",
+     "replaces": "Sphere-cluster trees",
+     "usedBy": "MX",
+     "type": "models",
+     "fit": "possible",
+     "alternate_default": false,
+     "query": "plaza trees Mexican town square | clipped Indian laurel fig | jacaranda bloom",
+     "candidates": [
+      {
+       "slug": "jacaranda_tree",
+       "name": "Jacaranda Tree",
+       "score": 0.569,
+       "thumb": "sourcing/polyhaven/thumbs/jacaranda_tree.png",
+       "url": "https://polyhaven.com/a/jacaranda_tree",
+       "dimensions_mm": [
+        24169.849395751953,
+        18028.766632080078,
+        19829.095542430878
+       ],
+       "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+       ],
+       "categories": [
+        "nature",
+        "plants",
+        "trees",
+        "collection: verdant_trail"
+       ]
+      },
+      {
+       "slug": "quiver_tree_01",
+       "name": "Quiver Tree 01",
+       "score": 0.468,
+       "thumb": "sourcing/polyhaven/thumbs/quiver_tree_01.png",
+       "url": "https://polyhaven.com/a/quiver_tree_01",
+       "dimensions_mm": [
+        1181.235671043396,
+        968.5054421424866,
+        2715.5103981494904
+       ],
+       "authors": [
+        "James Ray Cock",
+        "Dario Barresi",
+        "Rico Cilliers"
+       ],
+       "categories": [
+        "nature",
+        "plants",
+        "trees",
+        "collection: namaqualand"
+       ]
+      },
+      {
+       "slug": "island_tree_03",
+       "name": "Island Tree 03",
+       "score": 0.443,
+       "thumb": "sourcing/polyhaven/thumbs/island_tree_03.png",
+       "url": "https://polyhaven.com/a/island_tree_03",
+       "dimensions_mm": [
+        8489.88127708435,
+        2913.232445716858,
+        2615.518140606582
+       ],
+       "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+       ],
+       "categories": [
+        "nature",
+        "plants",
+        "trees"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "MX-04",
+     "group": "Ground materials",
+     "replaces": "Roof and floor tiles",
+     "usedBy": "MX",
+     "type": "textures",
+     "fit": "strong",
+     "alternate_default": false,
+     "query": "terracotta floor tiles",
+     "candidates": [
+      {
+       "slug": "terracotta_floor_tiles",
+       "name": "Terracotta Floor Tiles",
+       "score": 0.774,
+       "thumb": "sourcing/polyhaven/thumbs/terracotta_floor_tiles.png",
+       "url": "https://polyhaven.com/a/terracotta_floor_tiles",
+       "dimensions_mm": [
+        2079.9999237060547,
+        2079.9999237060547
+       ],
+       "authors": [
+        "Dimitrios Savva"
+       ],
+       "categories": [
+        "man made",
+        "indoor",
+        "tiles"
+       ]
+      },
+      {
+       "slug": "patterned_terracotta_tiling",
+       "name": "Patterned Terracotta Tiling",
+       "score": 0.742,
+       "thumb": "sourcing/polyhaven/thumbs/patterned_terracotta_tiling.png",
+       "url": "https://polyhaven.com/a/patterned_terracotta_tiling",
+       "dimensions_mm": [
+        2151.7231464385986,
+        2151.724338531494
+       ],
+       "authors": [
+        "Amal Kumar"
+       ],
+       "categories": [
+        "floor",
+        "man made",
+        "clean"
+       ]
+      },
+      {
+       "slug": "brown_floor_tiles",
+       "name": "Brown Floor Tilles",
+       "score": 0.734,
+       "thumb": "sourcing/polyhaven/thumbs/brown_floor_tiles.png",
+       "url": "https://polyhaven.com/a/brown_floor_tiles",
+       "dimensions_mm": [
+        1700.0000476837158,
+        1700.0000476837158
+       ],
+       "authors": [
+        "Rob Tuytel"
+       ],
+       "categories": [
+        "tiles",
+        "floor"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "MX-14",
+     "group": "Skies (HDRI)",
+     "replaces": "Procedural sky (clear)",
+     "usedBy": "MX",
+     "type": "hdris",
+     "fit": "strong",
+     "alternate_default": true,
+     "query": "clear sky sunny midday",
+     "candidates": [
+      {
+       "slug": "kloofendal_43d_clear_puresky",
+       "name": "Kloofendal 43d Clear (Pure Sky)",
+       "score": 0.716,
+       "thumb": "sourcing/polyhaven/thumbs/kloofendal_43d_clear_puresky.png",
+       "url": "https://polyhaven.com/a/kloofendal_43d_clear_puresky",
+       "dimensions_mm": null,
+       "authors": [
+        "Greg Zaal"
+       ],
+       "categories": [
+        "outdoor",
+        "natural light",
+        "nature",
+        "partly cloudy",
+        "clear",
+        "skies",
+        "high contrast",
+        "midday",
+        "pure skies"
+       ]
+      },
+      {
+       "slug": "pizzo_pernice_puresky",
+       "name": "Pizzo Pernice (Pure Sky)",
+       "score": 0.713,
+       "thumb": "sourcing/polyhaven/thumbs/pizzo_pernice_puresky.png",
+       "url": "https://polyhaven.com/a/pizzo_pernice_puresky",
+       "dimensions_mm": null,
+       "authors": [
+        "Andreas Mischok",
+        "Jarod Guest"
+       ],
+       "categories": [
+        "natural light",
+        "outdoor",
+        "nature",
+        "high contrast",
+        "skies",
+        "clear",
+        "midday",
+        "pure skies"
+       ]
+      },
+      {
+       "slug": "qwantani_noon_puresky",
+       "name": "Qwantani Noon (Pure Sky)",
+       "score": 0.689,
+       "thumb": "sourcing/polyhaven/thumbs/qwantani_noon_puresky.png",
+       "url": "https://polyhaven.com/a/qwantani_noon_puresky",
+       "dimensions_mm": null,
+       "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+       ],
+       "categories": [
+        "outdoor",
+        "natural light",
+        "nature",
+        "skies",
+        "high contrast",
+        "midday",
+        "clear",
+        "pure skies"
+       ]
+      }
+     ]
+    }
+   ],
+   "approve_lines": [
+    "MX-13 = jacaranda_tree @2k",
+    "MX-04 = terracotta_floor_tiles @2k",
+    "MX-14 = kloofendal_43d_clear_puresky @2k"
+   ]
+  },
+  {
+   "location": "london",
+   "title": "London high street",
+   "items": [
+    {
+     "id": "LN-01",
+     "group": "Architectural materials",
+     "replaces": "Brick walls (procedural 'brick' set)",
+     "usedBy": "LN",
+     "type": "textures",
+     "fit": "possible",
+     "alternate_default": false,
+     "query": "london yellow stock brick wall Flemish bond soot-darkened",
+     "candidates": [
+      {
+       "slug": "yellow_bricks",
+       "name": "Yellow Bricks",
+       "score": 0.597,
+       "thumb": "sourcing/polyhaven/thumbs/yellow_bricks.png",
+       "url": "https://polyhaven.com/a/yellow_bricks",
+       "dimensions_mm": [
+        2000,
+        2000
+       ],
+       "authors": [
+        "Rob Tuytel"
+       ],
+       "categories": [
+        "brick",
+        "wall",
+        "man made",
+        "outdoor",
+        "dirty"
+       ]
+      },
+      {
+       "slug": "yellow_brick",
+       "name": "Yellow Brick",
+       "score": 0.581,
+       "thumb": "sourcing/polyhaven/thumbs/yellow_brick.png",
+       "url": "https://polyhaven.com/a/yellow_brick",
+       "dimensions_mm": [
+        2000,
+        2000
+       ],
+       "authors": [
+        "Rob Tuytel"
+       ],
+       "categories": [
+        "brick",
+        "wall",
+        "man made",
+        "outdoor",
+        "indoor",
+        "clean"
+       ]
+      },
+      {
+       "slug": "yellow_stone_wall",
+       "name": "Yellow Stone Wall",
+       "score": 0.56,
+       "thumb": "sourcing/polyhaven/thumbs/yellow_stone_wall.png",
+       "url": "https://polyhaven.com/a/yellow_stone_wall",
+       "dimensions_mm": [
+        2000,
+        2000
+       ],
+       "authors": [
+        "S\u01a1n Nguy\u1ec5n"
+       ],
+       "categories": [
+        "outdoor",
+        "rock",
+        "man made"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "LN-02",
+     "group": "Architectural materials",
+     "replaces": "Stone dressings, banks",
+     "usedBy": "LN",
+     "type": "textures",
+     "fit": "possible",
+     "alternate_default": false,
+     "query": "portland limestone ashlar blocks pale cream fossil shell flecks",
+     "candidates": [
+      {
+       "slug": "medieval_blocks_06",
+       "name": "Medieval Blocks 06",
+       "score": 0.551,
+       "thumb": "sourcing/polyhaven/thumbs/medieval_blocks_06.png",
+       "url": "https://polyhaven.com/a/medieval_blocks_06",
+       "dimensions_mm": [
+        2000,
+        2000
+       ],
+       "authors": [
+        "Rob Tuytel"
+       ],
+       "categories": [
+        "wall",
+        "man made",
+        "rock",
+        "dirty",
+        "outdoor"
+       ]
+      },
+      {
+       "slug": "stone_brick_wall_001",
+       "name": "Stone Brick Wall 001",
+       "score": 0.533,
+       "thumb": "sourcing/polyhaven/thumbs/stone_brick_wall_001.png",
+       "url": "https://polyhaven.com/a/stone_brick_wall_001",
+       "dimensions_mm": [
+        2500,
+        2500
+       ],
+       "authors": [
+        "Dimitrios Savva",
+        "Rico Cilliers"
+       ],
+       "categories": [
+        "outdoor",
+        "wall",
+        "brick"
+       ]
+      },
+      {
+       "slug": "medieval_blocks_03",
+       "name": "Medieval Blocks 03",
+       "score": 0.531,
+       "thumb": "sourcing/polyhaven/thumbs/medieval_blocks_03.png",
+       "url": "https://polyhaven.com/a/medieval_blocks_03",
+       "dimensions_mm": [
+        2000,
+        2000
+       ],
+       "authors": [
+        "Rob Tuytel"
+       ],
+       "categories": [
+        "wall",
+        "brick",
+        "man made",
+        "outdoor",
+        "indoor",
+        "clean"
+       ]
+      }
+     ]
+    }
+   ],
+   "approve_lines": [
+    "LN-01 = yellow_bricks @2k",
+    "LN-02 = medieval_blocks_06 @2k"
+   ]
+  },
+  {
+   "location": "woodland",
+   "title": "Woodland walk",
+   "items": [
+    {
+     "id": "WD-02",
+     "group": "Trees and vegetation",
+     "replaces": "Sphere-cluster and cone trees",
+     "usedBy": "WD",
+     "type": "models",
+     "fit": "strong",
+     "alternate_default": false,
+     "query": "English woodland trees shown whole trunk | pedunculate oak | beech",
+     "candidates": [
+      {
+       "slug": "fir_tree_01",
+       "name": "Fir Tree 01",
+       "score": 0.588,
+       "thumb": "sourcing/polyhaven/thumbs/fir_tree_01.png",
+       "url": "https://polyhaven.com/a/fir_tree_01",
+       "dimensions_mm": [
+        26732.96093940735,
+        6541.954040527344,
+        19267.957717180252
+       ],
+       "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+       ],
+       "categories": [
+        "nature",
+        "plants",
+        "trees",
+        "collection: pine_forest"
+       ]
+      },
+      {
+       "slug": "pine_tree_01",
+       "name": "Pine Tree 01",
+       "score": 0.571,
+       "thumb": "sourcing/polyhaven/thumbs/pine_tree_01.png",
+       "url": "https://polyhaven.com/a/pine_tree_01",
+       "dimensions_mm": [
+        26719.930171966553,
+        1300.55171251297,
+        17577.758572995663
+       ],
+       "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+       ],
+       "categories": [
+        "nature",
+        "plants",
+        "trees",
+        "collection: pine_forest"
+       ]
+      },
+      {
+       "slug": "dead_tree_trunk_02",
+       "name": "Dead Tree Trunk 02",
+       "score": 0.569,
+       "thumb": "sourcing/polyhaven/thumbs/dead_tree_trunk_02.png",
+       "url": "https://polyhaven.com/a/dead_tree_trunk_02",
+       "dimensions_mm": [
+        4053.7197589874268,
+        1056.6102862358093,
+        1055.4723739624023
+       ],
+       "authors": [
+        "Jenelle van Heerden",
+        "Rico Cilliers"
+       ],
+       "categories": [
+        "nature",
+        "plants",
+        "trees",
+        "collection: verdant_trail"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "WD-04",
+     "group": "Benches and street furniture",
+     "replaces": "Box boardwalk, posts and benches",
+     "usedBy": "WD",
+     "type": "models",
+     "fit": "possible",
+     "alternate_default": false,
+     "query": "english woodland path furniture kit | timber boardwalk sections | wooden stile",
+     "candidates": [
+      {
+       "slug": "wooden_stool_01",
+       "name": "Wooden Stool 01",
+       "score": 0.509,
+       "thumb": "sourcing/polyhaven/thumbs/wooden_stool_01.png",
+       "url": "https://polyhaven.com/a/wooden_stool_01",
+       "dimensions_mm": [
+        425.3551661968231,
+        442.36281514167786,
+        437.35266576914
+       ],
+       "authors": [
+        "Kuutti Siitonen"
+       ],
+       "categories": [
+        "seating",
+        "furniture",
+        "collection: the_shed"
+       ]
+      },
+      {
+       "slug": "WoodenChair_01",
+       "name": "Wooden Chair 01",
+       "score": 0.497,
+       "thumb": "sourcing/polyhaven/thumbs/WoodenChair_01.png",
+       "url": "https://polyhaven.com/a/WoodenChair_01",
+       "dimensions_mm": [
+        688.1728172302246,
+        658.4618389606476,
+        2273.514856118709
+       ],
+       "authors": [
+        "Jake Mobley"
+       ],
+       "categories": [
+        "furniture",
+        "seating"
+       ]
+      },
+      {
+       "slug": "chinese_stool",
+       "name": "Chinese Stool",
+       "score": 0.494,
+       "thumb": "sourcing/polyhaven/thumbs/chinese_stool.png",
+       "url": "https://polyhaven.com/a/chinese_stool",
+       "dimensions_mm": [
+        598.9732146263123,
+        506.40586018562317,
+        630.5584987724009
+       ],
+       "authors": [
+        "Kirill Sannikov"
+       ],
+       "categories": [
+        "seating",
+        "furniture"
+       ]
+      }
+     ]
+    }
+   ],
+   "approve_lines": [
+    "WD-02 = fir_tree_01 @2k",
+    "WD-04 = wooden_stool_01 @2k"
+   ]
+  },
+  {
+   "location": "japan",
+   "title": "Japanese suburb",
+   "items": [
+    {
+     "id": "JP-01",
+     "group": "Architectural materials",
+     "replaces": "Japanese roof tiles",
+     "usedBy": "JP",
+     "type": "textures",
+     "fit": "strong",
+     "alternate_default": false,
+     "query": "japanese kawara clay roof tiles glazed dark silver-grey",
+     "candidates": [
+      {
+       "slug": "grey_roof_01",
+       "name": "Grey Roof 01",
+       "score": 0.655,
+       "thumb": "sourcing/polyhaven/thumbs/grey_roof_01.png",
+       "url": "https://polyhaven.com/a/grey_roof_01",
+       "dimensions_mm": [
+        8000,
+        8000
+       ],
+       "authors": [
+        "Rob Tuytel"
+       ],
+       "categories": [
+        "roofing",
+        "outdoor",
+        "man made",
+        "clean"
+       ]
+      },
+      {
+       "slug": "clay_roof_tiles",
+       "name": "Clay Roof Tiles",
+       "score": 0.642,
+       "thumb": "sourcing/polyhaven/thumbs/clay_roof_tiles.png",
+       "url": "https://polyhaven.com/a/clay_roof_tiles",
+       "dimensions_mm": [
+        4000,
+        4000
+       ],
+       "authors": [
+        "Amal Kumar"
+       ],
+       "categories": [
+        "roofing"
+       ]
+      },
+      {
+       "slug": "clay_roof_tiles_03",
+       "name": "Clay Roof Tiles 03",
+       "score": 0.639,
+       "thumb": "sourcing/polyhaven/thumbs/clay_roof_tiles_03.png",
+       "url": "https://polyhaven.com/a/clay_roof_tiles_03",
+       "dimensions_mm": [
+        2599.9999046325684,
+        2599.9999046325684
+       ],
+       "authors": [
+        "Amal Kumar"
+       ],
+       "categories": [
+        "man made",
+        "outdoor",
+        "roofing"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "JP-02",
+     "group": "Architectural materials",
+     "replaces": "Wooden walls",
+     "usedBy": "JP",
+     "type": "textures",
+     "fit": "strong",
+     "alternate_default": false,
+     "query": "weathered Japanese cedar board siding horizontal planks",
+     "candidates": [
+      {
+       "slug": "japanese_cedar_planks",
+       "name": "Japanese Cedar Planks",
+       "score": 0.733,
+       "thumb": "sourcing/polyhaven/thumbs/japanese_cedar_planks.png",
+       "url": "https://polyhaven.com/a/japanese_cedar_planks",
+       "dimensions_mm": [
+        1130.000114440918,
+        1130.000114440918
+       ],
+       "authors": [
+        "Charlotte Baglioni",
+        "Rico Cilliers"
+       ],
+       "categories": [
+        "wood"
+       ]
+      },
+      {
+       "slug": "weathered_plank_siding",
+       "name": "Weathered Plank Siding",
+       "score": 0.727,
+       "thumb": "sourcing/polyhaven/thumbs/weathered_plank_siding.png",
+       "url": "https://polyhaven.com/a/weathered_plank_siding",
+       "dimensions_mm": [
+        1570.0000524520874,
+        1570.0000524520874
+       ],
+       "authors": [
+        "Dimitrios Savva"
+       ],
+       "categories": [
+        "outdoor",
+        "wall",
+        "wood"
+       ]
+      },
+      {
+       "slug": "brown_planks_09",
+       "name": "Brown Planks 09",
+       "score": 0.648,
+       "thumb": "sourcing/polyhaven/thumbs/brown_planks_09.png",
+       "url": "https://polyhaven.com/a/brown_planks_09",
+       "dimensions_mm": [
+        1000,
+        1000
+       ],
+       "authors": [
+        "Rob Tuytel"
+       ],
+       "categories": [
+        "wood",
+        "outdoor",
+        "indoor",
+        "clean",
+        "wall",
+        "man made"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "JP-03",
+     "group": "Architectural materials",
+     "replaces": "Shop shutters",
+     "usedBy": "JP",
+     "type": "textures",
+     "fit": "possible",
+     "alternate_default": false,
+     "query": "painted roller shutter small Japanese shop horizontal slats",
+     "candidates": [
+      {
+       "slug": "rusty_metal_shutter",
+       "name": "Rusty Metal Shutter",
+       "score": 0.537,
+       "thumb": "sourcing/polyhaven/thumbs/rusty_metal_shutter.png",
+       "url": "https://polyhaven.com/a/rusty_metal_shutter",
+       "dimensions_mm": [
+        1899.9998569488525,
+        1899.9998569488525
+       ],
+       "authors": [
+        "Charlotte Baglioni"
+       ],
+       "categories": [
+        "metal",
+        "outdoor"
+       ]
+      },
+      {
+       "slug": "painted_metal_shutter",
+       "name": "Painted Metal Shutter",
+       "score": 0.509,
+       "thumb": "sourcing/polyhaven/thumbs/painted_metal_shutter.png",
+       "url": "https://polyhaven.com/a/painted_metal_shutter",
+       "dimensions_mm": [
+        2000,
+        2000
+       ],
+       "authors": [
+        "Dario Barresi",
+        "Rico Cilliers",
+        "Charlotte Baglioni"
+       ],
+       "categories": [
+        "man made",
+        "metal"
+       ]
+      },
+      {
+       "slug": "wood_shutter",
+       "name": "Wood Shutter",
+       "score": 0.482,
+       "thumb": "sourcing/polyhaven/thumbs/wood_shutter.png",
+       "url": "https://polyhaven.com/a/wood_shutter",
+       "dimensions_mm": [
+        1000,
+        1000
+       ],
+       "authors": [
+        "Dimitrios Savva"
+       ],
+       "categories": [
+        "wood",
+        "raw wood"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "JP-09",
+     "group": "Skies (HDRI)",
+     "replaces": "Procedural sky (Sh\u014dtengai default)",
+     "usedBy": "JP",
+     "type": "hdris",
+     "fit": "possible",
+     "alternate_default": false,
+     "query": "golden hour sunset sky",
+     "candidates": [
+      {
+       "slug": "qwantani_sunrise_puresky",
+       "name": "Qwantani Sunrise (Pure Sky)",
+       "score": 0.597,
+       "thumb": "sourcing/polyhaven/thumbs/qwantani_sunrise_puresky.png",
+       "url": "https://polyhaven.com/a/qwantani_sunrise_puresky",
+       "dimensions_mm": null,
+       "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+       ],
+       "categories": [
+        "outdoor",
+        "natural light",
+        "nature",
+        "skies",
+        "clear",
+        "low contrast",
+        "sunrise-sunset",
+        "pure skies"
+       ]
+      },
+      {
+       "slug": "qwantani_sunset_puresky",
+       "name": "Qwantani Sunset (Pure Sky)",
+       "score": 0.594,
+       "thumb": "sourcing/polyhaven/thumbs/qwantani_sunset_puresky.png",
+       "url": "https://polyhaven.com/a/qwantani_sunset_puresky",
+       "dimensions_mm": null,
+       "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+       ],
+       "categories": [
+        "outdoor",
+        "natural light",
+        "nature",
+        "skies",
+        "medium contrast",
+        "sunrise-sunset",
+        "partly cloudy",
+        "pure skies"
+       ]
+      },
+      {
+       "slug": "rosendal_park_sunset_puresky",
+       "name": "Rosendal Park Sunset (Pure Sky)",
+       "score": 0.59,
+       "thumb": "sourcing/polyhaven/thumbs/rosendal_park_sunset_puresky.png",
+       "url": "https://polyhaven.com/a/rosendal_park_sunset_puresky",
+       "dimensions_mm": null,
+       "authors": [
+        "Dimitrios Savva",
+        "Jarod Guest"
+       ],
+       "categories": [
+        "outdoor",
+        "natural light",
+        "nature",
+        "clear",
+        "skies",
+        "low contrast",
+        "sunrise-sunset",
+        "pure skies"
+       ]
+      }
+     ]
+    }
+   ],
+   "approve_lines": [
+    "JP-01 = grey_roof_01 @2k",
+    "JP-02 = japanese_cedar_planks @2k",
+    "JP-03 = rusty_metal_shutter @2k",
+    "JP-09 = qwantani_sunrise_puresky @2k"
+   ]
+  },
+  {
+   "location": "town",
+   "title": "Market town",
+   "items": [
+    {
+     "id": "TN-04",
+     "group": "Ground materials",
+     "replaces": "Park lawn base",
+     "usedBy": "TN",
+     "type": "textures",
+     "fit": "possible",
+     "alternate_default": false,
+     "query": "mown park lawn mixed grasses",
+     "candidates": [
+      {
+       "slug": "park_dirt",
+       "name": "Park Dirt",
+       "score": 0.522,
+       "thumb": "sourcing/polyhaven/thumbs/park_dirt.png",
+       "url": "https://polyhaven.com/a/park_dirt",
+       "dimensions_mm": [
+        3000,
+        3000
+       ],
+       "authors": [
+        "Christopher Melani"
+       ],
+       "categories": [
+        "outdoor",
+        "natural",
+        "terrain",
+        "sand"
+       ]
+      },
+      {
+       "slug": "park_sand",
+       "name": "Park Sand",
+       "score": 0.489,
+       "thumb": "sourcing/polyhaven/thumbs/park_sand.png",
+       "url": "https://polyhaven.com/a/park_sand",
+       "dimensions_mm": [
+        2000,
+        2000
+       ],
+       "authors": [
+        "Amal Kumar"
+       ],
+       "categories": [
+        "outdoor",
+        "natural",
+        "sand"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "TN-01",
+     "group": "Architectural materials",
+     "replaces": "Red brick houses and station",
+     "usedBy": "TN",
+     "type": "textures",
+     "fit": "strong",
+     "alternate_default": false,
+     "query": "red brick wall English stretcher bond",
+     "candidates": [
+      {
+       "slug": "brick_wall_09",
+       "name": "Brick Wall 09",
+       "score": 0.623,
+       "thumb": "sourcing/polyhaven/thumbs/brick_wall_09.png",
+       "url": "https://polyhaven.com/a/brick_wall_09",
+       "dimensions_mm": [
+        2009.9999904632568,
+        2009.9999904632568
+       ],
+       "authors": [
+        "Rob Tuytel",
+        "Matterfield"
+       ],
+       "categories": [
+        "wall",
+        "man made",
+        "brick"
+       ]
+      },
+      {
+       "slug": "red_bricks_04",
+       "name": "Red Bricks 04",
+       "score": 0.616,
+       "thumb": "sourcing/polyhaven/thumbs/red_bricks_04.png",
+       "url": "https://polyhaven.com/a/red_bricks_04",
+       "dimensions_mm": [
+        2500,
+        2500
+       ],
+       "authors": [
+        "Rob Tuytel"
+       ],
+       "categories": [
+        "outdoor",
+        "man made",
+        "wall",
+        "brick"
+       ]
+      },
+      {
+       "slug": "brick_wall_001",
+       "name": "Brick Wall 001",
+       "score": 0.614,
+       "thumb": "sourcing/polyhaven/thumbs/brick_wall_001.png",
+       "url": "https://polyhaven.com/a/brick_wall_001",
+       "dimensions_mm": [
+        3000,
+        3000
+       ],
+       "authors": [
+        "Rob Tuytel",
+        "Dimitrios Savva"
+       ],
+       "categories": [
+        "brick",
+        "man made",
+        "outdoor",
+        "indoor",
+        "clean",
+        "wall"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "TN-02",
+     "group": "Architectural materials",
+     "replaces": "Town centre stone buildings",
+     "usedBy": "TN",
+     "type": "textures",
+     "fit": "possible",
+     "alternate_default": false,
+     "query": "honey-coloured Cotswold limestone rubble wall dressed blocks warm golden",
+     "candidates": [
+      {
+       "slug": "stone_block_wall",
+       "name": "Stone Block Wall",
+       "score": 0.578,
+       "thumb": "sourcing/polyhaven/thumbs/stone_block_wall.png",
+       "url": "https://polyhaven.com/a/stone_block_wall",
+       "dimensions_mm": [
+        2099.9999046325684,
+        2099.9999046325684
+       ],
+       "authors": [
+        "Amal Kumar"
+       ],
+       "categories": [
+        "wall",
+        "outdoor"
+       ]
+      },
+      {
+       "slug": "medieval_blocks_06",
+       "name": "Medieval Blocks 06",
+       "score": 0.572,
+       "thumb": "sourcing/polyhaven/thumbs/medieval_blocks_06.png",
+       "url": "https://polyhaven.com/a/medieval_blocks_06",
+       "dimensions_mm": [
+        2000,
+        2000
+       ],
+       "authors": [
+        "Rob Tuytel"
+       ],
+       "categories": [
+        "wall",
+        "man made",
+        "rock",
+        "dirty",
+        "outdoor"
+       ]
+      },
+      {
+       "slug": "stone_wall_05",
+       "name": "Stone Wall 05",
+       "score": 0.561,
+       "thumb": "sourcing/polyhaven/thumbs/stone_wall_05.png",
+       "url": "https://polyhaven.com/a/stone_wall_05",
+       "dimensions_mm": [
+        2055.000066757202,
+        2055.000066757202
+       ],
+       "authors": [
+        "Charlotte Baglioni"
+       ],
+       "categories": [
+        "wall",
+        "outdoor"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "TN-03",
+     "group": "Architectural materials",
+     "replaces": "Rendered houses",
+     "usedBy": "TN",
+     "type": "textures",
+     "fit": "possible",
+     "alternate_default": false,
+     "query": "painted pebbledash render British semi-detached house off-white",
+     "candidates": [
+      {
+       "slug": "concrete_wall_001",
+       "name": "Concrete Wall 001",
+       "score": 0.482,
+       "thumb": "sourcing/polyhaven/thumbs/concrete_wall_001.png",
+       "url": "https://polyhaven.com/a/concrete_wall_001",
+       "dimensions_mm": [
+        1500.0001192092896,
+        1500
+       ],
+       "authors": [
+        "Dimitrios Savva",
+        "Rico Cilliers"
+       ],
+       "categories": [
+        "outdoor",
+        "man made",
+        "wall",
+        "plaster",
+        "concrete",
+        "plaster-concrete",
+        "collection: the_shed"
+       ]
+      },
+      {
+       "slug": "beige_wall_002",
+       "name": "Beige Wall 002",
+       "score": 0.479,
+       "thumb": "sourcing/polyhaven/thumbs/beige_wall_002.png",
+       "url": "https://polyhaven.com/a/beige_wall_002",
+       "dimensions_mm": [
+        3000,
+        3000.000238418579
+       ],
+       "authors": [
+        "Dimitrios Savva",
+        "Rico Cilliers"
+       ],
+       "categories": [
+        "man made",
+        "wall",
+        "plaster",
+        "outdoor",
+        "indoor",
+        "plaster-concrete"
+       ]
+      },
+      {
+       "slug": "beige_wall_001",
+       "name": "Beige Wall 001",
+       "score": 0.47,
+       "thumb": "sourcing/polyhaven/thumbs/beige_wall_001.png",
+       "url": "https://polyhaven.com/a/beige_wall_001",
+       "dimensions_mm": [
+        3000,
+        3000.000238418579
+       ],
+       "authors": [
+        "Dimitrios Savva",
+        "Rico Cilliers"
+       ],
+       "categories": [
+        "man made",
+        "wall",
+        "plaster",
+        "outdoor",
+        "indoor",
+        "plaster-concrete"
+       ]
+      }
+     ]
+    }
+   ],
+   "approve_lines": [
+    "TN-04 = park_dirt @2k",
+    "TN-01 = brick_wall_09 @2k",
+    "TN-02 = stone_block_wall @2k",
+    "TN-03 = concrete_wall_001 @2k"
+   ]
+  },
+  {
+   "location": "shared",
+   "title": "Shared (used in several locations)",
+   "items": [
+    {
+     "id": "SH-10",
+     "group": "Trees and vegetation",
+     "replaces": "Tree trunks",
+     "usedBy": "WD, TN",
+     "type": "textures",
+     "fit": "strong",
+     "alternate_default": false,
+     "query": "bark oak",
+     "candidates": [
+      {
+       "slug": "jolcham_oak_bark_01",
+       "name": "Jolcham Oak Bark 01",
+       "score": 0.725,
+       "thumb": "sourcing/polyhaven/thumbs/jolcham_oak_bark_01.png",
+       "url": "https://polyhaven.com/a/jolcham_oak_bark_01",
+       "dimensions_mm": [
+        1000,
+        2000
+       ],
+       "authors": [
+        "Charlotte Baglioni"
+       ],
+       "categories": [
+        "outdoor",
+        "natural",
+        "bark"
+       ]
+      },
+      {
+       "slug": "bark_brown_02",
+       "name": "Bark Brown 02",
+       "score": 0.663,
+       "thumb": "sourcing/polyhaven/thumbs/bark_brown_02.png",
+       "url": "https://polyhaven.com/a/bark_brown_02",
+       "dimensions_mm": [
+        999.9990463256836,
+        999.998927116394
+       ],
+       "authors": [
+        "Rob Tuytel"
+       ],
+       "categories": [
+        "wood",
+        "outdoor",
+        "natural",
+        "bark"
+       ]
+      },
+      {
+       "slug": "bark_brown_01",
+       "name": "Bark Brown 01",
+       "score": 0.656,
+       "thumb": "sourcing/polyhaven/thumbs/bark_brown_01.png",
+       "url": "https://polyhaven.com/a/bark_brown_01",
+       "dimensions_mm": [
+        999.9990463256836,
+        999.998927116394
+       ],
+       "authors": [
+        "Rob Tuytel"
+       ],
+       "categories": [
+        "wood",
+        "outdoor",
+        "natural",
+        "bark"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SH-56",
+     "group": "Benches and street furniture",
+     "replaces": "Box benches",
+     "usedBy": "All five",
+     "type": "models",
+     "fit": "possible",
+     "alternate_default": false,
+     "query": "benches | park bench wooden slats cast-iron | wrought-iron plaza bench",
+     "candidates": [
+      {
+       "slug": "painted_wooden_bench",
+       "name": "Painted Wooden Bench",
+       "score": 0.518,
+       "thumb": "sourcing/polyhaven/thumbs/painted_wooden_bench.png",
+       "url": "https://polyhaven.com/a/painted_wooden_bench",
+       "dimensions_mm": [
+        1164.9435758590698,
+        496.5430945158005,
+        889.2914750613272
+       ],
+       "authors": [
+        "Kirill Sannikov"
+       ],
+       "categories": [
+        "furniture",
+        "seating"
+       ]
+      },
+      {
+       "slug": "modular_street_seating",
+       "name": "Modular Street Seating",
+       "score": 0.517,
+       "thumb": "sourcing/polyhaven/thumbs/modular_street_seating.png",
+       "url": "https://polyhaven.com/a/modular_street_seating",
+       "dimensions_mm": [
+        4339.9999141693115,
+        770.3700959682465,
+        950.000050743509
+       ],
+       "authors": [
+        "Stuart Attenborrow"
+       ],
+       "categories": [
+        "furniture",
+        "seating",
+        "collection: hidden_alley"
+       ]
+      },
+      {
+       "slug": "wooden_picnic_table",
+       "name": "Wooden Picnic Table",
+       "score": 0.504,
+       "thumb": "sourcing/polyhaven/thumbs/wooden_picnic_table.png",
+       "url": "https://polyhaven.com/a/wooden_picnic_table",
+       "dimensions_mm": [
+        2240.9759759902954,
+        3022.329568862915,
+        745.9869086742401
+       ],
+       "authors": [
+        "Ulan Cabanilla"
+       ],
+       "categories": [
+        "furniture",
+        "seating",
+        "table"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SH-55",
+     "group": "Benches and street furniture",
+     "replaces": "Lamp posts (London style and others)",
+     "usedBy": "All five",
+     "type": "models",
+     "fit": "strong",
+     "alternate_default": false,
+     "query": "street lamps | black Victorian cast-iron lamp post | modern grey LED column",
+     "candidates": [
+      {
+       "slug": "street_lamp_01",
+       "name": "Street Lamp 01",
+       "score": 0.595,
+       "thumb": "sourcing/polyhaven/thumbs/street_lamp_01.png",
+       "url": "https://polyhaven.com/a/street_lamp_01",
+       "dimensions_mm": [
+        704.3362259864807,
+        386.49316132068634,
+        3870.5554008483887
+       ],
+       "authors": [
+        "Josh Dean"
+       ],
+       "categories": [
+        "lighting",
+        "industrial",
+        "collection: hidden_alley"
+       ]
+      },
+      {
+       "slug": "street_lamp_02",
+       "name": "Street Lamp 02",
+       "score": 0.585,
+       "thumb": "sourcing/polyhaven/thumbs/street_lamp_02.png",
+       "url": "https://polyhaven.com/a/street_lamp_02",
+       "dimensions_mm": [
+        386.49316132068634,
+        806.7893021069672,
+        1675.0419437885284
+       ],
+       "authors": [
+        "Josh Dean"
+       ],
+       "categories": [
+        "lighting",
+        "industrial",
+        "collection: hidden_alley"
+       ]
+      },
+      {
+       "slug": "vintage_oil_lamp",
+       "name": "Vintage Oil Lamp",
+       "score": 0.516,
+       "thumb": "sourcing/polyhaven/thumbs/vintage_oil_lamp.png",
+       "url": "https://polyhaven.com/a/vintage_oil_lamp",
+       "dimensions_mm": [
+        219.9999988079071,
+        219.9999913573265,
+        801.6371909276536
+       ],
+       "authors": [
+        "Monsta3D"
+       ],
+       "categories": [
+        "lighting",
+        "decorative"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SH-11",
+     "group": "Benches and street furniture",
+     "replaces": "Stall counters, benches, boardwalk",
+     "usedBy": "All five",
+     "type": "textures",
+     "fit": "strong",
+     "alternate_default": false,
+     "query": "wood planks timber",
+     "candidates": [
+      {
+       "slug": "oak_wood_planks",
+       "name": "Oak Wood Planks",
+       "score": 0.661,
+       "thumb": "sourcing/polyhaven/thumbs/oak_wood_planks.png",
+       "url": "https://polyhaven.com/a/oak_wood_planks",
+       "dimensions_mm": [
+        1200.0000476837158,
+        1200.0000476837158
+       ],
+       "authors": [
+        "Dimitrios Savva"
+       ],
+       "categories": [
+        "wood"
+       ]
+      },
+      {
+       "slug": "wooden_floor_02",
+       "name": "Wooden Floor 02",
+       "score": 0.66,
+       "thumb": "sourcing/polyhaven/thumbs/wooden_floor_02.png",
+       "url": "https://polyhaven.com/a/wooden_floor_02",
+       "dimensions_mm": [
+        1942.000150680542,
+        1942.000150680542
+       ],
+       "authors": [
+        "Charlotte Baglioni",
+        "Rico Cilliers"
+       ],
+       "categories": [
+        "floor",
+        "wood",
+        "raw wood"
+       ]
+      },
+      {
+       "slug": "japanese_cedar_planks",
+       "name": "Japanese Cedar Planks",
+       "score": 0.652,
+       "thumb": "sourcing/polyhaven/thumbs/japanese_cedar_planks.png",
+       "url": "https://polyhaven.com/a/japanese_cedar_planks",
+       "dimensions_mm": [
+        1130.000114440918,
+        1130.000114440918
+       ],
+       "authors": [
+        "Charlotte Baglioni",
+        "Rico Cilliers"
+       ],
+       "categories": [
+        "wood"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SH-54",
+     "group": "Benches and street furniture",
+     "replaces": "Box-built CCTV cameras",
+     "usedBy": "LN, TN",
+     "type": "models",
+     "fit": "possible",
+     "alternate_default": false,
+     "query": "CCTV cameras | wall-mounted bullet camera bracket | dome camera",
+     "candidates": [
+      {
+       "slug": "security_camera_01",
+       "name": "Security Camera 01",
+       "score": 0.571,
+       "thumb": "sourcing/polyhaven/thumbs/security_camera_01.png",
+       "url": "https://polyhaven.com/a/security_camera_01",
+       "dimensions_mm": [
+        169.5517897605896,
+        553.6733567714691,
+        286.04651242494583
+       ],
+       "authors": [
+        "Alexander Otterbeck",
+        "Yann Kervran"
+       ],
+       "categories": [
+        "electronics",
+        "appliances",
+        "industrial",
+        "rigged",
+        "collection: hidden_alley"
+       ]
+      },
+      {
+       "slug": "security_camera_02",
+       "name": "Security Camera 02",
+       "score": 0.57,
+       "thumb": "sourcing/polyhaven/thumbs/security_camera_02.png",
+       "url": "https://polyhaven.com/a/security_camera_02",
+       "dimensions_mm": [
+        140.66611975431442,
+        393.7917649745941,
+        208.5888683795929
+       ],
+       "authors": [
+        "Garrison Gager",
+        "Yann Kervran"
+       ],
+       "categories": [
+        "industrial",
+        "electronics",
+        "appliances",
+        "rigged",
+        "collection: hidden_alley"
+       ]
+      },
+      {
+       "slug": "vintage_video_camera",
+       "name": "Vintage Video Camera",
+       "score": 0.457,
+       "thumb": "sourcing/polyhaven/thumbs/vintage_video_camera.png",
+       "url": "https://polyhaven.com/a/vintage_video_camera",
+       "dimensions_mm": [
+        71.20675966143608,
+        132.58329033851624,
+        144.9999362230301
+       ],
+       "authors": [
+        "James Ray Cock",
+        "Jenelle van Heerden"
+       ],
+       "categories": [
+        "electronics",
+        "appliances"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SH-08",
+     "group": "Ground materials",
+     "replaces": "Woodland ground (procedural 'forest' set)",
+     "usedBy": "WD, TN",
+     "type": "textures",
+     "fit": "strong",
+     "alternate_default": false,
+     "query": "forest floor leaves",
+     "candidates": [
+      {
+       "slug": "forest_leaves_04",
+       "name": "Forest Leaves 04",
+       "score": 0.721,
+       "thumb": "sourcing/polyhaven/thumbs/forest_leaves_04.png",
+       "url": "https://polyhaven.com/a/forest_leaves_04",
+       "dimensions_mm": [
+        1500,
+        1500.0001192092896
+       ],
+       "authors": [
+        "Rob Tuytel"
+       ],
+       "categories": [
+        "outdoor",
+        "terrain",
+        "natural",
+        "collection: pine_forest",
+        "collection: verdant_trail"
+       ]
+      },
+      {
+       "slug": "forest_leaves_03",
+       "name": "Forest Leaves 03",
+       "score": 0.71,
+       "thumb": "sourcing/polyhaven/thumbs/forest_leaves_03.png",
+       "url": "https://polyhaven.com/a/forest_leaves_03",
+       "dimensions_mm": [
+        2299.999952316284,
+        2300.0001907348633
+       ],
+       "authors": [
+        "Rob Tuytel",
+        "Dimitrios Savva"
+       ],
+       "categories": [
+        "outdoor",
+        "natural",
+        "terrain"
+       ]
+      },
+      {
+       "slug": "forest_floor",
+       "name": "Forest Floor",
+       "score": 0.701,
+       "thumb": "sourcing/polyhaven/thumbs/forest_floor.png",
+       "url": "https://polyhaven.com/a/forest_floor",
+       "dimensions_mm": [
+        2139.9996280670166,
+        2139.9996280670166
+       ],
+       "authors": [
+        "eye-candy.xyz"
+       ],
+       "categories": [
+        "outdoor",
+        "natural",
+        "terrain"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SH-09",
+     "group": "Ground materials",
+     "replaces": "Footpaths, rural track (procedural 'gravel' set)",
+     "usedBy": "WD, TN",
+     "type": "textures",
+     "fit": "possible",
+     "alternate_default": false,
+     "query": "dirt path packed earth",
+     "candidates": [
+      {
+       "slug": "grass_path_3",
+       "name": "Grass Path 3",
+       "score": 0.6,
+       "thumb": "sourcing/polyhaven/thumbs/grass_path_3.png",
+       "url": "https://polyhaven.com/a/grass_path_3",
+       "dimensions_mm": [
+        1000,
+        1000
+       ],
+       "authors": [
+        "Rob Tuytel"
+       ],
+       "categories": [
+        "terrain",
+        "outdoor",
+        "natural"
+       ]
+      },
+      {
+       "slug": "stony_dirt_path",
+       "name": "Stony Dirt Path",
+       "score": 0.598,
+       "thumb": "sourcing/polyhaven/thumbs/stony_dirt_path.png",
+       "url": "https://polyhaven.com/a/stony_dirt_path",
+       "dimensions_mm": [
+        2170.0000762939453,
+        2170.0000762939453
+       ],
+       "authors": [
+        "eye-candy.xyz"
+       ],
+       "categories": [
+        "dirty",
+        "floor",
+        "outdoor",
+        "natural"
+       ]
+      },
+      {
+       "slug": "grass_path_2",
+       "name": "Grass Path 2",
+       "score": 0.594,
+       "thumb": "sourcing/polyhaven/thumbs/grass_path_2.png",
+       "url": "https://polyhaven.com/a/grass_path_2",
+       "dimensions_mm": [
+        1000,
+        1000
+       ],
+       "authors": [
+        "Rob Tuytel"
+       ],
+       "categories": [
+        "terrain",
+        "natural",
+        "outdoor"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SH-05",
+     "group": "Ground materials",
+     "replaces": "Pavements (procedural 'slab' set)",
+     "usedBy": "LN, TN",
+     "type": "textures",
+     "fit": "strong",
+     "alternate_default": false,
+     "query": "paving slabs stone",
+     "candidates": [
+      {
+       "slug": "square_tiles_03",
+       "name": "Square Tiles 03",
+       "score": 0.654,
+       "thumb": "sourcing/polyhaven/thumbs/square_tiles_03.png",
+       "url": "https://polyhaven.com/a/square_tiles_03",
+       "dimensions_mm": [
+        2000,
+        2000
+       ],
+       "authors": [
+        "Charlotte Baglioni"
+       ],
+       "categories": [
+        "outdoor",
+        "road",
+        "floor"
+       ]
+      },
+      {
+       "slug": "patterned_paving_02",
+       "name": "Patterned Paving 02",
+       "score": 0.646,
+       "thumb": "sourcing/polyhaven/thumbs/patterned_paving_02.png",
+       "url": "https://polyhaven.com/a/patterned_paving_02",
+       "dimensions_mm": [
+        1800.0000715255737,
+        1800.0000715255737
+       ],
+       "authors": [
+        "Dimitrios Savva"
+       ],
+       "categories": [
+        "floor",
+        "outdoor"
+       ]
+      },
+      {
+       "slug": "rectangular_paving",
+       "name": "Rectangular Paving",
+       "score": 0.622,
+       "thumb": "sourcing/polyhaven/thumbs/rectangular_paving.png",
+       "url": "https://polyhaven.com/a/rectangular_paving",
+       "dimensions_mm": [
+        2000,
+        2000
+       ],
+       "authors": [
+        "Dimitrios Savva"
+       ],
+       "categories": [
+        "floor",
+        "outdoor",
+        "man made"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SH-06",
+     "group": "Ground materials",
+     "replaces": "Roads (procedural 'asphalt' set)",
+     "usedBy": "LN, TN, JP",
+     "type": "textures",
+     "fit": "strong",
+     "alternate_default": false,
+     "query": "asphalt road",
+     "candidates": [
+      {
+       "slug": "asphalt_03",
+       "name": "Asphalt 03",
+       "score": 0.698,
+       "thumb": "sourcing/polyhaven/thumbs/asphalt_03.png",
+       "url": "https://polyhaven.com/a/asphalt_03",
+       "dimensions_mm": [
+        2049.999713897705,
+        2049.999713897705
+       ],
+       "authors": [
+        "Dario Barresi",
+        "Charlotte Baglioni"
+       ],
+       "categories": [
+        "outdoor",
+        "man made",
+        "dirty",
+        "road",
+        "asphalt"
+       ]
+      },
+      {
+       "slug": "asphalt_04",
+       "name": "Asphalt 04",
+       "score": 0.689,
+       "thumb": "sourcing/polyhaven/thumbs/asphalt_04.png",
+       "url": "https://polyhaven.com/a/asphalt_04",
+       "dimensions_mm": [
+        4039.9999618530273,
+        4039.9999618530273
+       ],
+       "authors": [
+        "Jenelle van Heerden",
+        "Sergej Majboroda"
+       ],
+       "categories": [
+        "man made",
+        "outdoor",
+        "road"
+       ]
+      },
+      {
+       "slug": "asphalt_02",
+       "name": "Asphalt 02",
+       "score": 0.68,
+       "thumb": "sourcing/polyhaven/thumbs/asphalt_02.png",
+       "url": "https://polyhaven.com/a/asphalt_02",
+       "dimensions_mm": [
+        3000.000238418579,
+        3000
+       ],
+       "authors": [
+        "Rob Tuytel"
+       ],
+       "categories": [
+        "terrain",
+        "road",
+        "man made",
+        "outdoor",
+        "floor"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SH-07",
+     "group": "Architectural materials",
+     "replaces": "Roofs",
+     "usedBy": "LN, TN",
+     "type": "textures",
+     "fit": "strong",
+     "alternate_default": false,
+     "query": "slate roof tiles",
+     "candidates": [
+      {
+       "slug": "red_slate_roof_tiles_01",
+       "name": "Red Slate Roof Tiles 01",
+       "score": 0.807,
+       "thumb": "sourcing/polyhaven/thumbs/red_slate_roof_tiles_01.png",
+       "url": "https://polyhaven.com/a/red_slate_roof_tiles_01",
+       "dimensions_mm": [
+        2500,
+        2500
+       ],
+       "authors": [
+        "Rob Tuytel"
+       ],
+       "categories": [
+        "roofing",
+        "outdoor",
+        "man made",
+        "dirty"
+       ]
+      },
+      {
+       "slug": "roof_slates_03",
+       "name": "Roof Slates 03",
+       "score": 0.78,
+       "thumb": "sourcing/polyhaven/thumbs/roof_slates_03.png",
+       "url": "https://polyhaven.com/a/roof_slates_03",
+       "dimensions_mm": [
+        3000,
+        3000
+       ],
+       "authors": [
+        "Rob Tuytel"
+       ],
+       "categories": [
+        "roofing",
+        "man made",
+        "outdoor",
+        "clean"
+       ]
+      },
+      {
+       "slug": "roof_slates_02",
+       "name": "Roof Slates 02",
+       "score": 0.759,
+       "thumb": "sourcing/polyhaven/thumbs/roof_slates_02.png",
+       "url": "https://polyhaven.com/a/roof_slates_02",
+       "dimensions_mm": [
+        3000,
+        3000
+       ],
+       "authors": [
+        "Rob Tuytel"
+       ],
+       "categories": [
+        "roofing",
+        "man made",
+        "outdoor"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SH-04",
+     "group": "Architectural materials",
+     "replaces": "Tin roofs, shutters",
+     "usedBy": "All five",
+     "type": "textures",
+     "fit": "strong",
+     "alternate_default": false,
+     "query": "corrugated metal",
+     "candidates": [
+      {
+       "slug": "corrugated_iron_03",
+       "name": "Corrugated Iron 03",
+       "score": 0.681,
+       "thumb": "sourcing/polyhaven/thumbs/corrugated_iron_03.png",
+       "url": "https://polyhaven.com/a/corrugated_iron_03",
+       "dimensions_mm": [
+        2000,
+        2000
+       ],
+       "authors": [
+        "Charlotte Baglioni"
+       ],
+       "categories": [
+        "wall",
+        "man made",
+        "metal"
+       ]
+      },
+      {
+       "slug": "corrugated_iron_02",
+       "name": "Corrugated Iron 02",
+       "score": 0.667,
+       "thumb": "sourcing/polyhaven/thumbs/corrugated_iron_02.png",
+       "url": "https://polyhaven.com/a/corrugated_iron_02",
+       "dimensions_mm": [
+        2700.000047683716,
+        2700.000047683716
+       ],
+       "authors": [
+        "Jenelle van Heerden",
+        "Sergej Majboroda"
+       ],
+       "categories": [
+        "man made",
+        "wall",
+        "metal"
+       ]
+      },
+      {
+       "slug": "corrugated_iron",
+       "name": "Corrugated Iron",
+       "score": 0.663,
+       "thumb": "sourcing/polyhaven/thumbs/corrugated_iron.png",
+       "url": "https://polyhaven.com/a/corrugated_iron",
+       "dimensions_mm": [
+        1120.0000047683716,
+        1120.0000047683716
+       ],
+       "authors": [
+        "Jenelle van Heerden",
+        "Dimitrios Savva"
+       ],
+       "categories": [
+        "man made",
+        "roofing",
+        "wall",
+        "metal"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SH-31",
+     "group": "Skies (HDRI)",
+     "replaces": "Procedural sky (fair)",
+     "usedBy": "All five",
+     "type": "hdris",
+     "fit": "strong",
+     "alternate_default": false,
+     "query": "partly cloudy sky",
+     "candidates": [
+      {
+       "slug": "kloofendal_38d_partly_cloudy_puresky",
+       "name": "Kloofendal 38d Partly Cloudy (Pure Sky)",
+       "score": 0.732,
+       "thumb": "sourcing/polyhaven/thumbs/kloofendal_38d_partly_cloudy_puresky.png",
+       "url": "https://polyhaven.com/a/kloofendal_38d_partly_cloudy_puresky",
+       "dimensions_mm": null,
+       "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+       ],
+       "categories": [
+        "outdoor",
+        "nature",
+        "partly cloudy",
+        "natural light",
+        "midday",
+        "high contrast",
+        "skies",
+        "pure skies"
+       ]
+      },
+      {
+       "slug": "kloofendal_48d_partly_cloudy_puresky",
+       "name": "Kloofendal 48d Partly Cloudy (Pure Sky)",
+       "score": 0.711,
+       "thumb": "sourcing/polyhaven/thumbs/kloofendal_48d_partly_cloudy_puresky.png",
+       "url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+       "dimensions_mm": null,
+       "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+       ],
+       "categories": [
+        "outdoor",
+        "skies",
+        "nature",
+        "midday",
+        "partly cloudy",
+        "high contrast",
+        "natural light",
+        "pure skies"
+       ]
+      },
+      {
+       "slug": "wasteland_clouds_puresky",
+       "name": "Wasteland Clouds (Pure Sky)",
+       "score": 0.699,
+       "thumb": "sourcing/polyhaven/thumbs/wasteland_clouds_puresky.png",
+       "url": "https://polyhaven.com/a/wasteland_clouds_puresky",
+       "dimensions_mm": null,
+       "authors": [
+        "Jarod Guest",
+        "Sergej Majboroda"
+       ],
+       "categories": [
+        "outdoor",
+        "skies",
+        "nature",
+        "sunrise-sunset",
+        "partly cloudy",
+        "medium contrast",
+        "natural light",
+        "pure skies"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SH-32",
+     "group": "Skies (HDRI)",
+     "replaces": "Procedural sky (overcast, drizzle, rain)",
+     "usedBy": "All five",
+     "type": "hdris",
+     "fit": "strong",
+     "alternate_default": false,
+     "query": "overcast sky",
+     "candidates": [
+      {
+       "slug": "overcast_soil_puresky",
+       "name": "Overcast Soil (Pure Sky)",
+       "score": 0.682,
+       "thumb": "sourcing/polyhaven/thumbs/overcast_soil_puresky.png",
+       "url": "https://polyhaven.com/a/overcast_soil_puresky",
+       "dimensions_mm": null,
+       "authors": [
+        "Jarod Guest",
+        "Sergej Majboroda"
+       ],
+       "categories": [
+        "outdoor",
+        "skies",
+        "natural light",
+        "nature",
+        "low contrast",
+        "overcast",
+        "morning-afternoon",
+        "pure skies"
+       ]
+      },
+      {
+       "slug": "kloofendal_overcast_puresky",
+       "name": "Kloofendal Overcast (Pure Sky)",
+       "score": 0.675,
+       "thumb": "sourcing/polyhaven/thumbs/kloofendal_overcast_puresky.png",
+       "url": "https://polyhaven.com/a/kloofendal_overcast_puresky",
+       "dimensions_mm": null,
+       "authors": [
+        "Greg Zaal"
+       ],
+       "categories": [
+        "outdoor",
+        "skies",
+        "nature",
+        "natural light",
+        "overcast",
+        "low contrast",
+        "morning-afternoon",
+        "pure skies"
+       ]
+      },
+      {
+       "slug": "kloppenheim_01_puresky",
+       "name": "Kloppenheim 01 (Pure Sky)",
+       "score": 0.655,
+       "thumb": "sourcing/polyhaven/thumbs/kloppenheim_01_puresky.png",
+       "url": "https://polyhaven.com/a/kloppenheim_01_puresky",
+       "dimensions_mm": null,
+       "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+       ],
+       "categories": [
+        "outdoor",
+        "skies",
+        "nature",
+        "sunrise-sunset",
+        "overcast",
+        "low contrast",
+        "natural light",
+        "pure skies"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SH-33",
+     "group": "Skies (HDRI)",
+     "replaces": "Procedural sky (mist)",
+     "usedBy": "WD, TN",
+     "type": "hdris",
+     "fit": "strong",
+     "alternate_default": false,
+     "query": "misty morning fog",
+     "candidates": [
+      {
+       "slug": "kloofendal_misty_morning",
+       "name": "Kloofendal Misty Morning",
+       "score": 0.733,
+       "thumb": "sourcing/polyhaven/thumbs/kloofendal_misty_morning.png",
+       "url": "https://polyhaven.com/a/kloofendal_misty_morning",
+       "dimensions_mm": null,
+       "authors": [
+        "Greg Zaal"
+       ],
+       "categories": [
+        "outdoor",
+        "skies",
+        "natural light",
+        "nature",
+        "overcast",
+        "low contrast",
+        "morning-afternoon",
+        "collection: verdant_trail"
+       ]
+      },
+      {
+       "slug": "misty_farm_road",
+       "name": "Misty Farm Road",
+       "score": 0.694,
+       "thumb": "sourcing/polyhaven/thumbs/misty_farm_road.png",
+       "url": "https://polyhaven.com/a/misty_farm_road",
+       "dimensions_mm": null,
+       "authors": [
+        "Alexander Scholten"
+       ],
+       "categories": [
+        "natural light",
+        "outdoor",
+        "nature",
+        "overcast",
+        "low contrast",
+        "morning-afternoon",
+        "skies"
+       ]
+      },
+      {
+       "slug": "misty_dawn",
+       "name": "Misty Dawn",
+       "score": 0.683,
+       "thumb": "sourcing/polyhaven/thumbs/misty_dawn.png",
+       "url": "https://polyhaven.com/a/misty_dawn",
+       "dimensions_mm": null,
+       "authors": [
+        "Greg Zaal"
+       ],
+       "categories": [
+        "outdoor",
+        "nature",
+        "sunrise-sunset",
+        "clear",
+        "low contrast",
+        "natural light"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SH-75",
+     "group": "Skies (HDRI)",
+     "replaces": "Procedural sky (clear)",
+     "usedBy": "JP, LN, WD, TN",
+     "type": "hdris",
+     "fit": "strong",
+     "alternate_default": false,
+     "query": "clear sky temperate",
+     "candidates": [
+      {
+       "slug": "pizzo_pernice_puresky",
+       "name": "Pizzo Pernice (Pure Sky)",
+       "score": 0.661,
+       "thumb": "sourcing/polyhaven/thumbs/pizzo_pernice_puresky.png",
+       "url": "https://polyhaven.com/a/pizzo_pernice_puresky",
+       "dimensions_mm": null,
+       "authors": [
+        "Andreas Mischok",
+        "Jarod Guest"
+       ],
+       "categories": [
+        "natural light",
+        "outdoor",
+        "nature",
+        "high contrast",
+        "skies",
+        "clear",
+        "midday",
+        "pure skies"
+       ]
+      },
+      {
+       "slug": "kloofendal_43d_clear_puresky",
+       "name": "Kloofendal 43d Clear (Pure Sky)",
+       "score": 0.656,
+       "thumb": "sourcing/polyhaven/thumbs/kloofendal_43d_clear_puresky.png",
+       "url": "https://polyhaven.com/a/kloofendal_43d_clear_puresky",
+       "dimensions_mm": null,
+       "authors": [
+        "Greg Zaal"
+       ],
+       "categories": [
+        "outdoor",
+        "natural light",
+        "nature",
+        "partly cloudy",
+        "clear",
+        "skies",
+        "high contrast",
+        "midday",
+        "pure skies"
+       ]
+      },
+      {
+       "slug": "syferfontein_1d_clear_puresky",
+       "name": "Syferfontein 1d Clear (Pure Sky)",
+       "score": 0.656,
+       "thumb": "sourcing/polyhaven/thumbs/syferfontein_1d_clear_puresky.png",
+       "url": "https://polyhaven.com/a/syferfontein_1d_clear_puresky",
+       "dimensions_mm": null,
+       "authors": [
+        "Greg Zaal",
+        "Jarod Guest"
+       ],
+       "categories": [
+        "outdoor",
+        "skies",
+        "nature",
+        "sunrise-sunset",
+        "clear",
+        "high contrast",
+        "natural light",
+        "pure skies"
+       ]
+      }
+     ]
+    }
+   ],
+   "approve_lines": [
+    "SH-10 = jolcham_oak_bark_01 @2k",
+    "SH-56 = painted_wooden_bench @2k",
+    "SH-55 = street_lamp_01 @2k",
+    "SH-11 = oak_wood_planks @2k",
+    "SH-54 = security_camera_01 @2k",
+    "SH-08 = forest_leaves_04 @2k",
+    "SH-09 = grass_path_3 @2k",
+    "SH-05 = square_tiles_03 @2k",
+    "SH-06 = asphalt_03 @2k",
+    "SH-07 = red_slate_roof_tiles_01 @2k",
+    "SH-04 = corrugated_iron_03 @2k",
+    "SH-31 = kloofendal_38d_partly_cloudy_puresky @2k",
+    "SH-32 = overcast_soil_puresky @2k",
+    "SH-33 = kloofendal_misty_morning @2k",
+    "SH-75 = pizzo_pernice_puresky @2k"
+   ]
+  }
+ ]
+}

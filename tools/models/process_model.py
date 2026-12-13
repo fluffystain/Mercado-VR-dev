@@ -123,9 +123,13 @@ def rescale_glb(src, dst, k):
         f.write(struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + (8 + len(binc) if binc else 0))); f.write(struct.pack('<II', len(js), 0x4E4F534A)); f.write(js)
         if binc: f.write(struct.pack('<II', len(binc), 0x004E4942)); f.write(binc)
 
-def validate(info, spec):
+def validate(info, spec, accept=None):
     C = []
-    def c(name, ok, detail, level='fail'): C.append({'check': name, 'result': 'pass' if ok else level, 'detail': detail})
+    accept = accept or {}
+    def c(name, ok, detail, level='fail'):
+        res = 'pass' if ok else level
+        if not ok and name in accept: res, detail = 'warn', detail + ' | ACCEPTED: ' + accept[name]
+        C.append({'check': name, 'result': res, 'detail': detail})
     c('glTF 2.0 binary', info['gltf_version'] == '2.0', f"version {info['gltf_version']}, generator {info['generator']}")
     c('no Draco compression', 'KHR_draco_mesh_compression' not in info['extensions'], 'Draco is decoded by our pipeline only in CI; export without it', 'warn')
     t = info['triangles']; L = spec['triangles']
@@ -186,7 +190,7 @@ def _gltf_transform(npx, src, out_stem, spec, recenter):
     tris = analyse(tmp)['triangles']; L = spec['triangles']
     for name, target in (('', L['lod0_target']), ('_lod1', L['lod1_target']), ('_lod2', L['lod2_target'])):
         out = out_stem + name + '.glb'; ratio = min(1.0, target / max(1, tris))
-        if ratio < 0.999: run('simplify', tmp, out, '--ratio', f'{ratio:.4f}', '--error', '0.002')
+        if ratio < 0.999: run('simplify', tmp, out, '--ratio', f'{ratio:.5f}', '--error', '0.01' if name == '' else '0.03')
         else: shutil.copy(tmp, out)
         run('meshopt', out, out); outs.append(out)
     os.remove(tmp)
@@ -196,7 +200,15 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('recipe'); ap.add_argument('--no-optimise', action='store_true'); a = ap.parse_args()
     r = json.load(open(a.recipe)); src = os.path.join(ROOT, r['source']); spec = json.load(open(os.path.join(ROOT, r['spec'])))
     man = {e['id']: e for e in json.load(open(os.path.join(ROOT, 'public/assets/manifest.json')))['assets']}
-    info = analyse(src); checks = validate(info, spec)
+    info = analyse(src); checks = validate(info, spec, r.get('accept'))
+    try:   # geometry defects (numpy): holes, fragments, degenerate and non-manifold triangles
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import inspect_mesh as im
+        g = im.inspect(src, scale_for(info, spec)); info['geometry'] = {k: v for k, v in g.items() if k != 'radial_section'}; info['radial_section'] = g['radial_section']
+        checks.append({'check': 'closed surface (no holes)', 'result': 'pass' if g['open_edges'] == 0 else 'warn', 'detail': f"{g['open_edges']} open edges in {len(g['holes'])} holes"})
+        checks.append({'check': 'no floating fragments', 'result': 'pass' if g['small_parts_triangles'] <= 0.005 * g['triangles'] else 'warn', 'detail': f"{g['parts']} part(s); {g['small_parts_triangles']:,} triangles outside the main part"})
+        checks.append({'check': 'no degenerate or non-manifold triangles', 'result': 'pass' if g['degenerate_triangles'] + g['non_manifold_edges'] <= 0.001 * g['triangles'] else 'warn', 'detail': f"{g['degenerate_triangles']} degenerate triangles, {g['non_manifold_edges']} non-manifold edges"})
+    except ImportError as e:
+        checks.append({'check': 'geometry inspection', 'result': 'warn', 'detail': f'skipped ({e})'})
     verdict = 'Failed' if any(x['result'] == 'fail' for x in checks) else 'Passed with warnings' if any(x['result'] == 'warn' for x in checks) else 'Passed'
     out_stem = os.path.join(ROOT, 'public/assets', os.path.splitext(man[r['id']]['file'])[0])
     k = scale_for(info, spec); work = src
@@ -205,6 +217,11 @@ def main():
     outs, how = ([], 'not run') if (a.no_optimise or verdict == 'Failed') else optimise(work, out_stem, spec, recenter=True)
     if work != src and os.path.exists(work): os.remove(work)
     lods = [dict(file=os.path.relpath(o, ROOT), **{k: v for k, v in analyse(o).items() if k in ('triangles', 'bytes', 'size')}) for o in outs if o.endswith('.glb')]
+    T = spec['triangles']
+    for o, mx in zip(lods, (T['lod0_max'], T['lod1_max'], T['lod2_max'])):
+        if 'LODs run in CI' in how: break
+        ok = o['triangles'] <= mx; checks.append({'check': f"{os.path.basename(o['file'])} within budget", 'result': 'pass' if ok else 'fail', 'detail': f"{o['triangles']:,} triangles (max {mx:,})"})
+        if not ok: verdict = 'Failed'
     rep = {'id': r['id'], 'validation': verdict, 'source': info, 'checks': checks, 'optimisation': how, 'outputs': lods, 'licence': r.get('licence')}
     rd = os.path.join(os.path.dirname(src), 'review'); os.makedirs(rd, exist_ok=True)
     json.dump(rep, open(os.path.join(rd, os.path.splitext(os.path.basename(src))[0] + '_model_report.json'), 'w'), indent=1)

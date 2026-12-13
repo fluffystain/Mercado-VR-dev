@@ -45,6 +45,63 @@
    "rain",
    "clear",
    "mist"
+  ],
+  "cameras": [
+   {
+    "name": "start",
+    "pos": [
+     5,
+     1.62,
+     -24
+    ],
+    "yaw": -1.069,
+    "pitch": 0.0,
+    "note": "Where a run starts, towards the nearest stall"
+   },
+   {
+    "name": "stall-sourdough",
+    "pos": [
+     45.2,
+     1.62,
+     -48.0
+    ],
+    "yaw": 2.887,
+    "pitch": -0.06,
+    "note": "sourdough market and vendor"
+   },
+   {
+    "name": "stall-coffee_res",
+    "pos": [
+     -41.05,
+     1.62,
+     -40.9
+    ],
+    "yaw": -1.821,
+    "pitch": -0.06,
+    "note": "coffee_res shop and vendor"
+   },
+   {
+    "name": "exit",
+    "pos": [
+     45.38,
+     1.62,
+     -91.53
+    ],
+    "yaw": -0.539,
+    "pitch": 0.0,
+    "note": "Towards the exit"
+   },
+   {
+    "name": "seats",
+    "pos": [
+     38.05,
+     1.62,
+     -87.96
+    ],
+    "yaw": -0.359,
+    "pitch": -0.08,
+    "note": "Benches (shade and people detail)"
+   }
   ]
  },
  "uses": {

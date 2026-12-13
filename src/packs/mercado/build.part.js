@@ -62,12 +62,29 @@ put(B(1.1,.34,.03),plateMat('CALLEJÓN DEL SOL'),null,21.96,3.2,-2.9,0,-Math.PI/
  put(C(3.2,3.2,2,16),M.plaster,null,0,11,-36,0,0,0,1,1,1,Y);put(G.hemi,M.tile,null,0,12,-36,0,0,0,3.2,3,3.2);put(C(.5,.6,1.2,8),M.plaster,null,0,15.4,-36,0,0,0,1,1,1,W);
  for(let k=0;k<3;k++)wbox(P,M.stone,-3.2+k*.25,3.2-k*.25,0,.16+k*.16,.2,1.45-k*.4,'#d8cfbe');
  obs(-3.3,3.3,-24,-22.5);__VS.hero=null;}
+/* MX-08 water fit: with a fountain model, the procedural water, falling sheet, ripple rings and spray move to the
+   model's real bowls (pack.json uses.models.fountain.water); the original look puts them back exactly. */
+globalThis.__ftn={r0:1.0,rk:.45,y0:1.66,yk:1.45,ring:1.12};
+function __fountainFit(o){const fw=__ASSETS.hasModelSlots()&&__ASSETS.model('fountain')&&(__ASSETS.slotOptions('fountain')||{}).water;if(!fw)return;
+ const keep=m=>({p:m.position.clone(),s:m.scale.clone()}),orig={basin:keep(o.basin),bowl:keep(o.bowl),sheet:keep(o.sheet)},o0={...globalThis.__ftn};
+ const extra=[];
+ if(fw.upper){const d=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.02,24),M.water);d.scale.set(fw.upper.r,1,fw.upper.r);d.position.y=fw.upper.y;scene.add(d);extra.push(d);}
+ if(fw.upperSheet){const u=fw.upperSheet,h=u.top-u.bottom,s=new THREE.Mesh(new THREE.CylinderGeometry(u.rTop,u.rBottom,h,20,1,true),o.sheetMat);s.position.y=(u.top+u.bottom)/2;scene.add(s);extra.push(s);}
+ const fit=r=>{const set=(m,k)=>{m.position.copy(k.p);m.scale.copy(k.s);};
+  set(o.basin,orig.basin);set(o.bowl,orig.bowl);set(o.sheet,orig.sheet);Object.assign(globalThis.__ftn,o0);extra.forEach(m=>m.visible=r);
+  if(!r)return;
+  o.basin.position.y=fw.basin.y;o.basin.scale.set(fw.basin.r/2.2,1,fw.basin.r/2.2);
+  o.bowl.position.y=fw.bowl.y;o.bowl.scale.set(fw.bowl.r/.98,1,fw.bowl.r/.98);
+  const sh=fw.sheet,k=(sh.rTop/1.02+sh.rBottom/1.12)/2;o.sheet.position.y=(sh.top+sh.bottom)/2;o.sheet.scale.set(k,(sh.top-sh.bottom)/1.22,k);
+  Object.assign(globalThis.__ftn,{r0:fw.spray.r,rk:fw.spray.spread||.35,y0:fw.spray.y,yk:(fw.spray.y-fw.basin.y)/.81,ring:fw.ring});};
+ (globalThis.__modelFits=globalThis.__modelFits||[]).push(fit);fit(true);}
 __slotBlock('fountain',()=>{   // MX-08: a fountain model replaces the stone; water, collision and spray stay as they are
 for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8;put(B(1.95,.55,.34),M.stone,null,Math.sin(a)*2.31,.275,Math.cos(a)*2.31,0,a,0,1,1,1,'#e3dccb');put(B(2.0,.08,.46),M.stone,null,Math.sin(a)*2.33,.59,Math.cos(a)*2.33,0,a,0,1,1,1,'#d8cfbc');}
-const waterMesh=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,.04,8),M.water);waterMesh.position.y=.42;waterMesh.rotation.y=Math.PI/8;waterMesh.receiveShadow=true;scene.add(waterMesh);
 put(G.ped,M.stone,null,0,0,0,0,0,0,1.1,1.3,1.1,'#e3dccb');put(G.bowl,M.stone,null,0,1.62,0,0,0,0,1.05,1.1,1.05,'#e3dccb');put(G.ped,M.stone,null,0,1.75,0,0,0,0,.45,.5,.45,'#e3dccb');put(G.bowl,M.stone,null,0,2.42,0,0,0,0,.5,.7,.5,'#e3dccb');put(G.sph,M.stone,null,0,2.62,0,0,0,0,.12,.16,.12,'#e3dccb');},{x:0,z:0});
+const waterMesh=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,.04,8),M.water);waterMesh.position.y=.42;waterMesh.rotation.y=Math.PI/8;waterMesh.receiveShadow=true;scene.add(waterMesh);
 {const wm=new THREE.MeshStandardMaterial({color:0xcfe8f0,roughness:.1,transparent:true,opacity:.35,depthWrite:false});const sheet=new THREE.Mesh(new THREE.CylinderGeometry(1.02,1.12,1.22,24,1,true),wm);sheet.position.y=1.06;scene.add(sheet);M.sheet=wm;
- const disk=new THREE.Mesh(new THREE.CylinderGeometry(.98,.98,.02,24),M.water);disk.position.y=1.9;scene.add(disk);}
+ const disk=new THREE.Mesh(new THREE.CylinderGeometry(.98,.98,.02,24),M.water);disk.position.y=1.9;scene.add(disk);
+ __fountainFit({basin:waterMesh,bowl:disk,sheet,sheetMat:wm});}
 obs(-2.6,2.6,-2.6,2.6);
  for(const[x,z]of[[5,0],[-5,0],[0,5],[0,-5]])bench(x,z,Math.atan2(-x,-z));
 for(const[x,z]of[[-4.6,-11.5],[4.6,-11.5],[-4.6,11.5],[4.6,11.5]]){

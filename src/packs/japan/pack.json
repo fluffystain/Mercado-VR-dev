@@ -43,6 +43,52 @@
    "fair",
    "overcast",
    "rain"
+  ],
+  "cameras": [
+   {
+    "name": "start",
+    "pos": [
+     0,
+     1.62,
+     28
+    ],
+    "yaw": -0.464,
+    "pitch": 0.0,
+    "note": "Where a run starts, towards the nearest stall"
+   },
+   {
+    "name": "stall-flowers",
+    "pos": [
+     -0.6,
+     1.62,
+     22.8
+    ],
+    "yaw": -1.821,
+    "pitch": -0.06,
+    "note": "flowers shop and vendor"
+   },
+   {
+    "name": "stall-coffeecan",
+    "pos": [
+     -1.3,
+     1.62,
+     23.2
+    ],
+    "yaw": 1.259,
+    "pitch": -0.06,
+    "note": "coffeecan machine and vendor"
+   },
+   {
+    "name": "exit",
+    "pos": [
+     27.28,
+     1.62,
+     5.7
+    ],
+    "yaw": -0.885,
+    "pitch": 0.0,
+    "note": "Towards the exit"
+   }
   ]
  },
  "uses": {

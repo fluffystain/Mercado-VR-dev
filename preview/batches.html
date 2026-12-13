@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poly Haven approval batches · El Mercado (dev)</title>
+<style>
+:root{--bg:#121318;--card:#1c1e25;--ink:#eceae4;--dim:#9a9aa3;--acc:#ffc93c;--ok:#7bd88f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,sans-serif}
+header{padding:18px 16px 8px;max-width:1100px;margin:auto}h1{margin:0 0 4px;font-size:22px}header p{margin:4px 0;color:var(--dim)}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:8px 16px;max-width:1100px;margin:auto;position:sticky;top:0;background:var(--bg);z-index:2}
+nav a{color:var(--ink);background:var(--card);padding:7px 11px;border-radius:999px;text-decoration:none;font-size:13px}
+section{max-width:1100px;margin:14px auto;padding:0 16px}h2{font-size:18px;margin:18px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.item{background:var(--card);border-radius:12px;padding:10px;margin:8px 0}.head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.id{font-weight:700}.grp{color:var(--acc);font-size:12px;text-transform:uppercase;letter-spacing:.6px}.rep{color:var(--dim);font-size:13px}
+.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+label.c{display:block;border:2px solid transparent;border-radius:10px;overflow:hidden;background:#111;cursor:pointer}
+label.c img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#222}label.c span{display:block;padding:5px 7px;font-size:12px}
+label.c:has(input:checked){border-color:var(--acc)}label.c input{position:absolute;opacity:0}
+.skip{font-size:13px;color:var(--dim)}button{background:var(--acc);color:#111;border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px}
+button.sec{background:#2a2e36;color:var(--ink)}.fit-strong{color:var(--ok)}.note{font-size:12px;color:var(--dim)}
+</style></head><body>
+<header><h1>Poly Haven approval batches</h1>
+<p>One batch per location. The strongest candidate is pre-selected; tap another to switch, or tick "skip". <b>Approve batch</b> opens one GitHub issue that the approval workflow processes (download at locked checksums, process, wire into the game, redeploy). CC0: no attribution needed.</p>
+<p class="note">Textures in a batch can also be compared in 3D on the <a href="index.html" style="color:var(--acc)">asset preview</a> (Poly Haven tab). Models (trees, benches, lamps) are added as processed assets and wait for their game slot; tree models are dense and go through the model pipeline's LODs.</p></header>
+<nav id="nav"></nav><main id="main"><p style="padding:16px">Loading…</p></main>
+<script>
+const REPO='https://github.com/fluffystain/Mercado-VR-dev',ROOT=new URL('../',location.href);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+(async()=>{
+ const B=await (await fetch(new URL('sourcing/polyhaven/batches.json',ROOT))).json();
+ document.getElementById('nav').innerHTML=B.batches.map((b,i)=>`<a href="#b${i}">${esc(b.title)} (${b.items.length})</a>`).join('');
+ document.getElementById('main').innerHTML=B.batches.map((b,bi)=>`<section id="b${bi}"><h2>${esc(b.title)} <span><button class="sec" data-copy="${bi}">Copy lines</button> <button data-approve="${bi}">Approve batch</button></span></h2>`+
+  b.items.map((x,xi)=>`<div class="item"><div class="head"><div><span class="id">${esc(x.id)}</span> · <span class="grp">${esc(x.group)}</span><div class="rep">${esc(x.replaces)} · used by ${esc(x.usedBy)} · ${esc(x.type)} · fit <span class="fit-${esc(x.fit)}">${esc(x.fit)}</span></div></div>
+   <label class="skip"><input type="checkbox" data-skip="${bi}:${xi}"> skip</label></div>
+   <div class="cands">${x.candidates.map((c,ci)=>`<label class="c"><input type="radio" name="r${bi}_${xi}" value="${esc(c.slug)}" ${ci?'':'checked'}><img loading="lazy" src="${new URL(c.thumb,ROOT)}" alt="${esc(c.name)}"><span>${esc(c.name)} · ${(+c.score).toFixed(2)} · <a href="${esc(c.url)}" target="_blank" rel="noopener" style="color:var(--acc)">page</a></span></label>`).join('')}</div></div>`).join('')+`</section>`).join('');
+ const lines=bi=>B.batches[bi].items.map((x,xi)=>{if(document.querySelector(`[data-skip="${bi}:${xi}"]`).checked)return null;const r=document.querySelector(`input[name="r${bi}_${xi}"]:checked`);return r?`- ${x.id} = ${r.value} @2k`:null;}).filter(Boolean);
+ document.addEventListener('click',async e=>{const a=e.target.dataset.approve,c=e.target.dataset.copy;
+  if(c!=null){const t=lines(+c).join('\n');try{await navigator.clipboard.writeText(t);e.target.textContent='Copied';}catch(_){prompt('Approval lines:',t);}}
+  if(a!=null){const b=B.batches[+a],L=lines(+a);if(!L.length)return;
+   const body=L.join('\n')+`\n\nBatch: ${b.title} (${L.length} assets) from preview/batches.html. Poly Haven, CC0.\nSubmitting this issue runs the Poly Haven approval workflow: download at locked checksums, process, wire into the game where a slot exists, redeploy.`;
+   window.open(`${REPO}/issues/new?title=${encodeURIComponent('[Poly Haven] Approve batch: '+b.title)}&body=${encodeURIComponent(body)}`,'_blank','noopener');}});
+})().catch(e=>{document.getElementById('main').textContent='Could not load batches.json: '+e;});
+</script></body></html>
