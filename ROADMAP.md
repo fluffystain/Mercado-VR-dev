@@ -2,8 +2,7 @@
 
 Phase rule: finish the Mexican marketplace pilot before upgrading other environments.
 
-1. **Mexican pilot: close the fountain MX-08.** User picks hybrid / meshy / procedural after viewing the
-   `visual-review` sheets and previews on iPhone/Quest 3; then set default, remove losing variants only if asked.
+1. **Mexican pilot next visible win** (fountain MX-08 closed: Meshy-only default). Candidate: stall body MX-24 / produce MX-11.
 2. Mexican pilot visible wins, in order: stall body MX-24 and produce display MX-11 (briefs in
    docs/briefs/BATCH-03-models.md; user generates in Meshy/ChatGPT), church portal MX-07a, approve Poly Haven
    Mexican batch (preview/batches.html), tune sunny lighting/skin tones/wet cobbles on real devices.

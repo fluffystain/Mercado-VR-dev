@@ -225,7 +225,7 @@
     "id": "MX-08",
     "lod1": 14,
     "lod2": 32,
-    "default": "hybrid",
+    "default": "meshy",
     "notes": "MX-08 under review: ?fountain=hybrid (default) | meshy | procedural. Hybrid = the Meshy carved column, bowls and finial (trimmed out of its compact basin) in a procedural moulded octagonal basin at the original 5.12 m footprint and water level. Meshy = the whole model at 2.8 m on a cantera plinth. Water levels measured with tools/models/inspect_mesh.py.",
     "variants": {
      "hybrid": {
