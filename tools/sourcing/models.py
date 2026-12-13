@@ -40,7 +40,11 @@ NOUNS = {'SH-BIRD-PIGEON': ('pigeon', 'dove'), 'SH-BIRD-SMALL': ('sparrow', 'rob
          'SH-57': ('post box', 'postbox', 'mailbox', 'phone box', 'telephone box', 'phone booth', 'bin', 'trash can', 'litter', 'bollard'),
          'NPC-ADULT': ('man', 'woman', 'person', 'people', 'human', 'character', 'male', 'female')}
 STYLE_OUT = ('low poly', 'lowpoly', 'low-poly', 'stylized', 'stylised', 'cartoon', 'toon', 'chibi', 'anime', 'pack', 'kit', 'city', 'voxel', 'pixel')
-REFUSE_WORDS = ('gun', 'rifle', 'weapon', 'zombie', 'monster', 'horror', 'sci-fi', 'robot', 'soldier', 'fighter', 'download ', ' for pc')
+REFUSE_WORDS = ('gun', 'rifle', 'weapon', 'zombie', 'monster', 'horror', 'sci-fi', 'robot', 'soldier', 'fighter', 'download ', ' for pc',
+                # third-party characters and franchises (fan uploads are not the uploader's to license), and anything suggestive
+                'spider-man', 'spiderman', 'marvel', 'disney', 'pokemon', 'pixar', 'star wars', 'batman', 'superman', 'naruto', 'fortnite',
+                'minecraft', 'mario', 'sonic', 'girlfriend', 'sexy', 'nsfw', 'bikini', 'lingerie', 'nude', 'android phone', 'smartphone', 'christmas')
+BRANDS = ('suzuki', 'volkswagen', 'vw ', 'maruti', 'toyota', 'ford', 'bmw', 'audi', 'mercedes', 'honda', 'nissan', 'fiat', 'renault', 'peugeot', 'tesla', 'chevrolet')
 import re as _re
 def relevant(slot, c):
     text = ' '.join([c.get('name') or ''] + (c.get('tags') or [])).lower()
@@ -123,6 +127,8 @@ def cmd_search(a):
         for d in sup['direct']:   # registered direct-download models for this slot
             if d.get('slot') == slot: found.append({**d, 'query': 'registered'})
         found = [c for c in found if c['supplier'] != 'sketchfab' or relevant(slot, c)]
+        for c in found:   # real brands: the model may carry badges and trade dress -> flagged, prefer unbadged models
+            if any(b in (c.get('name') or '').lower() + ' ' for b in BRANDS): c['policy'] += ' | trademark: real brand (remove badges or prefer a generic model)'
         for c in found: c['score'] = score(c, budget) + (0.5 if c['supplier'] != 'sketchfab' else 0)
         found.sort(key=lambda c: -c['score'])
         cands['slots'][slot] = {'group': group, 'budget_tris': budget, 'queries': queries, 'searched_at': now(),
