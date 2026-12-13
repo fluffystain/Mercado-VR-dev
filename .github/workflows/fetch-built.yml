@@ -1,0 +1,23 @@
+# Development helper, run by hand: copies chosen files from a finished Pages build (its site artifact) to the
+# built-files branch, so they can be inspected where the Actions artifact store is not reachable.
+name: Fetch built files
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: { description: 'Pages run id', required: true }
+      paths: { description: 'Paths inside the site, space-separated', default: 'public/assets/packs/mercado/hdri' }
+permissions: { contents: write, actions: read }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: github-pages, path: /tmp/a, run-id: '${{ inputs.run_id }}', github-token: '${{ github.token }}' }
+      - name: Push to built-files
+        env: { PATHS: '${{ inputs.paths }}' }
+        run: |
+          mkdir -p /tmp/x /tmp/out && tar -xf /tmp/a/artifact.tar -C /tmp/x
+          for p in $PATHS; do case "$p" in *..*) exit 1;; esac; mkdir -p "/tmp/out/$(dirname "$p")"; cp -r "/tmp/x/$p" "/tmp/out/$p"; done
+          cd /tmp/out && git init -q && git checkout -q -b built-files && git add -A
+          git -c user.name='mercado-dev[bot]' -c user.email='mercado-dev@users.noreply.github.com' commit -qm "Built files from run ${{ inputs.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" built-files
