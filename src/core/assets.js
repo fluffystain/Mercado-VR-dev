@@ -116,13 +116,18 @@ export class AssetManager {
   }
   async _loadAlbedos(h, keys) {
     await Promise.all(keys.filter(k => !h.albedo.has(k)).map(async k => {
-      const t = await this.loadTexture(this._albedoURL(h.ids[k]), true);
+      const url = this._albedoURL(h.ids[k]); if (!url) return;
+      const own = (h.spec.palette.find(v => v.key === k) || {}).ownMaps;
+      const [t, n, o] = await Promise.all([this.loadTexture(url, true),
+        own ? this.loadTexture(url.replace('_albedo_' + k, '_normal_' + k), false) : null,
+        own ? this.loadTexture(url.replace('_albedo_' + k, '_orm_' + k), false) : null]);
       if (t) { t.userData.assetId = h.ids[k]; h.albedo.set(k, t); }
+      if (n || o) h.maps.set(k, { normalMap: n || h.normalMap, orm: o || h.orm });   // a delivered variant with its own surface
     }));
   }
   async _hybridAttach(slot, spec) {
     const f = this.files(this.entry(spec.id) || { file: '' });
-    const h = { slot, spec, ids: this._albedoIds(spec), albedo: new Map(), resolver: makeResolver(spec), mats: [], heroMats: {}, base: null, proc: null };
+    const h = { slot, spec, ids: this._albedoIds(spec), albedo: new Map(), maps: new Map(), resolver: makeResolver(spec), mats: [], heroMats: {}, base: null, proc: null };
     h.mode = this._initialLook(spec);
     const [normalMap, orm] = await Promise.all([f.normal ? this.loadTexture(f.normal, false) : null, f.orm ? this.loadTexture(f.orm, false) : null]);
     h.normalMap = normalMap; h.orm = orm;
@@ -164,7 +169,8 @@ export class AssetManager {
     const rep = h.spec.repeat ? { repeat: h.spec.repeat } : {};
     const put = (m, key, bakeable) => {
       if (key === null) { restore(m, h.proc); if (bakeable) m.userData.hybridUniforms.hBake.value = 0; m.userData.hybridShows = 'procedural'; return; }
-      applySet(m, { map: h.albedo.get(key) || null, normalMap: h.normalMap, orm: h.orm }, rep);
+      const mp = h.maps.get(key) || h;   // own normal/ORM for delivered variants, else the shared base maps
+      applySet(m, { map: h.albedo.get(key) || null, normalMap: mp.normalMap, orm: mp.orm }, rep);
       if (bakeable) m.userData.hybridUniforms.hBake.value = key === 'neutral' ? 0 : 1;
       m.userData.hybridShows = key;
     };
@@ -190,7 +196,9 @@ export class AssetManager {
       materials: [h.base, ...h.mats, ...Object.values(h.heroMats)].filter(Boolean).map(m => {
         const id = m.map && m.map.userData && m.map.userData.assetId, u = m.userData.hybridUniforms;
         const bake = m !== h.base && u && u.hBake ? u.hBake.value : null;   // the base (tinted) material has no bake switch
-        return { name: m === h.base ? h.slot : m.name, shows: m.userData.hybridShows, bake: typeof bake === 'number' ? bake : null, map: typeof id === 'string' ? id : null };
+        const nu = m.normalMap && m.normalMap.userData && m.normalMap.userData.url;
+        return { name: m === h.base ? h.slot : m.name, shows: m.userData.hybridShows, bake: typeof bake === 'number' ? bake : null, map: typeof id === 'string' ? id : null,
+          normal: typeof nu === 'string' ? nu.split('/').pop() : null };
       }) }));
   }
   _lookControls() {
@@ -264,6 +272,7 @@ export class AssetManager {
       else if (/\.hdr$/i.test(url)) { const { RGBELoader } = await import(addonURL('loaders/RGBELoader.js')); tex = await new RGBELoader().loadAsync(url); tex.mapping = THREE.EquirectangularReflectionMapping; return tex; }
       else tex = await new THREE.TextureLoader().loadAsync(url);
       tex.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+      tex.userData.url = url;
       tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
       if (this.renderer) tex.anisotropy = Math.min(8, this.renderer.capabilities.getMaxAnisotropy());
       return tex;
@@ -308,7 +317,7 @@ export class AssetManager {
     const seen = new Set();
     const free = t => { if (t && !seen.has(t)) { seen.add(t); t.dispose(); } };
     for (const { set } of this.materialSets.values()) { free(set.map); free(set.normalMap); free(set.orm); }
-    for (const h of this.hybrids.values()) { h.albedo.forEach(free); free(h.normalMap); free(h.orm); h.mats.forEach(m => m.dispose()); }
+    for (const h of this.hybrids.values()) { h.albedo.forEach(free); h.maps.forEach(x => { free(x.normalMap); free(x.orm); }); free(h.normalMap); free(h.orm); h.mats.forEach(m => m.dispose()); }
     this.hybrids.clear(); this.hyb.clear();
     for (const s of this.models.values()) s.traverse(m => { if (m.isMesh) { m.geometry.dispose(); [].concat(m.material).forEach(mt => { for (const k in mt) if (mt[k] && mt[k].isTexture) free(mt[k]); mt.dispose(); }); } });
     this.materialSets.clear(); this.models.clear();

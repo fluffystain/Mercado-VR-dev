@@ -1,0 +1,64 @@
+{
+ "id": "MX-02",
+ "source": "art-src/packs/mercado/textures/mx_plaster_limewash_ochre_source_v1.png",
+ "material_preset": "plaster",
+ "checks": [
+  {
+   "check": "square/aspect matches manifest",
+   "result": "pass",
+   "detail": "1254x1254 vs 2048x2048"
+  },
+  {
+   "check": "power of two",
+   "result": "warn",
+   "detail": "1254x1254"
+  },
+  {
+   "check": "resolution",
+   "result": "warn",
+   "detail": "source 1254x1254, target 2048x2048 (upscaled x1.63: detail will be soft)"
+  },
+  {
+   "check": "alpha matches manifest",
+   "result": "pass",
+   "detail": "source alpha False, manifest \"No\""
+  },
+  {
+   "check": "seamless tiling",
+   "result": "pass",
+   "detail": "edge/interior difference L|R 1.39, T|B 1.38 (1.0 = perfect, < 1.6 passes)"
+  },
+  {
+   "check": "even lighting (no baked gradient)",
+   "result": "pass",
+   "detail": "low-frequency brightness range 3.5%"
+  },
+  {
+   "check": "no clipped highlights or crushed shadows",
+   "result": "pass",
+   "detail": "clipped 0.00%, crushed 0.00%"
+  }
+ ],
+ "outputs": [
+  "public/assets/packs/mercado/textures/mx_plaster_limewash_albedo_ochre.png",
+  "public/assets/packs/mercado/textures/mx_plaster_limewash_normal_ochre.png",
+  "public/assets/packs/mercado/textures/mx_plaster_limewash_orm_ochre.png"
+ ],
+ "stats": {
+  "mean_hsv_0_255": [
+   18.2,
+   223.8,
+   241.9
+  ],
+  "mean_luminance": 168.9,
+  "normal_tilt_deg": {
+   "mean": 8.2,
+   "p95": 20.3
+  }
+ },
+ "steps": [
+  "upscaled x1.63 with Lanczos + unsharp mask"
+ ],
+ "contact_sheet": "art-src/packs/mercado/textures/review/mx_plaster_limewash_ochre_contact_sheet.jpg",
+ "validation": "Passed with warnings"
+}

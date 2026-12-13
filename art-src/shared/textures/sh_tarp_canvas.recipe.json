@@ -1,0 +1,10 @@
+{
+ "id": "SH-03",
+ "source": "art-src/shared/textures/sh_tarp_canvas_source_v1.png",
+ "material": "fabric",
+ "neutralise": {
+  "chroma": 0.12,
+  "lightness": 86
+ },
+ "notes": "v1 from ChatGPT (brief batch 1, item 5). Delivered as beige cotton canvas (31% saturation); neutralised by the pipeline so the game can tint each stall. The source is unchanged."
+}

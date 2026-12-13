@@ -1,0 +1,65 @@
+{
+ "id": "MX-03",
+ "source": "art-src/packs/mercado/textures/mx_cantera_stone_source_v1r1.png",
+ "material_preset": "stone",
+ "checks": [
+  {
+   "check": "square/aspect matches manifest",
+   "result": "pass",
+   "detail": "1254x1254 vs 2048x2048"
+  },
+  {
+   "check": "power of two",
+   "result": "warn",
+   "detail": "1254x1254"
+  },
+  {
+   "check": "resolution",
+   "result": "warn",
+   "detail": "source 1254x1254, target 2048x2048 (upscaled x1.63: detail will be soft)"
+  },
+  {
+   "check": "alpha matches manifest",
+   "result": "pass",
+   "detail": "source alpha False, manifest \"No\""
+  },
+  {
+   "check": "seamless tiling",
+   "result": "pass",
+   "detail": "edge/interior difference L|R 1.29, T|B 0.63 (1.0 = perfect, < 1.6 passes)"
+  },
+  {
+   "check": "even lighting (no baked gradient)",
+   "result": "pass",
+   "detail": "low-frequency brightness range 5.3%"
+  },
+  {
+   "check": "no clipped highlights or crushed shadows",
+   "result": "pass",
+   "detail": "clipped 0.00%, crushed 0.00%"
+  }
+ ],
+ "outputs": [
+  "public/assets/packs/mercado/textures/mx_cantera_stone_albedo.png",
+  "public/assets/packs/mercado/textures/mx_cantera_stone_normal.png",
+  "public/assets/packs/mercado/textures/mx_cantera_stone_orm.png"
+ ],
+ "stats": {
+  "mean_hsv_0_255": [
+   26.5,
+   62.3,
+   148.7
+  ],
+  "mean_luminance": 141.9,
+  "normal_tilt_deg": {
+   "mean": 7.1,
+   "p95": 33.6
+  }
+ },
+ "steps": [
+  "upscaled x1.63 with Lanczos + unsharp mask",
+  "height from the stone/joint layout (bright joints, 8.6% of the area)"
+ ],
+ "contact_sheet": "art-src/packs/mercado/textures/review/mx_cantera_stone_contact_sheet.jpg",
+ "validation": "Passed with warnings"
+}

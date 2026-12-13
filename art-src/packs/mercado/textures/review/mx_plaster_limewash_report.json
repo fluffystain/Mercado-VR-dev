@@ -50,7 +50,11 @@
    120.0,
    236.4
   ],
-  "mean_luminance": 166.6
+  "mean_luminance": 166.6,
+  "normal_tilt_deg": {
+   "mean": 11.2,
+   "p95": 24.9
+  }
  },
  "steps": [
   "upscaled x1.63 with Lanczos + unsharp mask"

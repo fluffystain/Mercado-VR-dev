@@ -1,0 +1,65 @@
+{
+ "id": "SH-03",
+ "source": "art-src/shared/textures/sh_tarp_canvas_source_v1.png",
+ "material_preset": "fabric",
+ "checks": [
+  {
+   "check": "square/aspect matches manifest",
+   "result": "pass",
+   "detail": "1254x1254 vs 1024x1024"
+  },
+  {
+   "check": "power of two",
+   "result": "warn",
+   "detail": "1254x1254"
+  },
+  {
+   "check": "resolution",
+   "result": "pass",
+   "detail": "source 1254x1254, target 1024x1024"
+  },
+  {
+   "check": "alpha matches manifest",
+   "result": "pass",
+   "detail": "source alpha False, manifest \"No\""
+  },
+  {
+   "check": "seamless tiling (source failed, repaired by the pipeline)",
+   "result": "warn",
+   "detail": "edge/interior difference L|R 1.67, T|B 1.15 (1.0 = perfect, < 1.6 passes); after repair L|R 0.97, T|B 1.04"
+  },
+  {
+   "check": "even lighting (no baked gradient)",
+   "result": "pass",
+   "detail": "low-frequency brightness range 3.4%"
+  },
+  {
+   "check": "no clipped highlights or crushed shadows",
+   "result": "pass",
+   "detail": "clipped 0.00%, crushed 0.00%"
+  }
+ ],
+ "outputs": [
+  "public/assets/shared/textures/sh_tarp_canvas_albedo.png",
+  "public/assets/shared/textures/sh_tarp_canvas_normal.png",
+  "public/assets/shared/textures/sh_tarp_canvas_orm.png"
+ ],
+ "stats": {
+  "mean_hsv_0_255": [
+   16.9,
+   79.1,
+   214.4
+  ],
+  "mean_luminance": 190.2,
+  "normal_tilt_deg": {
+   "mean": 13.4,
+   "p95": 24.6
+  }
+ },
+ "steps": [
+  "seams repaired (offset blend)",
+  "neutralised for tinting (colour cast a*5 b*22 removed, variation x0.12)"
+ ],
+ "contact_sheet": "art-src/shared/textures/review/sh_tarp_canvas_contact_sheet.jpg",
+ "validation": "Passed with warnings"
+}

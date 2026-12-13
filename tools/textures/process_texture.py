@@ -33,6 +33,59 @@ def wrap_blur(img, sigma):
     pad = np.pad(img, ((k, k), (k, k)) + ((0, 0),) * (img.ndim - 2), mode='wrap')
     return cv2.GaussianBlur(pad, (0, 0), sigma)[k:-k, k:-k]
 
+def wrap_op(img, fn, pad=96):
+    """Run an image operation with wrap-around padding, so masks and distances tile."""
+    padw = ((pad, pad), (pad, pad)) + ((0, 0),) * (img.ndim - 2)
+    return fn(np.pad(img, padw, mode='wrap'))[pad:-pad, pad:-pad]
+
+def joint_height(im, cfg, tw):
+    """Height for masonry and paving from the stone/joint layout (not from brightness):
+    joints are low, stones rise from their edges (rounded cobbles or bevelled ashlar), plus fine detail.
+    cfg: rule 'warm' (sandy joints warmer than the stones) or 'bright' (pale mortar lines), delta,
+    radius (edge rounding in px at 1024), profile 'dome' or 'bevel', detail (weight of the surface grain),
+    detail_blur (px, softens generator micro-patterns), lines (keep only straight joints), min_joint, min_stone."""
+    W = 1024
+    w = cv2.resize(im, (W, W), interpolation=cv2.INTER_AREA)
+    lab = cv2.cvtColor(w, cv2.COLOR_BGR2LAB).astype(np.float32)
+    if cfg.get('rule', 'warm') == 'warm':
+        score = np.clip((lab[..., 2] - 128) + 0.5 * (lab[..., 1] - 128), 0, 255).astype(np.uint8)
+    else:   # bright, low-chroma mortar lines
+        chroma = np.hypot(lab[..., 1] - 128, lab[..., 2] - 128)
+        score = np.clip(lab[..., 0] * 100 / 255 * 2.55 - chroma * 0.5, 0, 255).astype(np.uint8)
+    score = wrap_op(score, lambda x: cv2.medianBlur(x, 5)).astype(np.float32)
+    local = wrap_op(score, lambda x: cv2.blur(x, (61, 61)))
+    j = ((score - local) > cfg.get('delta', 4)).astype(np.uint8) * 255
+    j = wrap_op(j, lambda x: cv2.morphologyEx(cv2.morphologyEx(x, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8)))
+    if cfg.get('lines'):   # ashlar and brick: joints are straight lines, so keep only long thin structures
+        L = cfg.get('line_len', 31)
+        hl = wrap_op(j, lambda x: cv2.morphologyEx(x, cv2.MORPH_OPEN, np.ones((1, L), np.uint8)))
+        vl = wrap_op(j, lambda x: cv2.morphologyEx(x, cv2.MORPH_OPEN, np.ones((L, 1), np.uint8)))
+        j = wrap_op(np.maximum(hl, vl), lambda x: cv2.dilate(x, np.ones((3, 3), np.uint8)))
+    n, lbl, st, _ = cv2.connectedComponentsWithStats(j, connectivity=8)
+    keep = np.isin(lbl, [i for i in range(1, n) if st[i, 4] >= cfg.get('min_joint', 400)]).astype(np.uint8) * 255
+    n, lbl, st, _ = cv2.connectedComponentsWithStats(255 - keep, connectivity=4)
+    keep[np.isin(lbl, [i for i in range(1, n) if st[i, 4] < cfg.get('min_stone', 300)])] = 255
+    dist = wrap_op(255 - keep, lambda x: cv2.distanceTransform(x, cv2.DIST_L2, 5), pad=128)
+    r = cfg.get('radius', 26)
+    t = np.clip(dist / r, 0, 1)
+    shape = 1 - (1 - t) ** 2 if cfg.get('profile', 'dome') == 'dome' else np.sqrt(t)
+    shape = wrap_op(shape.astype(np.float32), lambda x: cv2.GaussianBlur(x, (0, 0), 1.2))
+    big = cv2.resize(shape, (tw, tw), interpolation=cv2.INTER_CUBIC)
+    g = srgb_to_lin(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255)
+    if cfg.get('detail_blur'): g = wrap_blur(g, cfg['detail_blur'])   # soften generator micro-patterns
+    hp = g - wrap_blur(g, tw / 128); hp = hp / (np.abs(hp).max() + 1e-6)
+    stone = cv2.resize((keep == 0).astype(np.float32), (tw, tw), interpolation=cv2.INTER_LINEAR)
+    h = big + cfg.get('detail', 0.15) * hp * (0.35 + 0.65 * stone)
+    return (h - h.min()) / max(1e-6, h.max() - h.min()), float((keep > 0).mean()), keep
+
+def resize_wrap(img, size, interp):
+    """Resize a tiling image without breaking its seams: pad with wrapped pixels, resize, crop."""
+    h, w = img.shape[:2]; p = 8; tw, th = size
+    big = cv2.resize(np.pad(img, ((p, p), (p, p)) + ((0, 0),) * (img.ndim - 2), mode='wrap'),
+                     (round((w + 2 * p) * tw / w), round((h + 2 * p) * th / h)), interpolation=interp)
+    oy, ox = round(p * th / h), round(p * tw / w)
+    return big[oy:oy + th, ox:ox + tw]
+
 def srgb_to_lin(x): return np.where(x <= 0.04045, x / 12.92, ((x + 0.055) / 1.055) ** 2.4)
 
 def seam_ratio(im):
@@ -54,6 +107,8 @@ def main():
     ap.add_argument('id'); ap.add_argument('source')
     ap.add_argument('--material', default=None); ap.add_argument('--neutral', action='store_true')
     ap.add_argument('--strength', type=float, default=None); ap.add_argument('--no-fix-seams', action='store_true')
+    ap.add_argument('--height', default=None, help='JSON: {"mode":"joints","rule":"warm|bright","delta":4,"radius":26,"profile":"dome|bevel","detail":0.15}')
+    ap.add_argument('--neutralise', default=None, help='JSON {"chroma":0.12,"lightness":86}: make the albedo tintable (Lab: colour scaled to chroma x, mean lightness set)')
     ap.add_argument('--out-suffix', default='', help='e.g. _ochre: writes albedo_ochre, normal_ochre, orm_ochre')
     a = ap.parse_args()
     man = {e['id']: e for e in json.load(open(os.path.join(ROOT, 'public/assets/manifest.json')))['assets']}
@@ -97,25 +152,41 @@ def main():
     # --- processing ---
     if not seams_ok and not a.no_fix_seams:
         im = make_tileable(im); rep['steps'] = rep.get('steps', []) + ['seams repaired (offset blend)']
-    im = cv2.resize(im, (tw, th), interpolation=cv2.INTER_LANCZOS4 if up > 1 else cv2.INTER_AREA)
+    im = resize_wrap(im, (tw, th), cv2.INTER_LANCZOS4 if up > 1 else cv2.INTER_AREA)
     if up > 1:   # gentle unsharp mask to recover some edge contrast after upscaling
         bl = wrap_blur(im, 1.2); im = cv2.addWeighted(im, 1.35, bl, -0.35, 0)
         rep.setdefault('steps', []).append(f'upscaled x{up:.2f} with Lanczos + unsharp mask')
     if light >= 0.06:
-        f = im.astype(np.float32); L = cv2.GaussianBlur(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32), (0, 0), tw / 8)
+        f = im.astype(np.float32); L = wrap_blur(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32), tw / 8)   # wraps, so the flattened map still tiles
         im = (f * (L.mean() / np.maximum(L, 1))[..., None]).clip(0, 255).astype(np.uint8)
         rep.setdefault('steps', []).append('baked lighting flattened')
+    if a.neutralise:   # a tintable material: keep lightness variation, remove the colour cast
+        nc = json.loads(a.neutralise); L = cv2.cvtColor(im.astype(np.float32) / 255, cv2.COLOR_BGR2LAB)
+        before = L[..., 1:].mean((0, 1))
+        L[..., 0] = L[..., 0] - L[..., 0].mean() + nc.get('lightness', L[..., 0].mean())
+        for c in (1, 2): L[..., c] = (L[..., c] - L[..., c].mean()) * nc.get('chroma', 0.12)
+        im = (cv2.cvtColor(L, cv2.COLOR_LAB2BGR).clip(0, 1) * 255 + .5).astype(np.uint8)
+        rep.setdefault('steps', []).append(f"neutralised for tinting (colour cast a*{before[0]:.0f} b*{before[1]:.0f} removed, variation x{nc.get('chroma',0.12)})")
     gray = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
     lin = srgb_to_lin(gray)
-    height = lin - wrap_blur(lin, tw / 64)
-    height = wrap_blur(height, 0.8)
-    height = (height - height.min()) / max(1e-6, height.max() - height.min())
+    os.makedirs(os.path.join(ROOT, 'art-src', os.path.dirname(stem), 'review'), exist_ok=True)
+    hcfg = json.loads(a.height) if a.height else None
+    if hcfg and hcfg.get('mode') == 'joints':
+        height, jfrac, jmask = joint_height(im, hcfg, tw)
+        rep.setdefault('steps', []).append(f"height from the stone/joint layout ({hcfg.get('rule','warm')} joints, {jfrac*100:.1f}% of the area)")
+        cv2.imwrite(os.path.join(ROOT, 'art-src', os.path.dirname(stem), 'review', os.path.basename(stem) + (a.out_suffix.lstrip('_') + '_' if a.out_suffix else '') + 'joint_mask.png'), jmask)
+    else:
+        height = lin - wrap_blur(lin, tw / 64)
+        height = wrap_blur(height, 0.8)
+        height = (height - height.min()) / max(1e-6, height.max() - height.min())
     # normals with wrap-around derivatives so the map tiles too
     dx = (np.roll(height, -1, 1) - np.roll(height, 1, 1)) * strength * (tw / 1024)
     dy = (np.roll(height, -1, 0) - np.roll(height, 1, 0)) * strength * (tw / 1024)
     n = np.dstack([-dx, dy, np.ones_like(height)])          # image y points down; OpenGL green points up
     n /= np.linalg.norm(n, axis=2, keepdims=True)
     normal = ((n * 0.5 + 0.5) * 255).astype(np.uint8)
+    tilt = np.degrees(np.arccos(np.clip(n[..., 2], -1, 1)))
+    rep.setdefault('stats', {})['normal_tilt_deg'] = {'mean': round(float(tilt.mean()), 1), 'p95': round(float(np.percentile(tilt, 95)), 1)}
     blur = wrap_blur(height, tw / 256)
     ao = np.clip(1 - ao_k * np.maximum(0, blur - height) * 4, 0.35, 1)
     rough = np.clip(r0 + rr * (0.5 - height), 0.05, 1)
@@ -138,12 +209,19 @@ def main():
     for i, t in enumerate(tiles):
         sheet[40:, i * cell:(i + 1) * cell] = t
         cv2.putText(sheet, labels[i], (i * cell + 10, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (235, 235, 235), 2)
-    cs = os.path.join(ROOT, 'art-src', os.path.dirname(stem), 'review', os.path.basename(stem) + 'contact_sheet.jpg')
+    tag = os.path.basename(stem) + (a.out_suffix.lstrip('_') + '_' if a.out_suffix else '')
+    cs = os.path.join(ROOT, 'art-src', os.path.dirname(stem), 'review', tag + 'contact_sheet.jpg')
     os.makedirs(os.path.dirname(cs), exist_ok=True); cv2.imwrite(cs, sheet, [cv2.IMWRITE_JPEG_QUALITY, 88])
     rep['contact_sheet'] = os.path.relpath(cs, ROOT)
+    if not seams_ok and not a.no_fix_seams:   # re-check the repaired output: a repaired seam is a warning, not a failure
+        rh, rv = seam_ratio(files['albedo'])
+        for c in rep['checks']:
+            if c['check'] == 'seamless tiling':
+                c['detail'] += f'; after repair L|R {rh:.2f}, T|B {rv:.2f}'
+                if rh < 1.6 and rv < 1.6: c['result'] = 'warn'; c['check'] = 'seamless tiling (source failed, repaired by the pipeline)'
     fails = [c for c in rep['checks'] if c['result'] == 'fail']; warns = [c for c in rep['checks'] if c['result'] == 'warn']
     rep['validation'] = 'Failed' if fails else ('Passed with warnings' if warns else 'Passed')
-    rp = os.path.join(ROOT, 'art-src', os.path.dirname(stem), 'review', os.path.basename(stem) + 'report.json')
+    rp = os.path.join(ROOT, 'art-src', os.path.dirname(stem), 'review', tag + 'report.json')
     json.dump(rep, open(rp, 'w'), indent=1)
     for c in rep['checks']: print(f"{c['result'].upper():5} {c['check']}: {c['detail']}")
     for s in rep.get('steps', []): print('STEP ', s)

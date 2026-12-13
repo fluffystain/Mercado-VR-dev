@@ -1,0 +1,16 @@
+{
+ "id": "MX-01",
+ "source": "art-src/packs/mercado/textures/mx_cobble_basalt_source_v1.png",
+ "material": "cobble",
+ "height": {
+  "mode": "joints",
+  "rule": "warm",
+  "delta": 4,
+  "radius": 22,
+  "profile": "dome",
+  "detail": 0.12,
+  "min_joint": 900,
+  "min_stone": 600
+ },
+ "notes": "v1 from ChatGPT (brief batch 1, item 1). Height from the joint layout: the sandy joints are brighter than the basalt, so brightness-based height would have raised the joints."
+}

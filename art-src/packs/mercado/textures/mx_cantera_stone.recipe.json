@@ -1,0 +1,21 @@
+{
+ "id": "MX-03",
+ "source": "art-src/packs/mercado/textures/mx_cantera_stone_source_v1.png",
+ "prep": "courses",
+ "material": "stone",
+ "no_fix_seams": true,
+ "height": {
+  "mode": "joints",
+  "rule": "bright",
+  "delta": 10,
+  "radius": 6,
+  "profile": "bevel",
+  "detail": 0.16,
+  "detail_blur": 1.6,
+  "lines": true,
+  "line_len": 31,
+  "min_joint": 4000,
+  "min_stone": 2000
+ },
+ "notes": "v1 from ChatGPT (brief batch 1, item 2). Repaired by tools/textures/fix_courses.py (v1r1): the top course was 20% short and there was no joint at the tile edge, so the wall did not tile. Courses equalised to 6 x 209 px and the edge joint added."
+}

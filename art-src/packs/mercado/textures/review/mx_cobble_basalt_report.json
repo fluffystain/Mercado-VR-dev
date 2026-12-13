@@ -1,0 +1,66 @@
+{
+ "id": "MX-01",
+ "source": "art-src/packs/mercado/textures/mx_cobble_basalt_source_v1.png",
+ "material_preset": "cobble",
+ "checks": [
+  {
+   "check": "square/aspect matches manifest",
+   "result": "pass",
+   "detail": "1254x1254 vs 2048x2048"
+  },
+  {
+   "check": "power of two",
+   "result": "warn",
+   "detail": "1254x1254"
+  },
+  {
+   "check": "resolution",
+   "result": "warn",
+   "detail": "source 1254x1254, target 2048x2048 (upscaled x1.63: detail will be soft)"
+  },
+  {
+   "check": "alpha matches manifest",
+   "result": "pass",
+   "detail": "source alpha False, manifest \"No\""
+  },
+  {
+   "check": "seamless tiling",
+   "result": "pass",
+   "detail": "edge/interior difference L|R 1.43, T|B 1.17 (1.0 = perfect, < 1.6 passes)"
+  },
+  {
+   "check": "even lighting (no baked gradient)",
+   "result": "warn",
+   "detail": "low-frequency brightness range 9.6%"
+  },
+  {
+   "check": "no clipped highlights or crushed shadows",
+   "result": "pass",
+   "detail": "clipped 0.00%, crushed 0.00%"
+  }
+ ],
+ "outputs": [
+  "public/assets/packs/mercado/textures/mx_cobble_basalt_albedo.png",
+  "public/assets/packs/mercado/textures/mx_cobble_basalt_normal.png",
+  "public/assets/packs/mercado/textures/mx_cobble_basalt_orm.png"
+ ],
+ "stats": {
+  "mean_hsv_0_255": [
+   13.6,
+   81.4,
+   128.6
+  ],
+  "mean_luminance": 110.7,
+  "normal_tilt_deg": {
+   "mean": 12.5,
+   "p95": 28.8
+  }
+ },
+ "steps": [
+  "upscaled x1.63 with Lanczos + unsharp mask",
+  "baked lighting flattened",
+  "height from the stone/joint layout (warm joints, 14.2% of the area)"
+ ],
+ "contact_sheet": "art-src/packs/mercado/textures/review/mx_cobble_basalt_contact_sheet.jpg",
+ "validation": "Passed with warnings"
+}

@@ -2,14 +2,37 @@
  "id": "MX-02-OC",
  "variantOf": "MX-02",
  "key": "ochre",
- "note": "PROVISIONAL: derived from public/assets/packs/mercado/textures/mx_plaster_limewash_albedo.png to #d6a458 (lightness x1.0, chroma x0.5); shares normal/ORM with MX-02",
+ "note": "surface differs from the base: processed as an independent material with its own maps",
  "mean_srgb": [
-  213.6,
-  164.1,
-  87.7
+  241.8,
+  158.7,
+  29.7
  ],
  "review": "art-src/packs/mercado/textures/review/mx_plaster_limewash_variant_ochre.jpg",
- "status": "provisional",
- "sharesMaps": true,
- "output": "public/assets/packs/mercado/textures/mx_plaster_limewash_albedo_ochre.png"
+ "status": "delivered",
+ "sharesMaps": false,
+ "ownMaps": true,
+ "checks": [
+  {
+   "check": "square",
+   "result": "pass",
+   "detail": "1254x1254"
+  },
+  {
+   "check": "power of two",
+   "result": "warn",
+   "detail": "1254x1254"
+  },
+  {
+   "check": "resolution",
+   "result": "warn",
+   "detail": "1254 px vs 2048 px target"
+  },
+  {
+   "check": "surface structure matches base (can share normal/ORM)",
+   "result": "warn",
+   "detail": "correlation 0.01 (>= 0.45 shares maps)"
+  }
+ ],
+ "validation": "Passed with warnings"
 }

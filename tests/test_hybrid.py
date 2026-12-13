@@ -51,6 +51,10 @@ async def main():
     C.append(('surfaces split between regional, tinted and hero', s and s['counts'].get('tinted', 0) > 0 and s['counts'].get('hero:church', 0) > 0 and sum(s['counts'].get(k, 0) for k in keys) > 0))
     C.append(('regional variants are baked (no double tint)', all(M.get('plaster@' + k, {}).get('bake') == 1 for k in keys)))
     C.append(('each variant shows its own albedo', all(M.get('plaster@' + k, {}).get('shows') == k for k in keys)))
+    nm = {k: (M.get('plaster@' + k, {}).get('normal') or '') for k in keys}
+    C.append(('delivered ochre and turquoise use their own normal maps, the rest share MX-02\'s',
+              nm['ochre'].startswith('mx_plaster_limewash_normal_ochre') and nm['turquoise'].startswith('mx_plaster_limewash_normal_turquoise')
+              and all(nm[k].startswith('mx_plaster_limewash_normal.') for k in ('coral', 'terracotta', 'limestone', 'limewash'))))
     C.append(('coral variant is the original MX-02 file', M.get('plaster@coral', {}).get('map') == 'MX-02'))
     C.append(('tinted surfaces show the neutral albedo', M.get('plaster', {}).get('map') == 'MX-02-N'))
     C.append(('church hero uses the ochre fallback, baked', M.get('plaster@hero:church', {}).get('shows') == 'ochre' and M.get('plaster@hero:church', {}).get('bake') == 1))

@@ -72,7 +72,9 @@
        "#d9a441",
        "#f0c75a",
        "#e2b54e"
-      ]
+      ],
+      "ownMaps": true,
+      "source": "ChatGPT v1 (delivered as a new wall, so it has its own normal and ORM maps)"
      },
      {
       "key": "terracotta",
@@ -90,7 +92,9 @@
       "match": [
        "#3f8f8a",
        "#8fb6a8"
-      ]
+      ],
+      "ownMaps": true,
+      "source": "ChatGPT v1 (delivered as a new wall, so it has its own normal and ORM maps)"
      },
      {
       "key": "limestone",
@@ -138,19 +142,16 @@
    },
    "cobble": {
     "id": "MX-01",
-    "awaiting": true,
     "notes": "Plaza floor. UVs: 1 tile = 2.5 m. Pre-coloured; the floor has no game tint."
    },
    "stone": {
     "id": "MX-03",
-    "awaiting": true,
     "tint": "lightness",
     "refTint": "#e8dfcc",
     "notes": "Cornices, sills, columns, church dressings. UVs: 1 tile = 3 m. Pre-coloured cantera: the game cream tints only shade it."
    },
    "tarp": {
     "id": "SH-03",
-    "awaiting": true,
     "repeat": [
      3.9,
      3.2
