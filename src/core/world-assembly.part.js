@@ -4,6 +4,6 @@ await prog(56,'Building '+E.name.toLowerCase()+'…');
 ({mercado:buildMercado,city:buildCity,woods:buildWoods,suburb:buildSuburb,town:buildTown})[ENV_ID]();
 initParticles();
 await prog(70,'Merging geometry…');
-flushStatic();
+__flushMxCloth();flushStatic();
 sightObs=obstacles.filter(o=>o.sight);ogBuild();
 __devLayoutCapture();   // Phase 0: layout checksum for parity tests

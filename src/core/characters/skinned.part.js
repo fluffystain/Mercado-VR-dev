@@ -23,9 +23,9 @@ function ell(cy,ry,rx,rz,n,t,a0=0){const r=[];for(let k=0;k<=n;k++){const a=a0+(
 function tboxS(w,h,d,t,x,y,z,rx=0){const g=new THREE.BoxGeometry(w,h,d);const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,t[0]+uv.getX(i)*(t[2]-t[0]),t[1]+uv.getY(i)*(t[3]-t[1]));if(rx)g.rotateX(rx);g.translate(x,y,z);return g;}
 function tcylS(rt,rb,h,seg,t,x,y,z){const g=new THREE.CylinderGeometry(rt,rb,h,seg);const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,t[0]+uv.getX(i)*(t[2]-t[0]),t[1]+uv.getY(i)*(t[3]-t[1]));g.translate(x,y,z);return g;}
 const W1=b=>()=>[[b,1]];
-const SKINS=['#6f4329','#82523a','#93603f','#a46d47','#a8704a','#b27b52','#b98558','#c08a60','#cc9a72','#d6a67c'];   // wider, warmer mestizo range (two lighter, two mid tones added)
+const SKINS=['#6f4329','#82523a','#93603f','#a46d47','#b27b52','#c08a60','#cc9a72'];
 const HAIRS=['#120c08','#1a120c','#22170e','#2c1d12','#3a291b'];
-const SHIRT=['#e8e4da','#c9d6df','#7d8fa3','#a33b32','#2f5d8a','#e3c16f','#5b7a3a','#d77a8f','#6d4c7d','#333333','#f0a24a','#b0b8a0','#2a8a7a','#c9503a','#e4c9a0','#8a5a3a'];   // + teal, terracotta, sand, tobacco
+const SHIRT=['#e8e4da','#c9d6df','#7d8fa3','#a33b32','#2f5d8a','#e3c16f','#5b7a3a','#d77a8f','#6d4c7d','#333333','#f0a24a','#b0b8a0'];
 const PANT_D=['#2e4a6b','#3c5878','#1f2f45'],PANT_O=['#9b8c6a','#252525','#5a4632','#4a4a42'];
 const SKIRT=['#1f2a44','#3b2f4f','#2a2a2a','#4a2a22','#203a30'];
 const REBOZO=[['#2b3a5c','#c8d0e0'],['#5a3a2a','#e0c8a0'],['#7a2236','#f0c0c8'],['#3d3d3d','#cfcfcf']];
@@ -34,7 +34,8 @@ const BAGS=[['#c2263a','#2a4fb0'],['#e2b62c','#2a8a4a'],['#d23a8c','#ffffff'],['
 const BRIGHT=['#e91e63','#f9a825','#00897b','#5e35b1','#d84315','#1e88e5'];
 function outfit(role){if(E.style!=='mx')return outfitAlt(role);
  const female=role==='police'||role==='pi'?R()<.3:role==='vendor'?R()<.62:R()<.55;
- const o={female,skin:pick(SKINS),old:R()<.2};o.scale=female?rr(.89,.99):rr(.95,1.07);o.heavy=R()<.3;   // slightly wider height range
+ const o={female,skin:pick(SKINS),old:R()<.2};o.scale=female?rr(.91,.98):rr(.97,1.05);o.heavy=R()<.3;
+ {o.scale=(female?.945:1.01)+(o.scale-(female?.945:1.01))*1.6;}   // visual remaster only, no extra random draws
  o.hair=o.old?pick(['#8d8d8d','#b5b5b0','#6e6e6e']):pick(HAIRS);o.shoe=pick(['#2a1d14','#3a2a1e','#1b1b1b','#6b5a3e']);
  if(role==='police'){Object.assign(o,{top:T.solid('#1f2c47'),sleeves:'long',legs:T.solid('#1b263d'),hat:'cap',capT:T.solid('#161d2e'),belt:'#111111',badge:true,shoe:'#111111',mustache:!female&&R()<.5,ponytail:female,old:false,hair:pick(HAIRS),scale:female?.97:1.04,heavy:false});return o;}
  if(role==='pi'){if(R()<.55)Object.assign(o,{top:T.solid('#34373c'),sleeves:'long',legs:T.solid('#2a2c30'),belt:'#111111',shoe:'#111111',shades:true,desc:'a dark suit and sunglasses'});else Object.assign(o,{top:T.solid('#b9a47c'),sleeves:'short',legs:T.solid('#7d7258'),hat:'cap',capT:T.solid('#e4dcc4'),shades:true,desc:'a khaki safari vest, cap and sunglasses'});if(female)o.ponytail=true;else o.mustache=R()<.3;return o;}

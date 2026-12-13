@@ -400,11 +400,11 @@
       "metalness": 0.3
      },
      "wood": {
-      "color": "#d2bfa5",
+      "color": "#a5703c",
       "roughness": 0.88
      },
      "countertop": {
-      "color": "#ddcdb4",
+      "color": "#b8905c",
       "roughness": 0.82,
       "polygonOffset": 2
      }
@@ -417,7 +417,7 @@
     "lod2": 32,
     "materials": {
      "container": {
-      "color": "#b08a58",
+      "color": "#98652f",
       "roughness": 0.9
      },
      "produce": {
@@ -434,7 +434,7 @@
     "lod2": 32,
     "materials": {
      "container": {
-      "color": "#b9934f",
+      "color": "#c18f3e",
       "roughness": 0.92
      },
      "produce": {

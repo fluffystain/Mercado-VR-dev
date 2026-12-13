@@ -14,14 +14,17 @@
 - Software-rendered (SwiftShader) checks: fountain variants, overcast sky. Sunny-sky sheets pending (Visual check run).
 - Real device (iPhone / Quest 3): NOT tested. Nothing is validated there.
 
-## Latest task: mobile visual diagnostic (stalls, produce, people, pigeons)
-- Findings (from CI logs and CI renders; not from the phone): MX-24 and MX-11A/B built in the last Pages run, all LODs within budget (stall 4,620 / 2,490 / 798 tris;
-  crate 1,516 / 598 / 140; basket 2,348 / 598 / 148). The CI render shows the teal stall frame and crates, so models load and materials are assigned on the full tier.
-  No bug found in loading or material assignment. The mobile tier loads LOD1 + LOD2 only (same files, same materials).
-- Why stalls still look simple: the model only replaces posts, rails, counter, crates; the visible mass is the flat canopy and the 3.5 x 1.95 m back panels,
-  which are untextured flat colours because SH-03 (canvas) and SH-11 (planks) were never delivered, and the produce on most stall types (limes, chiles, flowers,
-  pottery, bread...) is still procedural spheres. The back panels do not hide the frame (they sit behind the vendor at z -1.32).
-- People/pigeons: pose code styles all 51 people when it runs (checked in a test); pigeons build the new mesh (checked). Confirm on the phone with `?diag=1`.
-- Added `?diag=1` asset readout: build commit (from build.json written by the Pages build), tier, slots with asset IDs, LOD counts, materials missing (flat colour),
-  fallback status, people styled n/N, pigeon mesh. Targeted tests pass (stallbody incl. readout, produce, assets, layout, runs, hybrid). Automated only.
-- Next (user decision): textures for the canopy canvas SH-03 and timber SH-11, then produce models for the remaining stall types.
+## Latest task: Mexican market stall presentation (cloth, wood, variation)
+- Remastered look only (`?gfx=original` keeps the old canopy and back boxes exactly, via the hidden alt batches): faded canvas colours (tinted toward warm grey), a rougher
+  fabric material (roughness .94; the existing procedural weave stays, SH-03 is still undelivered), canopies with sag, pleats and drooping edges (3 variants per stall by position hash),
+  back sheets with hanging folds (only toward the vendor, sight-blocking box and collision unchanged), awnings keep their stripes but dulled. All cloth merged into one mesh per material.
+  There are no side panels in the game, so none were added. Wood (counter, legs, crates, crates of produce) richer and darker; per-stall variation in timber tone and steel paint
+  (teal / dusty blue / olive-grey) by position hash. No random numbers drawn.
+- Bug fixed on the way: cloth geometry had NaN vertices (pow of -1e-16) and rendered black; clamped.
+- Parity regression found and fixed: the earlier people palette expansion (skins, shirts) changed the random stream through texture caches (shopping list differed from live). Skin and
+  shirt palettes are back to the original; height widening and posture variation stay (parity passes again). Produce draw order restored for mangos and tomatoes.
+- Tests: parity, stallbody (incl. readout), produce, assets, layout, runs, hybrid, preview, models pass locally. Software render of stall, back-panel and plaza views checked by eye (remastered). No real device.
+- Deployment: pushed; Pages and Visual check run on their own.
+
+## Recommended next task
+Look at it on the phone (`?diag=1` shows build commit), then decide on canvas (SH-03) and timber (SH-11) textures and produce models for the other stall types.

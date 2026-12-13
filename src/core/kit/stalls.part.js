@@ -15,14 +15,16 @@ const tray=(P,x)=>put(B(.85,.03,.6),M.steel,P,x,.88,.7);
 const __pMats={};function __pMat(hex,rough){const k=hex+rough;return __pMats[k]||(__pMats[k]=new THREE.MeshStandardMaterial({color:hex,roughness:rough,metalness:0,vertexColors:true}));}
 function produce(P,key,x,z,w,d,cols,rough,procedural){const model=__ASSETS.hasModelSlots()&&__ASSETS.model(key);if(!model)return procedural();
  __VS.suppress++;try{procedural();}finally{__VS.suppress--;}
+ produceTile(P,key,model,x,z,w,d,cols,rough);}
+function produceTile(P,key,model,x,z,w,d,cols,rough){
  const cw=key==='produceCrate'?.58:.47,cd=key==='produceCrate'?.41:.47,nx=Math.max(1,Math.floor(w/cw)),nz=Math.max(1,Math.floor(d/cd)),ry=Math.atan2(P.elements[8],P.elements[0]);
  if(!__slotRoot.parent)scene.add(__slotRoot);
  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const o=model.clone(true),hex=cols[(i*2+j+(x<0?0:1))%cols.length];o.traverse(m=>{if(m.isMesh&&m.material&&m.material.name==='produce')m.material=__pMat(hex,rough);});
   const v=new THREE.Vector3(x+(i-(nx-1)/2)*cw,.855,z+(j-(nz-1)/2)*cd).applyMatrix4(P);o.position.copy(v);o.rotation.y=ry+((i*5+j*3)%5-2)*.05;__slotRoot.add(o);}}
 const GOODS={
- mangos:P=>{produce(P,'produceBasket',-.75,.7,1.3,.65,['#f2a516','#e66a1f','#f0b020'],.45,()=>{basket(P,-.75,.7,1.3,.65);pile(P,-.75,.7,1.2,.6,['#f2a516','#e66a1f','#f0b020'],.065,3,[1,.8,1.25]);});produce(P,'produceBasket',.75,.7,1.3,.65,['#9bb23a','#c2a02a','#b5b53a'],.45,()=>{basket(P,.75,.7,1.3,.65);pile(P,.75,.7,1.2,.6,['#9bb23a','#c2a02a','#b5b53a'],.06,3,[1,.8,1.25]);});},
+ mangos:P=>{const mo=__ASSETS.hasModelSlots()&&__ASSETS.model('produceBasket');const f=()=>{basket(P,-.75,.7,1.3,.65);basket(P,.75,.7,1.3,.65);pile(P,-.75,.7,1.2,.6,['#f2a516','#e66a1f','#f0b020'],.065,3,[1,.8,1.25]);pile(P,.75,.7,1.2,.6,['#9bb23a','#c2a02a','#b5b53a'],.06,3,[1,.8,1.25]);};if(!mo)f();else{__VS.suppress++;try{f();}finally{__VS.suppress--;}produceTile(P,'produceBasket',mo,-.75,.7,1.3,.65,['#f2a516','#e66a1f','#f0b020'],.45);produceTile(P,'produceBasket',mo,.75,.7,1.3,.65,['#9bb23a','#c2a02a','#b5b53a'],.45);}},
  limones:P=>{for(const x of[-1,0,1]){put(C(.22,.16,.14,14),M.gloss,P,x,.94,.7,0,0,0,1,1,1,'#c62828');pile(P,x,.7,.36,.36,['#4f9a2a','#5aa832','#3f8a22'],.035,4,[1,1,1],G.sph,1.0);}basket(P,0,.45,2.6,.2);pile(P,0,.45,2.5,.18,['#4f9a2a'],.035,1,[1,1,1],G.sph,.96);},
- jitomates:P=>{produce(P,'produceCrate',-.7,.7,1.4,.65,['#d1281b','#c4201a','#e03a22'],.3,()=>{basket(P,-.7,.7,1.4,.65);pile(P,-.7,.7,1.3,.6,['#d1281b','#c4201a','#e03a22'],.05,3);});produce(P,'produceCrate',.8,.7,1.1,.65,['#efe3d0','#e8d6c0','#c9a0b8'],.55,()=>{basket(P,.8,.7,1.1,.65);pile(P,.8,.7,1,.6,['#efe3d0','#e8d6c0','#c9a0b8'],.055,3);});},
+ jitomates:P=>{const mo=__ASSETS.hasModelSlots()&&__ASSETS.model('produceCrate');const f=()=>{basket(P,-.7,.7,1.4,.65);basket(P,.8,.7,1.1,.65);pile(P,-.7,.7,1.3,.6,['#d1281b','#c4201a','#e03a22'],.05,3);pile(P,.8,.7,1,.6,['#efe3d0','#e8d6c0','#c9a0b8'],.055,3);};if(!mo)f();else{__VS.suppress++;try{f();}finally{__VS.suppress--;}produceTile(P,'produceCrate',mo,-.7,.7,1.4,.65,['#d1281b','#c4201a','#e03a22'],.3);produceTile(P,'produceCrate',mo,.8,.7,1.1,.65,['#efe3d0','#e8d6c0','#c9a0b8'],.55);}},
  chiles:P=>{basket(P,-.75,.7,1.3,.65);basket(P,.75,.7,1.3,.65);for(let k=0;k<120;k++)put(G.caps,M.gloss,P,-.75+rr(-.58,.58),1.0+R()*.08,.7+rr(-.27,.27),Math.PI/2,R()*6,0,.016,.05,.016,vary(pick(['#7e130d','#9a1a10','#5a0f0a'])));for(let k=0;k<100;k++)put(G.caps,M.gloss,P,.75+rr(-.58,.58),1.0+R()*.07,.7+rr(-.27,.27),Math.PI/2,R()*6,0,.013,.04,.013,vary('#2f7a1d'));},
  aguacates:P=>{produce(P,'produceCrate',0,.7,2.6,.65,['#2c3d1a','#45561f','#22301a'],.8,()=>{basket(P,0,.7,2.6,.65);pile(P,0,.7,2.5,.6,['#2c3d1a','#45561f','#22301a'],.055,3,[1,1.3,1]);});},
  flores:P=>{for(let i=0;i<5;i++){const x=-1.2+i*.6,cm=pick([['#f28c0f','#f5b318'],['#c21d3b','#f2f0e6'],['#7a3ab0','#f2f0e6'],['#f28c0f']]);put(C(.16,.12,.3,12),M.gloss,P,x,1.02,.7,0,0,0,1,1,1,'#2f6fb0');
@@ -73,13 +75,37 @@ function getVendMat(){if(vendMat)return vendMat;const t=ctex(128,176,(g,w,h)=>{g
  vendMat=mat({map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.75,roughness:.3});return vendMat;}
 function getMapMat(title='WOODLAND TRAILS'){if(mapMats[title])return mapMats[title];const t=ctex(256,160,(g,w,h)=>{g.fillStyle='#e9e4cf';g.fillRect(0,0,w,h);g.fillStyle='#7aa86a';g.fillRect(8,30,w-16,h-38);g.strokeStyle='#e0c040';g.lineWidth=5;g.beginPath();g.moveTo(128,150);g.lineTo(128,95);g.lineTo(90,70);g.lineTo(60,40);g.moveTo(128,95);g.lineTo(175,70);g.lineTo(200,55);g.stroke();g.fillStyle='#4a86c6';g.beginPath();g.arc(200,60,14,0,TAU);g.fill();g.fillStyle='#c62828';g.beginPath();g.arc(128,145,6,0,TAU);g.fill();g.fillStyle='#2a3a1a';g.font='bold '+(title.length>16?15:20)+'px Arial, sans-serif';g.textAlign='center';g.fillText(title,w/2,22);});
  return mapMats[title]=mat({map:t,roughness:.6});}
+/* Mexican market cloth (remastered look only; the original look keeps the old boxes/canopy via the hidden alt batches):
+   faded canvas colours, a rougher fabric material, canopies with sag, pleats and drooping edges, back sheets with hanging folds.
+   Sight-blocking, collision and positions are untouched. All cloth is merged into one mesh per material. */
+const __mxClothMap=new Map();let __tarpMx=null;
+const __h2=(a,b)=>{const h=Math.sin(a*12.9898+b*78.233)*43758.5453;return h-Math.floor(h);};
+function __tarpMat(){if(__tarpMx)return __tarpMx;const m=M.tarp.clone();m.roughnessMap=null;m.roughness=.94;m.metalness=0;m.name='tarpMx';m.userData=Object.assign({},m.userData);return __tarpMx=m;}
+function __fade(hex,h){const c=new THREE.Color(hex),g=new THREE.Color(.52,.47,.40);c.lerp(g,.32);const k=.9+.16*h;c.multiplyScalar(k);return c;}
+const __canopyV=[[.13,0],[.19,1.7],[.25,3.1]].map(([sag,ph])=>{const w=3.9,d=3.2,g=new THREE.PlaneGeometry(w,d,16,12);g.rotateX(-Math.PI/2);const p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const u=p.getX(i)/w+.5,v=p.getZ(i)/d+.5,sv=Math.max(0,Math.sin(Math.PI*v)),su=Math.max(0,Math.sin(Math.PI*u)),e=Math.pow(Math.abs(2*v-1),5);
+  p.setY(i,-sag*su*sv-.032*Math.sin(u*TAU*4+ph)*Math.pow(sv,.6)-.075*e*su*su);}
+ g.computeVertexNormals();return g;});
+const __backV=[0,2.1,4.2].map(ph=>{const w=3.5,h=1.95,g=new THREE.PlaneGeometry(w,h,18,10),p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const u=p.getX(i)/w+.5,t=Math.max(0,Math.min(1,1-(p.getY(i)/h+.5))),hang=Math.pow(t,.8);   // t: 0 at the top rail, 1 at the hem
+  p.setZ(i,Math.max(0,.04*Math.sin(Math.PI*u)*Math.sin(Math.PI*Math.min(1,t*.95))+.028*hang*(.5+.5*Math.sin(u*TAU*5+ph))));}
+ g.computeVertexNormals();return g;});
+function __mxCloth(kind,cx,cz,P,x,y,z,rx,tint,mt){const h=__h2(cx,cz),h2=__h2(cz,cx+3.1),g=(kind==='back'?__backV:__canopyV)[Math.floor(h*3)%3].clone();
+ const c=kind==='awn'?new THREE.Color(tint).multiplyScalar(.9+.14*h2):__fade(tint,h2);if(kind==='back')c.multiplyScalar(.93);
+ const m=mat4(x,y,z,rx);m.premultiply(P);g.applyMatrix4(m);const n=g.attributes.position.count,ca=new Float32Array(n*3);for(let i=0;i<n;i++){ca[i*3]=c.r;ca[i*3+1]=c.g;ca[i*3+2]=c.b;}g.setAttribute('color',new THREE.BufferAttribute(ca,3));
+ const key=mt||__tarpMat();let L=__mxClothMap.get(key);if(!L)__mxClothMap.set(key,L=[]);L.push(g);}
+function __flushMxCloth(){for(const[mt,L]of __mxClothMap){const m=mergeGeometries(L,false);if(!m)continue;const mesh=new THREE.Mesh(m,mt);mesh.castShadow=false;mesh.receiveShadow=false;mesh.name='mx-cloth';if(!__slotRoot.parent)scene.add(__slotRoot);__slotRoot.add(mesh);}__mxClothMap.clear();}
+const __mxMats={};function __mxVar(base,tag,fn){const k=base.uuid+tag;if(!__mxMats[k]){const m=base.clone();fn(m);__mxMats[k]=m;}return __mxMats[k];}
 const stalls=[];
-function __stallBody(model,cx,cz,ry){if(!__slotRoot.parent)scene.add(__slotRoot);const o=model.clone(true);o.position.set(cx,0,cz);o.rotation.y=ry;__slotRoot.add(o);}
+function __stallBody(model,cx,cz,ry){if(!__slotRoot.parent)scene.add(__slotRoot);const o=model.clone(true),h=__h2(cx+1.3,cz),h2=__h2(cz,cx+7.7),wv=Math.floor(h*3)%3,sv=h2<.5?0:h2<.8?1:2;   // subtle per-stall timber and paint variation
+ o.traverse(m=>{if(!m.isMesh||!m.material)return;const n=m.material.name;
+  if(n==='wood'||n==='countertop')m.material=__mxVar(m.material,'w'+wv,mm=>mm.color.offsetHSL([-.012,0,.012][wv],[.0,.04,-.03][wv],[-.05,0,.045][wv]));
+  else if(n==='steel'&&sv)m.material=__mxVar(m.material,'s'+sv,mm=>mm.color.set(sv===1?'#6f8fa2':'#a39b7c'));});o.position.set(cx,0,cz);o.rotation.y=ry;__slotRoot.add(o);}
 function stall(cx,cz,ry,type,opt={}){
  const P=mat4(cx,0,cz,0,ry,0),st=opt.style||'market',food=opt.food||type==='tacos'||type==='elotes';const tc=opt.tarpC||pick(TARPC);
  /* MX-24: with a stall-body model (posts, rails, counter, legs, crates) those procedural parts are suppressed (kept hidden for the
     original look); canopy, oilcloth, back panel, goods, collision and random numbers run exactly as before. */
- const SB=st==='market'&&__ASSETS.hasModelSlots()&&__ASSETS.model('stallbody'),sup=f=>{if(!SB)return f();__VS.suppress++;try{return f();}finally{__VS.suppress--;}};
+ const SB=st==='market'&&__ASSETS.hasModelSlots()&&__ASSETS.model('stallbody'),sup=f=>{if(!SB)return f();__VS.suppress++;try{return f();}finally{__VS.suppress--;}},MXC=!!SB&&E.style==='mx';
  let zone=zoneL(P,-1.75,1.75,-1.35,.27),foot=zoneL(P,-1.75,1.75,-1.3,1.55),vendorPos=wp(P,0,-.42),noVendor=false,frontZ=1.6,spotZ=1.9,spotX=[-.95,0,.95],goods=true;
  const table=()=>{if(food){wbox(P,M.plaster,-1.5,1.5,0,.86,.3,1.1,pick(['#c62828','#1565c0','#2e7d32']),1);put(B(3.1,.03,.9),M.steel,P,0,.875,.7);}
   else{const hm=pick(M.hule);sup(()=>put(B(3,.04,.8),M.wood,P,0,.82,.7));put(B(3.06,.012,.86),hm,P,0,.846,.7);put(B(3.06,.34,.012),hm,P,0,.68,1.13);for(const s of[-1,1])put(B(.012,.34,.86),hm,P,s*1.53,.68,.7);
@@ -93,9 +119,9 @@ function stall(cx,cz,ry,type,opt={}){
   put(C(.02,.02,3.5,6),M.steel,P,0,2.18,1.55,0,0,Math.PI/2);put(C(.02,.02,3.5,6),M.steel,P,0,2.53,-1.3,0,0,Math.PI/2);
   for(const x of[-1.75,1.75])put(C(.02,.02,2.88,6),M.steel,P,x,2.36,.12,Math.PI/2+.122);});
   if(SB)__stallBody(SB,cx,cz,ry);
-  if(opt.tarp??R()<.55)put(CANOPY,M.tarp,P,0,2.43,.12,.122,0,0,1,1,1,tc);else put(CANOPY,pick(M.awn),P,0,2.43,.12,.122);
+  if(opt.tarp??R()<.55){sup(()=>put(CANOPY,M.tarp,P,0,2.43,.12,.122,0,0,1,1,1,tc));if(MXC)__mxCloth('canopy',cx,cz,P,0,2.43,.12,.122,tc);}else{const aw=pick(M.awn);sup(()=>put(CANOPY,aw,P,0,2.43,.12,.122));if(MXC)__mxCloth('awn',cx,cz,P,0,2.43,.12,.122,'#ddd3c2',aw);}
   table();put(C(.15,.13,.45,10),M.gloss,P,.6,.225,-.75,0,0,0,1,1,1,pick(['#c62828','#1565c0']));
-  if(opt.back){put(B(3.5,1.95,.02),M.tarp,P,0,1.3,-1.32,0,0,0,1,1,1,tc);sightObs.push(obsL(P,-1.75,1.75,-1.36,-1.26,{sight:true}));}}
+  if(opt.back){sup(()=>put(B(3.5,1.95,.02),M.tarp,P,0,1.3,-1.32,0,0,0,1,1,1,tc));if(MXC)__mxCloth('back',cx,cz,P,0,1.3,-1.32,0,tc);sightObs.push(obsL(P,-1.75,1.75,-1.36,-1.26,{sight:true}));}}
  else if(st==='shop'){table();if(opt.tarp)put(CANOPY,M.tarp,P,0,2.55,-.05,.3,0,0,.92,1,.9,tc);else put(CANOPY,pick(M.awn),P,0,2.55,-.05,.3,0,0,.92,1,.9);
   zone=zoneL(P,-1.6,1.6,-1.3,.27);foot=zoneL(P,-1.75,1.75,-1.35,1.45);vendorPos=wp(P,0,-.5);}
  else if(st==='kiosk'){const t=opt.tint||'#7a5a3a';
