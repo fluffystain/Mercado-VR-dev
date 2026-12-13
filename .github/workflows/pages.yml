@@ -5,6 +5,8 @@ name: Deploy dev build to Pages
 on:
   push: { branches: [main] }
   workflow_dispatch:
+    inputs:
+      candidates: { description: 'Include Poly Haven preview candidates (large)', type: boolean, default: false }
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: false }   # queue deploys: a cancelled run would lose its upscale work
 jobs:
@@ -38,7 +40,7 @@ jobs:
       - name: Poly Haven assets (approved, at locked checksums) and preview candidates
         run: |
           [ -f sourcing/polyhaven/approved.json ] && python tools/polyhaven/ph.py materialise || true
-          [ -f sourcing/polyhaven/shortlist.json ] && python tools/polyhaven/ph.py candidates --top 4 || true
+          [ "${{ github.event.inputs.candidates }}" = "true" ] && [ -f sourcing/polyhaven/shortlist.json ] && python tools/polyhaven/ph.py candidates --top 4 || true
       - name: Save downloads
         if: steps.cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
@@ -50,7 +52,7 @@ jobs:
           sudo apt-get install -y /tmp/ktx/*.deb
           toktx --version
       - name: Compress to KTX2
-        run: tools/textures/encode_ktx2.sh
+        run: tools/textures/encode_ktx2.sh --remove-png   # source PNGs made the site ~850 MB and Pages timed out
       - name: Static checks
         run: |
           python -c "import json,glob;[json.load(open(f)) for f in glob.glob('src/**/*.json',recursive=True)+['public/assets/manifest.json']];print('json ok')"
@@ -63,6 +65,7 @@ jobs:
           cp -r index.html src public preview data _site/
           [ -d sourcing ] && cp -r sourcing _site/ || true
           touch _site/.nojekyll
+          du -sh _site; find _site -type f -size +8M -exec du -h {} + | sort -rh | head -15
           echo "{\"commit\":\"${GITHUB_SHA}\",\"built\":\"$(date -u +%FT%TZ)\"}" > _site/build.json
       - name: Model reports (for the visual-check job)
         run: mkdir -p _site/review && cp -r art-src/packs/mercado/models/review _site/review/models 2>/dev/null || true
