@@ -54,7 +54,7 @@ async def main():
         await pg.evaluate("window.open=(u)=>{window.__opened=u}")
         await pg.click('#phApprove'); opened = await pg.evaluate("window.__opened||''")
         await b.close()
-    checks = [('started without errors', not errs), ('155 manifest IDs (149 + 6 plaster colour variants)', info['ids'] == 155),
+    checks = [('started without errors', not errs), ('156 manifest IDs (149 + 6 plaster colour variants + plain cantera)', info['ids'] == 156),
               ('five location looks', info['locs'] == ['mercado', 'japan', 'london', 'woodland', 'town']),
               ('seven weather states', info['wx'] == 7), ('MX-02 spec shown', info['spec'].startswith('MX-02')),
               ('MX-02 loaded', info['status'].startswith('Loaded MX-02')), ('validation ran', len(info['checks']) >= 6),

@@ -1,0 +1,8 @@
+{
+ "kind": "dejoint",
+ "id": "MX-03-P",
+ "base_prefix": "public/assets/packs/mercado/textures/mx_cantera_stone",
+ "mask": "art-src/packs/mercado/textures/review/mx_cantera_stone_joint_mask.png",
+ "out_prefix": "public/assets/packs/mercado/textures/mx_cantera_plain",
+ "notes": "Joint-free cantera for carved parts (fountain bowls and column, mouldings), made from MX-03 by tools/textures/remove_joints.py. Rebuilt after MX-03 whenever MX-03 changes."
+}

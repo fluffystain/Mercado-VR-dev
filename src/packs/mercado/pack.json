@@ -43,6 +43,52 @@
    "fair",
    "overcast",
    "downpour"
+  ],
+  "cameras": [
+   {
+    "name": "church",
+    "pos": [
+     0,
+     1.62,
+     13
+    ],
+    "yaw": 0,
+    "pitch": 0.05,
+    "note": "Across the fountain to the church"
+   },
+   {
+    "name": "fountain",
+    "pos": [
+     4.2,
+     1.62,
+     5.4
+    ],
+    "yaw": 0.66,
+    "pitch": -0.12,
+    "note": "Fountain and benches up close"
+   },
+   {
+    "name": "stalls",
+    "pos": [
+     -6,
+     1.62,
+     2
+    ],
+    "yaw": 1.1,
+    "pitch": -0.05,
+    "note": "Market stalls and vendors"
+   },
+   {
+    "name": "shade",
+    "pos": [
+     -1.5,
+     1.62,
+     8
+    ],
+    "yaw": 1.0,
+    "pitch": -0.08,
+    "note": "Tree shade with people (shadow detail)"
+   }
   ]
  },
  "uses": {
@@ -163,7 +209,26 @@
     "notes": "Stall canopies and back sheets. Neutral tintable: each stall keeps its tarp colour. Repeat gives a 1 m weave tile on the 3.9 x 3.2 m canopy."
    }
   },
-  "models": {},
+  "models": {
+   "fountain": {
+    "id": "MX-08",
+    "lod1": 14,
+    "lod2": 32,
+    "material": {
+     "type": "triplanar",
+     "ashlar": "MX-03",
+     "plain": "MX-03-P",
+     "scale": 1.8,
+     "plainScale": 1.2,
+     "tint": "#f4efe6",
+     "zone": {
+      "rMin": 1.95,
+      "yMax": 0.7
+     }
+    },
+    "notes": "Until mx_fountain.glb exists the procedural fountain is used. Water, spray, sound and collision stay procedural (spec: art-src/packs/mercado/models/mx_fountain.spec.json)."
+   }
+  },
   "environment": {
    "id": "MX-14",
    "maxCloud": 0.6,

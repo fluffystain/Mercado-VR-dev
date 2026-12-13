@@ -17,5 +17,6 @@
   "min_joint": 4000,
   "min_stone": 2000
  },
- "notes": "v1 from ChatGPT (brief batch 1, item 2). Repaired by tools/textures/fix_courses.py (v1r1): the top course was 20% short and there was no joint at the tile edge, so the wall did not tile. Courses equalised to 6 x 209 px and the edge joint added."
+ "notes": "v1 from ChatGPT (brief batch 1, item 2). Repaired by tools/textures/fix_courses.py (v1r1): the top course was 20% short and there was no joint at the tile edge, so the wall did not tile. Courses equalised to 6 x 209 px and the edge joint added.",
+ "upscale": "x2"
 }

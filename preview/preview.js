@@ -63,7 +63,7 @@ function makeRain(N) {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 12), 3));
   g.setAttribute('seed', new THREE.BufferAttribute(seed, 4)); g.setAttribute('cor', new THREE.BufferAttribute(cor, 2)); g.setIndex(new THREE.BufferAttribute(idx, 1));
-  const m = new THREE.ShaderMaterial({ uniforms: { time: { value: 0 }, cpos: { value: new THREE.Vector3() }, rain: { value: 0 }, wind: { value: new THREE.Vector2() }, col: { value: new THREE.Color(.62, .66, .72) } },
+  const m = new THREE.ShaderMaterial({ uniforms: { time: { value: 0 }, cpos: { value: new THREE.Vector3() }, rain: { value: 0 }, wind: { value: new THREE.Vector2() }, col: { value: new THREE.Color(.5, .53, .57) }, lenK: { value: .55 }, widK: { value: .55 }, alphaK: { value: .6 }, soft: { value: 1 } },
     vertexShader: LOOK.RAIN_VS, fragmentShader: LOOK.RAIN_FS, transparent: true, depthWrite: false, fog: false });
   const me = new THREE.Mesh(g, m); me.frustumCulled = false; me.visible = false; scene.add(me); return me;
 }

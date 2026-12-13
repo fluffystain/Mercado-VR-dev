@@ -91,10 +91,14 @@ export function patchBakeable(m, refLum, minShade = 0.62) {
 /** Snapshot of the procedural maps, so the 'procedural' mode can put them back. */
 export function snapshot(m) {
   return { map: m.map, normalMap: m.normalMap, roughnessMap: m.roughnessMap, aoMap: m.aoMap, metalnessMap: m.metalnessMap,
-    roughness: m.roughness, metalness: m.metalness };
+    roughness: m.roughness, metalness: m.metalness, vertexColors: m.vertexColors,
+    color: m.color && m.color.clone ? m.color.clone() : m.color, normalScale: m.normalScale && m.normalScale.clone ? m.normalScale.clone() : m.normalScale };
 }
 export function restore(m, s) {
-  Object.assign(m, s); m.needsUpdate = true;
+  const { color, normalScale, ...rest } = s; Object.assign(m, rest);
+  if (color && m.color && m.color.copy) m.color.copy(color);
+  if (normalScale && m.normalScale && m.normalScale.copy) m.normalScale.copy(normalScale);
+  m.needsUpdate = true;
 }
 /** Which albedo key a surface shows in a mode: 'neutral', 'original', a palette key, or null (procedural). */
 export function albedoFor(mode, variantKey, available) {

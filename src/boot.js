@@ -23,11 +23,16 @@ async function boot() {
   const packs = {};
   await Promise.all(PACK_IDS.map(async id => { packs[id] = await getJSON(`src/packs/${id}/pack.json`); }));
 
+  // comparison mode: the same crowd, stalls and shopping list on every load
+  {
+    let cmp = false; try { cmp = new URLSearchParams(location.search).has('compare'); } catch (e) { /* none */ }
+    if (cmp) { let a = 0x4d455243; Math.random = function mulberry32() { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  }
   // a pack lit by an HDRI takes its sun direction from it, so shadows match the image-based light
   let envParam = null; try { envParam = new URLSearchParams(location.search).get('env'); } catch (e) { /* none */ }
   for (const p of Object.values(packs)) {
     const env = p.uses && p.uses.environment;
-    if (env && env.sun && !env.awaiting && envParam !== 'procedural') p.look.sky.sun = env.sun;
+    if (env && env.sun && !env.awaiting && envParam !== 'procedural') { p.look.sky.sunOriginal = [...p.look.sky.sun]; p.look.sky.sun = env.sun; }
   }
   const byEnv = Object.fromEntries(Object.values(packs).map(p => [p.envId, p]));
   let envId = decodeURIComponent((location.hash || '').slice(1));

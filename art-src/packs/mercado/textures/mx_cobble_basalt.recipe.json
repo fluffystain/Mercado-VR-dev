@@ -12,5 +12,6 @@
   "min_joint": 900,
   "min_stone": 600
  },
- "notes": "v1 from ChatGPT (brief batch 1, item 1). Height from the joint layout: the sandy joints are brighter than the basalt, so brightness-based height would have raised the joints."
+ "notes": "v1 from ChatGPT (brief batch 1, item 1). Height from the joint layout: the sandy joints are brighter than the basalt, so brightness-based height would have raised the joints.",
+ "upscale": "x2"
 }

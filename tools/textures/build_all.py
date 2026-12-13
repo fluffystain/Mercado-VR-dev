@@ -7,6 +7,8 @@ Recipe kinds (all paths relative to the repo root):
                       prep "courses": repair coursed masonry first (tools/textures/fix_courses.py)
   variant             {"kind":"variant", "id", "source", "base"}                    -> delivered colour variant
   derive              {"kind":"derive", "id", "base", "colour", "chroma"?}          -> provisional colour variant
+  model               {"kind":"model", "id", "source", "spec", "licence"}         -> validated, optimised GLB + LODs (skipped until the source exists)
+  dejoint             {"kind":"dejoint", "id", "base_prefix", "mask", "out_prefix"} -> joint-free stone from masonry
 Any recipe may add "upscale": "x2" (Real-ESRGAN, seam-safe, cached; Lanczos when PyTorch is missing).
 Materials are built first, then delivered variants, then derived ones (which need the base albedo).
 A delivered variant recipe for an ID replaces its derive recipe."""
@@ -16,11 +18,16 @@ T = os.path.join(ROOT, 'tools/textures')
 if '--list-upscale' in sys.argv:   # sources that want AI upscaling (for CI to prepare and cache)
     for p in sorted(glob.glob(os.path.join(ROOT, 'art-src', '**', '*.recipe.json'), recursive=True)):
         r = json.load(open(p))
-        if r.get('upscale'): print(os.path.join(ROOT, r['source']))
+        if not (r.get('upscale') and r.get('source', '').lower().endswith(('.png', '.jpg', '.jpeg', '.webp'))): continue
+        src = os.path.join(ROOT, r['source'])
+        if r.get('prep') == 'courses':   # the repaired masonry is what gets upscaled
+            subprocess.run([sys.executable, os.path.join(T, 'fix_courses.py'), src], stdout=subprocess.DEVNULL, check=True)
+            src = os.path.splitext(src)[0] + 'r1.png'
+        print(src)
     sys.exit(0)
 recipes = [(p, json.load(open(p))) for p in sorted(glob.glob(os.path.join(ROOT, 'art-src', '**', '*.recipe.json'), recursive=True))]
 delivered = {r['id'] for _, r in recipes if r.get('kind') == 'variant'}
-order = {'material': 0, 'variant': 1, 'derive': 2}
+order = {'material': 0, 'variant': 1, 'derive': 2, 'dejoint': 3, 'model': 4}
 ok = True
 def upscaled(src, r):
     """AI-upscaled copy of a source (recipe "upscale": "x2"), or extra args noting the fallback."""
@@ -48,6 +55,11 @@ for rp, r in sorted(recipes, key=lambda x: order[x[1].get('kind', 'material')]):
     elif kind == 'variant':
         src, ux = upscaled(A('source'), r)
         cmd = [sys.executable, os.path.join(T, 'variants.py'), 'check', r['id'], src, A('base')] + ux
+    elif kind == 'model':
+        if not os.path.exists(A('source')): print('== skip', r['id'], '(no model delivered yet:', r['source'] + ')'); continue
+        cmd = [sys.executable, os.path.join(ROOT, 'tools/models/process_model.py'), rp]
+    elif kind == 'dejoint':
+        cmd = [sys.executable, os.path.join(T, 'remove_joints.py'), A('base_prefix'), A('mask'), A('out_prefix')]
     else:
         cmd = [sys.executable, os.path.join(T, 'variants.py'), 'derive', r['id'], A('base'), r['colour'], '--chroma', str(r.get('chroma', 0.5))]
     print('==', kind, r['id'], os.path.relpath(rp, ROOT)); ok &= subprocess.run(cmd).returncode == 0

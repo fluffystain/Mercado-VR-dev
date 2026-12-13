@@ -29,6 +29,10 @@ function __devLayoutCapture(){
  const json=JSON.stringify(lay,(k,v)=>typeof v==='number'?Math.round(v*1000)/1000:v);
  __dev.layout=JSON.parse(json);__dev.layoutChecksum=__fnv(2166136261,json).toString(16).padStart(8,'0');}
 const __slotRoot=new THREE.Group();__slotRoot.name='asset-slots';
+/* a block of procedural geometry replaced by one model at pos (e.g. the fountain): collision and water stay procedural */
+function __slotBlock(key,fn,pos){const model=__ASSETS.hasModelSlots()&&__ASSETS.model(key);if(!model)return fn();
+ __VS.suppress++;try{fn();}finally{__VS.suppress--;}
+ if(!__slotRoot.parent)scene.add(__slotRoot);const o=model.clone(true);o.position.set(pos.x||0,pos.y||0,pos.z||0);o.rotation.y=pos.ry||0;__slotRoot.add(o);}
 function __slot(key,fn,map){
  const keyOf=typeof key==='function'?key:()=>key;
  if(!__ASSETS.hasModelSlots())return fn;   // nothing supplied: the procedural builder runs untouched

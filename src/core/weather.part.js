@@ -9,7 +9,8 @@ let wxMode='auto';try{wxMode=localStorage.getItem('mercadoWx')||'auto';}catch(e)
 const WX={state:'fair',from:null,to:null,t:1,dur:50,next:300,c:0,r:0,f:0,w:.3,wet:0,flash:0,thunderT:30,lastWet:-1,envDirty:false};
 const SKY0={zen:[...E.sky.zen],hor:[...E.sky.hor],fog:[...E.sky.fog]};
 function wxSet(s,instant){const S=WSTATES[s];WX.state=s;if(instant){WX.c=S.c;WX.r=S.r;WX.f=S.f;WX.w=S.w;WX.t=1;WX.wet=S.r>0?.9:0;WX.envDirty=true;}else{WX.from={c:WX.c,r:WX.r,f:WX.f,w:WX.w};WX.to=S;WX.t=0;WX.dur=rr2(45,70);}}
-function wxInit(){const seq=WSEQ[ENV_ID]||WSEQ.city;let s;
+function wxInit(){if(window.__compare&&window.__compare.on){WX.next=1e9;wxApply(true);return;}   // comparison mode keeps its fixed weather
+ const seq=WSEQ[ENV_ID]||WSEQ.city;let s;
  if(wxMode==='clear')s=seq.includes('clear')&&ENV_ID!=='woods'?'clear':'fair';else if(wxMode==='rain')s=ENV_ID==='mercado'?'downpour':'rain';
  else{const dry=seq.filter(q=>WSTATES[q].r===0&&q!=='mist'),wetS=seq.filter(q=>WSTATES[q].r>0);s=Math.random()<.2&&wetS.length?wetS[(Math.random()*wetS.length)|0]:dry[(Math.random()*dry.length)|0];}
  wxSet(s,true);WX.next=rr2(300,420);wxApply(true);}
@@ -30,9 +31,10 @@ function wxApply(force,dt=0){const g=sstep(clamp((WX.c-.45)/.55,0,1)),dark=1-.28
  U.hor.value.set(lerp(SKY0.hor[0],ht[0],Math.max(g,mist)),lerp(SKY0.hor[1],ht[1],Math.max(g,mist)),lerp(SKY0.hor[2],ht[2],Math.max(g,mist)));
  scene.fog.density=E.sky.fogD*(1+WX.f);const fk=Math.min(1,g*.8+mist*.9);scene.fog.color.setRGB(lerp(SKY0.fog[0],.6*dark,fk),lerp(SKY0.fog[1],.62*dark,fk),lerp(SKY0.fog[2],.64*dark,fk));
  if(renderer.getClearColor)renderer.setClearColor(scene.fog.color);
- sun.intensity=E.sky.sunI*(1-.87*sstep(clamp((WX.c-.5)/.45,0,1)))*(1-.5*mist);hemiL.intensity=E.sky.hemi*(1+.4*g)+WX.flash*1.6;
- if(!wetMats){wetMats=[];const skip=new Set([M.glass,M.water,M.glow,M.led,M.sheet].filter(Boolean));for(const m of Object.values(M))if(m&&m.isMeshStandardMaterial&&!skip.has(m))wetMats.push([m,m.roughness,m.color.clone()]);}
- if(force||Math.abs(WX.wet-WX.lastWet)>.015){WX.lastWet=WX.wet;const w=WX.wet;for(const[m,r0,c0]of wetMats){m.roughness=r0*(1-.55*w)+.02*w;m.color.copy(c0).multiplyScalar(1-.22*w);}if(puddles){puddles.visible=w>.15;puddles.material.opacity=sstep(clamp((w-.15)/.7,0,1))*.92;}}
+ sun.intensity=E.sky.sunI*(1-.87*sstep(clamp((WX.c-.5)/.45,0,1)))*(1-.5*mist);hemiL.intensity=E.sky.hemi*(1+.4*g)*(globalThis.__lightK?globalThis.__lightK.hemi:1)+WX.flash*1.6;
+ if(!wetMats){wetMats=[];const skip=new Set([M.glass,M.water,M.glow,M.led,M.sheet].filter(Boolean));for(const m of Object.values(M))if(m&&m.isMeshStandardMaterial&&!skip.has(m))wetMats.push([m,m.roughness,m.color.clone()]);
+  for(const m of (__ASSETS.extraMaterials?__ASSETS.extraMaterials():[]))if(m&&m.isMeshStandardMaterial)wetMats.push([m,m.roughness,m.color.clone()]);}
+ if(force||Math.abs(WX.wet-WX.lastWet)>.015){WX.lastWet=WX.wet;const w=WX.wet;if(!(window.__fx&&window.__fx.on))for(const[m,r0,c0]of wetMats){m.roughness=r0*(1-.55*w)+.02*w;m.color.copy(c0).multiplyScalar(1-.22*w);}if(puddles){puddles.visible=w>.15;puddles.material.opacity=sstep(clamp((w-.15)/.7,0,1))*.92*(puddles.userData.opK||1);}}
  if(rainFX){const u=rainFX.material.uniforms;u.rain.value=WX.r;u.wind.value.set(WX.w*1.6,WX.w*.5);rainFX.visible=WX.r>.01;}
  if(grassFX){const u=grassFX.material.uniforms;u.wet.value=WX.wet;u.fogD.value=scene.fog.density;u.fogCol.value.copy(scene.fog.color);u.sunCol.value.copy(sun.color).multiplyScalar(sun.intensity*.24);u.skyCol.value.setRGB(.5,.56,.6).multiplyScalar(hemiL.intensity*1.1);u.wind.value.set(.4+WX.w,.25+WX.w*.6);}
  if(WX.envDirty&&(force||WX.t>=1||!renderer.xr.isPresenting)){WX.envDirty=false;rebuildEnv();}}
@@ -48,7 +50,7 @@ let rainFX=null,grassFX=null,puddles=null,blobs=null;
 function makeRain(){const N={vr:2600,low:2200,medium:4200,high:7000,ultra:9000}[qName]||4200;const seed=new Float32Array(N*16),cor=new Float32Array(N*8),pos=new Float32Array(N*12),idx=new Uint32Array(N*6);
  for(let i=0;i<N;i++){const s=[Math.random(),Math.random(),Math.random(),Math.random()];for(let k=0;k<4;k++){const v=i*4+k;seed.set(s,v*4);cor[v*2]=k&1?1:-1;cor[v*2+1]=k>>1;}idx.set([i*4,i*4+1,i*4+2,i*4+1,i*4+3,i*4+2],i*6);}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('seed',new THREE.BufferAttribute(seed,4));g.setAttribute('cor',new THREE.BufferAttribute(cor,2));g.setIndex(new THREE.BufferAttribute(idx,1));
- const m=new THREE.ShaderMaterial({uniforms:{time:{value:0},cpos:{value:new THREE.Vector3()},rain:{value:0},wind:{value:new THREE.Vector2(.6,.2)},col:{value:new THREE.Color(.62,.66,.72)}},vertexShader:RAIN_VS,fragmentShader:RAIN_FS,transparent:true,depthWrite:false,fog:false});
+ const m=new THREE.ShaderMaterial({uniforms:{time:{value:0},cpos:{value:new THREE.Vector3()},rain:{value:0},wind:{value:new THREE.Vector2(.6,.2)},col:{value:new THREE.Color(.62,.66,.72)},lenK:{value:1},widK:{value:1},alphaK:{value:1},soft:{value:0}},vertexShader:RAIN_VS,fragmentShader:RAIN_FS,transparent:true,depthWrite:false,fog:false});
  const me=new THREE.Mesh(g,m);me.frustumCulled=false;me.renderOrder=5;me.visible=false;scene.add(me);return me;}
 /* grass: blades wrap around the viewer and read a mask of where grass grows */
 const GRASS_VS=__LOOK.GRASS_VS;

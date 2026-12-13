@@ -20,6 +20,7 @@ PACK['uses'] = {'materials': {'plaster': 'MX-02', 'cobble': {'id': 'MX-01', 'rep
                 'models': {'bench': 'SH-56', 'stall.market': 'SH-52'}}
 SHIM = '''
 AssetManager.prototype.loadTexture=async function(url,srgb){const t=new THREE.Texture();t.userData={testUrl:url};return t;};
+AssetManager.prototype._exists=async function(url){return !/_lod[0-9]/.test(url);};
 AssetManager.prototype.loadGLTF=async function(url){const g=new THREE.Group();g.name='TEST:'+url;return {scene:g};};'''
 REF = json.load(open(os.path.join(ROOT, 'data/locations/mercado.json')))
 

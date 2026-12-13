@@ -1,0 +1,16 @@
+{
+ "kind": "model",
+ "id": "MX-08",
+ "title": "Colonial plaza fountain",
+ "source": "art-src/packs/mercado/models/mx_fountain_meshy_source_v1.glb",
+ "spec": "art-src/packs/mercado/models/mx_fountain.spec.json",
+ "licence": {
+  "type": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Meshy",
+  "tool": "Meshy 6 Lite (free plan)",
+  "credit": "Model created with Meshy – CC BY 4.0 License",
+  "generated": null
+ },
+ "notes": "Drop the Meshy export at the source path (untextured GLB). The build validates it against the spec, makes LODs and credits Meshy. If the model is later regenerated on a paid plan, set licence.type to 'Meshy paid (private)' and the credit is no longer required."
+}

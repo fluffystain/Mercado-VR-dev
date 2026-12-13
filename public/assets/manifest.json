@@ -1391,6 +1391,23 @@
    "height": 2048
   },
   {
+   "id": "MX-03-P",
+   "pack": "mercado",
+   "category": "Material (tileable PBR)",
+   "file": "packs/mercado/textures/mx_cantera_plain_{albedo,normal,orm}.ktx2",
+   "usedBy": "MX",
+   "replaces": "Carved stone (fountain bowls and column, mouldings)",
+   "size": "2048x2048",
+   "format": "KTX2 (UASTC normal, ETC1S albedo/ORM)",
+   "alpha": "No",
+   "lod": "Mips; 1K build for Low/VR",
+   "source": "Derived from MX-03 (joints removed by tools/textures/remove_joints.py)",
+   "priority": "P2",
+   "width": 2048,
+   "height": 2048,
+   "variantOf": "MX-03"
+  },
+  {
    "id": "MX-04",
    "pack": "mercado",
    "category": "Material (tileable PBR)",
@@ -1463,14 +1480,15 @@
    "file": "packs/mercado/models/mx_fountain.glb",
    "usedBy": "MX",
    "replaces": "Cylinder fountain",
-   "size": "4k tris",
-   "format": "glTF binary, Meshopt + KTX2",
+   "size": "LOD0 12k / LOD1 5k / LOD2 1.5k tris (max 20k / 8k / 2.5k)",
+   "format": "glTF binary, Meshopt; untextured (triplanar MX-03 / MX-03-P in engine)",
    "alpha": "No",
    "lod": "LOD0/1/2",
-   "source": "AI reference -> image-to-3D or modeller -> glTF",
+   "source": "Meshy 6 Lite image-to-3D (free plan: CC BY 4.0, credit Meshy) from a ChatGPT reference; spec art-src/packs/mercado/models/mx_fountain.spec.json",
    "priority": "P2",
-   "prompt": "Product-style 3D modelling reference: three-quarter view and front view of the same object side by side, plain light grey background, even studio lighting, realistic materials, no text, no branding, colonial plaza fountain, octagonal stone basin with a carved central column and two small spouts, worn cantera stone, cinematic stylised realism: realistic materials and light, slightly simplified shapes and surface detail, clean readable silhouettes, gently heightened colour separation, no photographic noise",
-   "trisBudget": 4000
+   "prompt": "Product-style 3D modelling reference: a single colonial Mexican plaza fountain, three-quarter view from about 30 degrees above, the whole object with a 10% margin, plain light grey background, soft even studio lighting, no cast shadow, no water, completely dry, no text, no branding, carved cantera stone, octagonal basin 5.1 m across and 0.63 m high with a moulded coping, a turned baluster column rising from the centre carrying a wide shallow lower bowl 2.1 m across at 1.6 to 1.95 m, a slender upper column carrying a small upper bowl 1.0 m across at 2.4 to 2.6 m, a carved finial on top, overall height 2.8 m, the bowls visibly hollow and open at the top, weathered softened edges, cinematic stylised realism: realistic materials and light, slightly simplified shapes and surface detail, clean readable silhouettes",
+   "trisBudget": 12000,
+   "spec": "art-src/packs/mercado/models/mx_fountain.spec.json"
   },
   {
    "id": "MX-09",

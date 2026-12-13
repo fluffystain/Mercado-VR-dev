@@ -47,5 +47,9 @@
  "core/ambience.part.js",
  "core/post.part.js",
  "sim/game-flow.part.js",
+ "core/gfx.part.js",
+ "core/lighting.part.js",
+ "core/effects/remaster-fx.part.js",
+ "core/compare.part.js",
  "core/loop.part.js"
 ]

@@ -1,0 +1,103 @@
+{
+ "id": "MX-08",
+ "title": "Colonial plaza fountain",
+ "notes": "Measured from the current fountain (src/packs/mercado/build.part.js). Metres, +Y up, origin at the centre of the basin on the plaza surface. The church is to the north (-Z).",
+ "dimensions": {
+  "height_target": 2.8,
+  "height_min": 2.6,
+  "height_max": 3.1,
+  "basin": {
+   "shape": "regular octagon",
+   "corners_point_along": "+X, -X, +Z, -Z",
+   "across_flats_outer": 5.12,
+   "across_corners_outer": 5.54,
+   "across_flats_inner": 4.28,
+   "wall_height": 0.55,
+   "coping_top": 0.63,
+   "coping_depth": 0.46,
+   "wall_thickness": 0.34
+  },
+  "column": {
+   "base_diameter": 1.1,
+   "height": 1.82,
+   "waist_diameter": 0.6
+  },
+  "lower_bowl": {
+   "diameter": 2.1,
+   "underside": 1.62,
+   "rim": 1.99,
+   "depth_inside": 0.15
+  },
+  "upper_column": {
+   "diameter": 0.45,
+   "from": 1.75,
+   "to": 2.45
+  },
+  "upper_bowl": {
+   "diameter": 1.0,
+   "underside": 2.42,
+   "rim": 2.66
+  },
+  "finial": {
+   "diameter": 0.24,
+   "top": 2.78
+  },
+  "tiers": "octagonal basin plus two bowls (lower 2.1 m, upper 1.0 m)",
+  "collision_square": 5.2,
+  "footprint_max": 5.6,
+  "clear_radius": 2.85
+ },
+ "collision": {
+  "type": "box",
+  "x": [
+   -2.6,
+   2.6
+  ],
+  "z": [
+   -2.6,
+   2.6
+  ],
+  "note": "Gameplay collision stays as it is in the game; the model only has to fit inside it (octagon corners may reach 2.8 m, as now)."
+ },
+ "triangles": {
+  "source_max": 300000,
+  "lod0_target": 12000,
+  "lod0_max": 20000,
+  "lod1_target": 5000,
+  "lod1_max": 8000,
+  "lod2_target": 1500,
+  "lod2_max": 2500,
+  "use": {
+   "desktop (Medium and up)": "LOD0 within 14 m, LOD1 to 32 m, LOD2 beyond",
+   "mobile (Low)": "LOD1 within 32 m, LOD2 beyond",
+   "Quest 3 (VR)": "LOD1 within 32 m, LOD2 beyond"
+  }
+ },
+ "water": {
+  "note": "The model is dry stone only. The engine adds animated water at these levels (adjusted to the model by the preview's water calibration).",
+  "basin": {
+   "y": 0.42,
+   "radius": 2.2,
+   "shape": "octagon"
+  },
+  "lower_bowl": {
+   "y": 1.9,
+   "radius": 0.98
+  },
+  "upper_bowl": {
+   "y": 2.6,
+   "radius": 0.45
+  },
+  "sheet": {
+   "from_y": 1.67,
+   "to_y": 0.45,
+   "radius_top": 1.02,
+   "radius_bottom": 1.12
+  }
+ },
+ "material": {
+  "engine": "triplanar cantera: MX-03 ashlar on the basin walls (radius > 1.9 m and below 0.7 m), MX-03-P plain cantera on carved parts",
+  "uv_required": false,
+  "textures_required": false
+ }
+}

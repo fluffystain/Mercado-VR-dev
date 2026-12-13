@@ -2,12 +2,13 @@
    and run as one module together with the other fragments: do not import it directly. */
 /* ---------------- static batching ---------------- */
 await prog(40,'Building the plaza…');
-const CHUNK=E.big?48:0;const batches=new Map(),geoCache=new Map(),_col=new THREE.Color();
+const CHUNK=E.big?48:0;const batches=new Map(),altBatches=new Map(),geoCache=new Map(),_col=new THREE.Color();
+const __altRoot=new THREE.Group();__altRoot.name='original-geometry';__altRoot.visible=false;   // procedural parts replaced by models, for the original/remastered toggle
 const B=(w,h,d)=>{const k='b'+w+','+h+','+d;if(!geoCache.has(k))geoCache.set(k,new THREE.BoxGeometry(w,h,d));return geoCache.get(k);};
 const C=(rt,rb,h,s=10)=>{const k='c'+rt+','+rb+','+h+','+s;if(!geoCache.has(k))geoCache.set(k,new THREE.CylinderGeometry(rt,rb,h,s));return geoCache.get(k);};
 function mat4(x,y,z,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1){return new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),new THREE.Vector3(sx,sy,sz));}
 function put(geo,mt,P,x=0,y=0,z=0,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1,tint=0xffffff){
- if(__VS.suppress)return;__devPut(geo,mt,P,x,y,z,rx,ry,rz,sx,sy,sz,tint);
+ const alt=__VS.suppress>0;if(!alt)__devPut(geo,mt,P,x,y,z,rx,ry,rz,sx,sy,sz,tint);   // a model replaces this part: keep it hidden for the original look
  {const hf=__ASSETS.hyb&&__ASSETS.hyb.get(mt);if(hf)mt=hf(tint,__VS.hero);}   // hybrid materials: pick the regional colour variant (core/hybrid.js)
  const g=geo.index?geo.toNonIndexed():geo.clone();
  for(const k of Object.keys(g.attributes))if(k!=='position'&&k!=='normal'&&k!=='uv')g.deleteAttribute(k);
@@ -16,8 +17,9 @@ function put(geo,mt,P,x=0,y=0,z=0,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1,tint=0xffffff){
  const m=mat4(x,y,z,rx,ry,rz,sx,sy,sz);if(P)m.premultiply(P);g.applyMatrix4(m);g.clearGroups();
  _col.set(tint);const ca=new Float32Array(n*3);for(let i=0;i<n;i++){ca[i*3]=_col.r;ca[i*3+1]=_col.g;ca[i*3+2]=_col.b;}g.setAttribute('color',new THREE.BufferAttribute(ca,3));
  let key=mt;if(CHUNK){g.computeBoundingBox();const bb=g.boundingBox;key=mt.uuid+':'+Math.floor((bb.min.x+bb.max.x)/2/CHUNK)+':'+Math.floor((bb.min.z+bb.max.z)/2/CHUNK);}
- let L=batches.get(key);if(!L){L=[];L.mt=mt;batches.set(key,L);}L.push(g);}
-function flushStatic(){for(const[,L]of batches){const mt=L.mt,m=mergeGeometries(L,false);if(!m)continue;const mesh=new THREE.Mesh(m,mt);mesh.matrixAutoUpdate=false;mesh.updateMatrix();mesh.receiveShadow=true;mesh.castShadow=!mt.userData.noCast&&mt!==M.glow;scene.add(mesh);}batches.clear();}
+ const BM=alt?altBatches:batches;let L=BM.get(key);if(!L){L=[];L.mt=mt;BM.set(key,L);}L.push(g);}
+function flushStatic(){for(const[BM,root]of[[batches,scene],[altBatches,__altRoot]]){for(const[,L]of BM){const mt=L.mt,m=mergeGeometries(L,false);if(!m)continue;const mesh=new THREE.Mesh(m,mt);mesh.matrixAutoUpdate=false;mesh.updateMatrix();mesh.receiveShadow=true;mesh.castShadow=!mt.userData.noCast&&mt!==M.glow;root.add(mesh);}BM.clear();}
+ if(__altRoot.children.length&&!__altRoot.parent)scene.add(__altRoot);}
 const wp=(P,x,z)=>new THREE.Vector3(x,0,z).applyMatrix4(P);
 function wbox(P,mt,x0,x1,y0,y1,z0,z1,tint,tile=3){const w=x1-x0,h=y1-y0,d=z1-z0;if(w<1e-4||h<1e-4||d<1e-4)return;const g=new THREE.BoxGeometry(w,h,d);g.translate((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);
  const p=g.attributes.position,nr=g.attributes.normal,uv=g.attributes.uv;for(let i=0;i<p.count;i++){const ax=Math.abs(nr.getX(i)),ay=Math.abs(nr.getY(i));let u,v;if(ay>.5){u=p.getX(i);v=p.getZ(i);}else if(ax>.5){u=p.getZ(i);v=p.getY(i);}else{u=p.getX(i);v=p.getY(i);}uv.setXY(i,u/tile,v/tile);}

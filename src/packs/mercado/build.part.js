@@ -62,9 +62,10 @@ put(B(1.1,.34,.03),plateMat('CALLEJÓN DEL SOL'),null,21.96,3.2,-2.9,0,-Math.PI/
  put(C(3.2,3.2,2,16),M.plaster,null,0,11,-36,0,0,0,1,1,1,Y);put(G.hemi,M.tile,null,0,12,-36,0,0,0,3.2,3,3.2);put(C(.5,.6,1.2,8),M.plaster,null,0,15.4,-36,0,0,0,1,1,1,W);
  for(let k=0;k<3;k++)wbox(P,M.stone,-3.2+k*.25,3.2-k*.25,0,.16+k*.16,.2,1.45-k*.4,'#d8cfbe');
  obs(-3.3,3.3,-24,-22.5);__VS.hero=null;}
+__slotBlock('fountain',()=>{   // MX-08: a fountain model replaces the stone; water, collision and spray stay as they are
 for(let i=0;i<8;i++){const a=i*Math.PI/4+Math.PI/8;put(B(1.95,.55,.34),M.stone,null,Math.sin(a)*2.31,.275,Math.cos(a)*2.31,0,a,0,1,1,1,'#e3dccb');put(B(2.0,.08,.46),M.stone,null,Math.sin(a)*2.33,.59,Math.cos(a)*2.33,0,a,0,1,1,1,'#d8cfbc');}
 const waterMesh=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,.04,8),M.water);waterMesh.position.y=.42;waterMesh.rotation.y=Math.PI/8;waterMesh.receiveShadow=true;scene.add(waterMesh);
-put(G.ped,M.stone,null,0,0,0,0,0,0,1.1,1.3,1.1,'#e3dccb');put(G.bowl,M.stone,null,0,1.62,0,0,0,0,1.05,1.1,1.05,'#e3dccb');put(G.ped,M.stone,null,0,1.75,0,0,0,0,.45,.5,.45,'#e3dccb');put(G.bowl,M.stone,null,0,2.42,0,0,0,0,.5,.7,.5,'#e3dccb');put(G.sph,M.stone,null,0,2.62,0,0,0,0,.12,.16,.12,'#e3dccb');
+put(G.ped,M.stone,null,0,0,0,0,0,0,1.1,1.3,1.1,'#e3dccb');put(G.bowl,M.stone,null,0,1.62,0,0,0,0,1.05,1.1,1.05,'#e3dccb');put(G.ped,M.stone,null,0,1.75,0,0,0,0,.45,.5,.45,'#e3dccb');put(G.bowl,M.stone,null,0,2.42,0,0,0,0,.5,.7,.5,'#e3dccb');put(G.sph,M.stone,null,0,2.62,0,0,0,0,.12,.16,.12,'#e3dccb');},{x:0,z:0});
 {const wm=new THREE.MeshStandardMaterial({color:0xcfe8f0,roughness:.1,transparent:true,opacity:.35,depthWrite:false});const sheet=new THREE.Mesh(new THREE.CylinderGeometry(1.02,1.12,1.22,24,1,true),wm);sheet.position.y=1.06;scene.add(sheet);M.sheet=wm;
  const disk=new THREE.Mesh(new THREE.CylinderGeometry(.98,.98,.02,24),M.water);disk.position.y=1.9;scene.add(disk);}
 obs(-2.6,2.6,-2.6,2.6);

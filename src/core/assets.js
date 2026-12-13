@@ -65,13 +65,28 @@ export class AssetManager {
     }
     for (const [slot, spec] of Object.entries(uses.models || {})) {
       const o = typeof spec === 'string' ? { id: spec } : spec;
-      jobs.push(this.loadModel(o.id).then(g => { if (g) this.models.set(slot, this._prepModel(g.scene, o)); }));
+      jobs.push(this._modelSlot(slot, typeof o === 'string' ? { id: o } : o));
     }
     if (uses.environment && !uses.environment.awaiting && AssetManager.param('env') !== 'procedural') jobs.push(this._envAttach(uses.environment));
     await Promise.all(jobs);
     if (jobs.length) this.info('attached', `${this.materialSets.size} material sets, ${this.models.size} models`);
+    this._credits(uses).catch(() => {});
   }
 
+  /** Original/remastered toggle (core/gfx.part.js): every asset seam goes back to the procedural look and back. */
+  setRemastered(r) {
+    if (this.remastered === r) return; const first = this.remastered === undefined; this.remastered = r;
+    if (first && r) return;   // the remastered state is what attach/applyMaterialSlots already built
+    for (const a of this._applied || []) {
+      if (r) { applySet(a.m, a.set, a.options); if (a.u) a.u.hBake.value = 1; }
+      else { restore(a.m, a.snap); if (a.u) a.u.hBake.value = 0; }
+    }
+    if (this.hybrids.size) {
+      if (!r) { if (this.look !== 'procedural') this._lookRem = this.look; this.setLook('procedural'); }
+      else this.setLook(this._lookRem || 'palette');
+    }
+    for (const f of this._modelToggles || []) f(r);
+  }
   static param(name) { try { return new URLSearchParams(location.search).get(name); } catch (e) { return null; } }
   /** A material set from its preferred source. Poly Haven files carry the suffix _ph; the bespoke
    *  files keep the manifest names. ?src=bespoke or ?src=polyhaven overrides the pack for comparison.
@@ -84,6 +99,24 @@ export class AssetManager {
       if (set) { set.source = sfx ? 'polyhaven' : 'bespoke'; this.info(o.id, 'material from ' + set.source); return set; }
     }
     return null;
+  }
+
+  /** Credits for the assets in use: licences that ask for credit (ATTRIBUTION.json, written by the model
+   *  pipeline, e.g. Meshy free-plan models under CC BY 4.0) and Poly Haven for its CC0 assets. Shown on the start menu. */
+  async _credits(uses) {
+    const lines = [], used = [...this.models.keys()].map(k => (uses.models[k] || {}).id || uses.models[k]);
+    if (used.length && await this._exists(this.base + 'ATTRIBUTION.json')) {
+      const a = await (await fetch(this.base + 'ATTRIBUTION.json')).json();
+      for (const x of a.items || []) if (used.includes(x.id) && x.credit) lines.push(`${x.title}: ${x.credit}`);
+    }
+    const ph = [...this.materialSets.values()].some(v => v.set.source === 'polyhaven') || (uses.environment && uses.environment.source === 'polyhaven' && this.env);
+    if (ph) lines.push('Textures and sky: Powered by Poly Haven (CC0)');
+    this.credits = lines;
+    const menu = typeof document !== 'undefined' && document.getElementById('menu');
+    if (!lines.length || !menu) return;
+    let el = document.getElementById('assetCredits');
+    if (!el) { el = document.createElement('p'); el.id = 'assetCredits'; el.className = 'small'; el.style.opacity = '.75'; (menu.firstElementChild || menu).appendChild(el); }
+    el.textContent = 'Credits: ' + lines.join(' · ');
   }
 
   /* ---------- environment (HDRI image-based lighting) ---------- */
@@ -100,7 +133,7 @@ export class AssetManager {
   }
   /** The HDRI environment for the current cloud cover, or null to use the procedural sky's. */
   envFor(renderer, cloud) {
-    const v = this.env; if (!v || cloud > v.maxCloud) return null;
+    const v = this.env; if (!v || cloud > v.maxCloud || this.remastered === false) return null;
     if (!v.pmrem) { try { const pm = new THREE.PMREMGenerator(renderer); v.pmrem = pm.fromEquirectangular(v.tex).texture; pm.dispose(); } catch (err) { this.warn('environment', err); this.env = null; return null; } }
     return v.pmrem;
   }
@@ -110,12 +143,16 @@ export class AssetManager {
   model(slot) { return this.models.get(slot) || null; }
   /** Replace the maps of procedural materials (by their key in the game's M table). */
   applyMaterialSlots(M) {
+    this._applied = [];
     for (const [slot, { set, options }] of this.materialSets) {
       const m = M[slot];
       if (!m) { this.warn('material slot', 'no material named ' + slot); continue; }
+      const snap = snapshot(m);   // the procedural look, for the original/remastered toggle
       applySet(m, set, options);
       // a pre-coloured texture on an ordinary slot: keep only the lightness of the game's colour (no double tint)
-      if (options.tint === 'lightness') patchBakeable(m, luminance(toLinear(options.refTint || '#ffffff')), options.minShade ?? 0.62).hBake.value = 1;
+      let u = null;
+      if (options.tint === 'lightness') { u = patchBakeable(m, luminance(toLinear(options.refTint || '#ffffff')), options.minShade ?? 0.62); u.hBake.value = 1; }
+      this._applied.push({ m, set, options, snap, u });
     }
     for (const h of this.hybrids.values()) this._hybridBind(h, M);
     if (this.hybrids.size) this._lookControls();
@@ -225,6 +262,8 @@ export class AssetManager {
     this.look = mode; this._lookToast(mode);
     return mode;
   }
+  /** Materials the asset system created (hybrid colour variants, hero materials), for systems such as wetness. */
+  extraMaterials() { const out = []; for (const h of this.hybrids.values()) out.push(...h.mats, ...Object.values(h.heroMats)); return out; }
   sourceState() {
     const mats = {}; for (const [slot, { set }] of this.materialSets) mats[slot] = set.source || 'bespoke';
     return { materials: mats, environment: this.env ? { id: this.env.spec.id, slug: this.env.spec.slug || null, maxCloud: this.env.maxCloud } : null };
@@ -361,6 +400,70 @@ export class AssetManager {
     scene.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
     if (o.scale) scene.scale.setScalar(o.scale);
     return scene;
+  }
+
+  /** A model slot: LOD files (<file>, _lod1, _lod2) chosen by tier, normals creased if the export has none,
+   *  and an engine material (triplanar stone) for untextured models such as Meshy free-plan exports. */
+  async _modelSlot(slot, o) {
+    const e = this.entry(o.id); if (!e) { this.warn(o.id, 'not in manifest'); return; }
+    const url = this.files(e).main, lod = n => url.replace(/\.glb$/i, `_lod${n}.glb`);
+    const want = this.lowRes ? [lod(1), lod(2)] : [url, lod(1), lod(2)];
+    const got = [];
+    for (const u of want) { if (await this._exists(u)) { const g = await this.loadGLTF(u); if (g) got.push(g.scene); } }
+    if (!got.length) { this.info(slot, `${o.id}: no model file yet, procedural kept`); return; }
+    let mat = null;
+    if (o.material && o.material.type === 'triplanar') mat = await this._triplanar(o.material);
+    const { toCreasedNormals } = await import(addonURL('utils/BufferGeometryUtils.js')).catch(() => ({}));
+    for (const s of got) s.traverse(m => {
+      if (!m.isMesh) return;
+      if (!m.geometry.attributes.normal && toCreasedNormals) m.geometry = toCreasedNormals(m.geometry, Math.PI / 6);
+      else if (!m.geometry.attributes.normal) m.geometry.computeVertexNormals();
+      if (mat) m.material = mat;
+      m.castShadow = m.receiveShadow = true;
+    });
+    let root;
+    if (got.length > 1) {
+      root = new THREE.LOD(); root.autoUpdate = true;
+      const dist = this.lowRes ? [0, o.lod2 || 32] : [0, o.lod1 || 14, o.lod2 || 32];
+      got.forEach((s, i) => root.addLevel(s, dist[i] ?? 60));
+    } else root = got[0];
+    root.name = 'slot:' + slot;
+    this.models.set(slot, this._prepModel(root, o));
+    this.info(slot, `${o.id}: ${got.length} LOD level(s)${mat ? ', triplanar ' + o.material.ashlar + '/' + (o.material.plain || o.material.ashlar) : ''}`);
+  }
+
+  /** Triplanar stone: world-space projection, so models without UVs (untextured Meshy exports) take our
+   *  tileable PBR sets at true scale. Two sets: ashlar blocks in a zone (e.g. the basin walls), plain stone elsewhere. */
+  async _triplanar(spec) {
+    const A = await this.loadMaterialSet(spec.ashlar); const P = spec.plain ? (await this.loadMaterialSet(spec.plain, '', { quiet: true })) || A : A;
+    if (!A) { this.warn('triplanar', 'no ' + spec.ashlar + ' maps'); return null; }
+    const wrap = t => { if (t) { t.wrapS = t.wrapT = THREE.RepeatWrapping; } return t; };
+    [A.map, A.normalMap, A.orm, P.map, P.normalMap, P.orm].forEach(wrap);
+    const z = spec.zone || {}, U = {
+      tA: { value: A.map }, nA: { value: A.normalMap }, oA: { value: A.orm }, tP: { value: P.map }, nP: { value: P.normalMap }, oP: { value: P.orm },
+      sA: { value: 1 / (spec.scale || 3) }, sP: { value: 1 / (spec.plainScale || spec.scale || 2) },
+      zr: { value: z.rMin ?? 1.9 }, zy: { value: z.yMax ?? 0.7 }, zc: { value: new THREE.Vector2(...(z.center || [0, 0])) } };
+    const m = new THREE.MeshStandardMaterial({ color: new THREE.Color(spec.tint || 0xffffff), roughness: 1, metalness: 0 });
+    m.onBeforeCompile = sh => {
+      Object.assign(sh.uniforms, U);
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vTP;varying vec3 vTN;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvTP=(modelMatrix*vec4(transformed,1.)).xyz;vTN=normalize(mat3(modelMatrix)*objectNormal);');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+uniform sampler2D tA;uniform sampler2D nA;uniform sampler2D oA;uniform sampler2D tP;uniform sampler2D nP;uniform sampler2D oP;
+uniform float sA;uniform float sP;uniform float zr;uniform float zy;uniform vec2 zc;varying vec3 vTP;varying vec3 vTN;
+vec3 tpW(vec3 N){vec3 b=pow(abs(N),vec3(4.));return b/(b.x+b.y+b.z);}
+vec4 tri(sampler2D t,vec3 p,vec3 w,float s){return texture2D(t,p.zy*s)*w.x+texture2D(t,p.xz*s)*w.y+texture2D(t,p.xy*s)*w.z;}
+vec3 triN(sampler2D t,vec3 p,vec3 N,vec3 w,float s){vec3 x=texture2D(t,p.zy*s).xyz*2.-1.,y=texture2D(t,p.xz*s).xyz*2.-1.,z=texture2D(t,p.xy*s).xyz*2.-1.;
+ x=vec3(x.xy+N.zy,abs(x.z)*N.x);y=vec3(y.xy+N.xz,abs(y.z)*N.y);z=vec3(z.xy+N.xy,abs(z.z)*N.z);return normalize(x.zyx*w.x+y.xzy*w.y+z.xyz*w.z);}
+float tZone(){return step(zr,length(vTP.xz-zc))*step(vTP.y,zy);}`)
+        .replace('#include <map_fragment>', `{vec3 w=tpW(vTN);float k=tZone();diffuseColor.rgb*=mix(tri(tP,vTP,w,sP).rgb,tri(tA,vTP,w,sA).rgb,k);}`)
+        .replace('#include <roughnessmap_fragment>', `float roughnessFactor=roughness;{vec3 w=tpW(vTN);float k=tZone();vec3 o=mix(tri(oP,vTP,w,sP).rgb,tri(oA,vTP,w,sA).rgb,k);roughnessFactor*=o.g;diffuseColor.rgb*=mix(1.,o.r,.7);}`)
+        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+{vec3 N=normalize(vTN),w=tpW(N);float k=tZone();vec3 wn=normalize(mix(triN(nP,vTP,N,w,sP),triN(nA,vTP,N,w,sA),k));normal=normalize((viewMatrix*vec4(wn,0.)).xyz);}`);
+    };
+    m.customProgramCacheKey = () => 'triplanar-stone-1';
+    m.userData.triplanar = spec;
+    return m;
   }
 
   /* ---------- housekeeping ---------- */
