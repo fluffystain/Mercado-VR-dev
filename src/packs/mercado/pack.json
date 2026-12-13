@@ -225,54 +225,167 @@
     "id": "MX-08",
     "lod1": 14,
     "lod2": 32,
-    "material": {
-     "type": "triplanar",
-     "ashlar": "MX-03",
-     "plain": "MX-03-P",
-     "scale": 1.8,
-     "plainScale": 1.2,
-     "tint": "#f4efe6",
-     "zone": {
-      "rMin": 1.25,
-      "yMax": 0.78
-     }
-    },
-    "notes": "Meshy v1 (compact garden fountain, 3.3 m basin at 2.8 m tall). The plinth fills the gap to the unchanged 5.2 m collision box; water levels were measured from the model (tools/models/inspect_mesh.py). Until the GLB is built the procedural fountain is used; the original look restores it and its water.",
-    "plinth": {
-     "apothem": 2.35,
-     "height": 0.17,
-     "chamfer": 0.04
-    },
-    "water": {
-     "basin": {
-      "y": 0.62,
-      "r": 1.43
+    "default": "hybrid",
+    "notes": "MX-08 under review: ?fountain=hybrid (default) | meshy | procedural. Hybrid = the Meshy carved column, bowls and finial (trimmed out of its compact basin) in a procedural moulded octagonal basin at the original 5.12 m footprint and water level. Meshy = the whole model at 2.8 m on a cantera plinth. Water levels measured with tools/models/inspect_mesh.py.",
+    "variants": {
+     "hybrid": {
+      "material": {
+       "type": "triplanar",
+       "ashlar": "MX-03",
+       "plain": "MX-03-P",
+       "scale": 1.8,
+       "plainScale": 1.2,
+       "tint": "#f4efe6",
+       "zone": {
+        "rMin": 1.95,
+        "yMax": 0.7
+       }
+      },
+      "trim": {
+       "rKeep": 1.2,
+       "footR": 0.5,
+       "yMin": 0.4
+      },
+      "basin": {
+       "profile": [
+        [
+         2.6,
+         0
+        ],
+        [
+         2.6,
+         0.08
+        ],
+        [
+         2.5,
+         0.12
+        ],
+        [
+         2.48,
+         0.46
+        ],
+        [
+         2.54,
+         0.5
+        ],
+        [
+         2.6,
+         0.55
+        ],
+        [
+         2.6,
+         0.6
+        ],
+        [
+         2.56,
+         0.63
+        ],
+        [
+         2.12,
+         0.63
+        ],
+        [
+         2.1,
+         0.6
+        ],
+        [
+         2.14,
+         0.56
+        ],
+        [
+         2.14,
+         0.3
+        ],
+        [
+         0.0,
+         0.3
+        ]
+       ]
+      },
+      "water": {
+       "basin": {
+        "y": 0.5,
+        "r": 2.3,
+        "rot": 0
+       },
+       "bowl": {
+        "y": 1.64,
+        "r": 0.71
+       },
+       "upper": {
+        "y": 2.32,
+        "r": 0.35
+       },
+       "sheet": {
+        "top": 1.66,
+        "bottom": 0.5,
+        "rTop": 0.96,
+        "rBottom": 1.06
+       },
+       "upperSheet": {
+        "top": 2.36,
+        "bottom": 1.64,
+        "rTop": 0.41,
+        "rBottom": 0.47
+       },
+       "ring": 1.03,
+       "spray": {
+        "r": 0.96,
+        "y": 1.62,
+        "spread": 0.32
+       }
+      }
      },
-     "bowl": {
-      "y": 1.64,
-      "r": 0.71
-     },
-     "upper": {
-      "y": 2.32,
-      "r": 0.35
-     },
-     "sheet": {
-      "top": 1.66,
-      "bottom": 0.62,
-      "rTop": 0.96,
-      "rBottom": 1.06
-     },
-     "upperSheet": {
-      "top": 2.36,
-      "bottom": 1.64,
-      "rTop": 0.41,
-      "rBottom": 0.47
-     },
-     "ring": 1.03,
-     "spray": {
-      "r": 0.96,
-      "y": 1.62,
-      "spread": 0.32
+     "meshy": {
+      "material": {
+       "type": "triplanar",
+       "ashlar": "MX-03",
+       "plain": "MX-03-P",
+       "scale": 1.8,
+       "plainScale": 1.2,
+       "tint": "#f4efe6",
+       "zone": {
+        "rMin": 1.25,
+        "yMax": 0.78
+       }
+      },
+      "plinth": {
+       "apothem": 2.35,
+       "height": 0.17,
+       "chamfer": 0.04
+      },
+      "water": {
+       "basin": {
+        "y": 0.62,
+        "r": 1.43
+       },
+       "bowl": {
+        "y": 1.64,
+        "r": 0.71
+       },
+       "upper": {
+        "y": 2.32,
+        "r": 0.35
+       },
+       "sheet": {
+        "top": 1.66,
+        "bottom": 0.62,
+        "rTop": 0.96,
+        "rBottom": 1.06
+       },
+       "upperSheet": {
+        "top": 2.36,
+        "bottom": 1.64,
+        "rTop": 0.41,
+        "rBottom": 0.47
+       },
+       "ring": 1.03,
+       "spray": {
+        "r": 0.96,
+        "y": 1.62,
+        "spread": 0.32
+       }
+      }
      }
     }
    }

@@ -65,7 +65,7 @@ export class AssetManager {
     }
     for (const [slot, spec] of Object.entries(uses.models || {})) {
       const o = typeof spec === 'string' ? { id: spec } : spec;
-      jobs.push(this._modelSlot(slot, typeof o === 'string' ? { id: o } : o));
+      jobs.push(this._modelSlot(slot, this._slotVariant(slot, typeof o === 'string' ? { id: o } : o)));
     }
     if (uses.environment && !uses.environment.awaiting && AssetManager.param('env') !== 'procedural') jobs.push(this._envAttach(uses.environment));
     await Promise.all(jobs);
@@ -141,7 +141,15 @@ export class AssetManager {
   /* ---------- game-facing ---------- */
   hasModelSlots() { return !!(this.pack && this.pack.uses && Object.keys(this.pack.uses.models || {}).length); }
   model(slot) { return this.models.get(slot) || null; }
-  slotOptions(slot) { const o = this.pack && this.pack.uses && this.pack.uses.models && this.pack.uses.models[slot]; return typeof o === 'string' ? { id: o } : (o || null); }
+  slotOptions(slot) { if (this._slotOpts && this._slotOpts[slot]) return this._slotOpts[slot];
+    const o = this.pack && this.pack.uses && this.pack.uses.models && this.pack.uses.models[slot]; return typeof o === 'string' ? { id: o } : (o || null); }
+  /** A slot with variants (e.g. fountain: hybrid / meshy) picks one: ?<slot>=<variant>, else its default; 'procedural' = no model. */
+  _slotVariant(slot, o) {
+    let r = o;
+    if (o.variants) { const want = AssetManager.param(slot) || o.default || Object.keys(o.variants)[0];
+      r = want === 'procedural' ? { ...o, procedural: true } : { ...o, ...(o.variants[want] || {}), variant: want }; delete r.variants; }
+    (this._slotOpts = this._slotOpts || {})[slot] = r; return r;
+  }
   /** Replace the maps of procedural materials (by their key in the game's M table). */
   applyMaterialSlots(M) {
     this._applied = [];
@@ -406,6 +414,7 @@ export class AssetManager {
   /** A model slot: LOD files (<file>, _lod1, _lod2) chosen by tier, normals creased if the export has none,
    *  and an engine material (triplanar stone) for untextured models such as Meshy free-plan exports. */
   async _modelSlot(slot, o) {
+    if (o.procedural) { this.info(slot, 'procedural (chosen)'); return; }
     const e = this.entry(o.id); if (!e) { this.warn(o.id, 'not in manifest'); return; }
     const url = this.files(e).main, lod = n => url.replace(/\.glb$/i, `_lod${n}.glb`);
     const want = this.lowRes ? [lod(1), lod(2)] : [url, lod(1), lod(2)];
@@ -422,7 +431,9 @@ export class AssetManager {
       if (mat) m.material = mat;
       m.castShadow = m.receiveShadow = true;
     });
+    if (o.trim) for (const s of got) this._trim(s, o.trim);
     let root;
+    const basin = o.basin && mat ? this._latheBasin(o.basin, mat) : null;
     const plinth = o.plinth && mat ? (() => { const p = o.plinth, k = 1 / Math.cos(Math.PI / 8);
       const g = new THREE.CylinderGeometry(p.apothem * k - (p.chamfer ?? .03), p.apothem * k, p.height, 8, 1); g.translate(0, p.height / 2, 0);
       const m = new THREE.Mesh(g, mat); m.rotation.y = Math.PI / 8 + (p.rotate || 0); m.castShadow = false; m.receiveShadow = true; m.name = 'plinth'; return m; })() : null;
@@ -431,10 +442,37 @@ export class AssetManager {
       const dist = this.lowRes ? [0, o.lod2 || 32] : [0, o.lod1 || 14, o.lod2 || 32];
       got.forEach((s, i) => root.addLevel(s, dist[i] ?? 60));
     } else root = got[0];
-    if (plinth) { const g = new THREE.Group(); g.add(root, plinth); root = g; }
+    if (plinth || basin) { const g = new THREE.Group(); g.add(root); if (plinth) g.add(plinth); if (basin) g.add(basin); root = g; }
     root.name = 'slot:' + slot;
     this.models.set(slot, this._prepModel(root, o));
     this.info(slot, `${o.id}: ${got.length} LOD level(s)${mat ? ', triplanar ' + o.material.ashlar + '/' + (o.material.plain || o.material.ashlar) : ''}`);
+  }
+
+  /** Keep only part of a model (e.g. a fountain's carved column and bowls without its basin): triangles whose
+   *  centroid, in the model's root space, is inside rKeep and (near the axis, inside footR, or above yMin). */
+  _trim(scene, t) {
+    scene.updateMatrixWorld(true); const v = new THREE.Vector3(), c = new THREE.Vector3();
+    scene.traverse(m => {
+      if (!m.isMesh) return; const g = m.geometry, p = g.attributes.position, idx = g.index ? g.index.array : null, n = idx ? idx.length : p.count;
+      const W = new Float32Array(p.count * 3);
+      for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); W[i * 3] = v.x; W[i * 3 + 1] = v.y; W[i * 3 + 2] = v.z; }
+      const keep = [];
+      for (let f = 0; f < n; f += 3) { c.set(0, 0, 0);
+        for (let k = 0; k < 3; k++) { const i = idx ? idx[f + k] : f + k; c.x += W[i * 3]; c.y += W[i * 3 + 1]; c.z += W[i * 3 + 2]; }
+        c.multiplyScalar(1 / 3); const r = Math.hypot(c.x, c.z);
+        if (r < t.rKeep && (r < (t.footR ?? 0) || c.y > (t.yMin ?? -1e9))) for (let k = 0; k < 3; k++) keep.push(idx ? idx[f + k] : f + k); }
+      const g2 = g.clone(); g2.setIndex(keep); m.geometry = g2;
+      m.userData.trimmed = `${n / 3} -> ${keep.length / 3} triangles`;
+    });
+  }
+  /** A moulded octagonal basin (lathe with 8 sides): profile [[apothem, y], ...] from the outer foot, over the
+   *  coping, down the inside to the floor. Corners point along the axes, like the original fountain. */
+  _latheBasin(b, mat) {
+    const k = 1 / Math.cos(Math.PI / 8), pts = b.profile.map(([a, y]) => new THREE.Vector2(a * k, y));
+    let g = new THREE.LatheGeometry(pts, 8); g = g.toNonIndexed(); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, mat); m.name = 'basin'; m.castShadow = m.receiveShadow = true; m.userData.flatShading = true;
+    import(addonURL('utils/BufferGeometryUtils.js')).then(({ toCreasedNormals }) => { if (toCreasedNormals) m.geometry = toCreasedNormals(g, Math.PI / 5); }).catch(() => {});
+    return m;
   }
 
   /** Triplanar stone: world-space projection, so models without UVs (untextured Meshy exports) take our

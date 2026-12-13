@@ -35,7 +35,7 @@ async def shoot(p, a, env, cam, wx, gfx):
     pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
     if a.quality: await pg.add_init_script(f"try{{localStorage.setItem('mercadoQ','{a.quality}')}}catch(e){{}}")
     await pg.route('**/*', make_route(a.target))
-    q = f'?compare&cam={cam}&wx={wx}&gfx={gfx}&hud={a.hud}' + ('' if a.play else '&menu=0') + (f'&light={a.light}' if a.light else '') + (f'&sky={a.sky}' if a.sky else '')
+    q = f'?compare&cam={cam}&wx={wx}&gfx={gfx}&hud={a.hud}' + ('' if a.play else '&menu=0') + (f'&light={a.light}' if a.light else '') + (f'&sky={a.sky}' if a.sky else '') + (f'&{a.extra}' if a.extra else '')
     await pg.goto(f'http://example.test/{q}#{env}')
     t = time.time()
     while time.time() - t < 240 and not await pg.evaluate('!!window.__mercadoReady'): await pg.wait_for_timeout(250)
@@ -54,7 +54,7 @@ async def main():
     ap.add_argument('--env', default='mercado'); ap.add_argument('--cams', default='0'); ap.add_argument('--wx', default='fair')
     ap.add_argument('--gfx', default='remastered'); ap.add_argument('--out', default='/tmp/shots'); ap.add_argument('--quality', default='medium')
     ap.add_argument('--size', default='430x932'); ap.add_argument('--hud', default='0'); ap.add_argument('--target', default='dev')
-    ap.add_argument('--light', default=''); ap.add_argument('--sky', default=''); ap.add_argument('--tag', default='')
+    ap.add_argument('--light', default=''); ap.add_argument('--sky', default=''); ap.add_argument('--extra', default='', help='extra query, e.g. fountain=meshy'); ap.add_argument('--tag', default='')
     ap.add_argument('--wait', type=int, default=9000); ap.add_argument('--play', action='store_true')
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
     async with async_playwright() as p:

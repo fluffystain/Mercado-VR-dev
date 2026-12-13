@@ -66,14 +66,14 @@ put(B(1.1,.34,.03),plateMat('CALLEJÓN DEL SOL'),null,21.96,3.2,-2.9,0,-Math.PI/
    model's real bowls (pack.json uses.models.fountain.water); the original look puts them back exactly. */
 globalThis.__ftn={r0:1.0,rk:.45,y0:1.66,yk:1.45,ring:1.12};
 function __fountainFit(o){const fw=__ASSETS.hasModelSlots()&&__ASSETS.model('fountain')&&(__ASSETS.slotOptions('fountain')||{}).water;if(!fw)return;
- const keep=m=>({p:m.position.clone(),s:m.scale.clone()}),orig={basin:keep(o.basin),bowl:keep(o.bowl),sheet:keep(o.sheet)},o0={...globalThis.__ftn};
+ const keep=m=>({p:m.position.clone(),s:m.scale.clone(),r:m.rotation.y}),orig={basin:keep(o.basin),bowl:keep(o.bowl),sheet:keep(o.sheet)},o0={...globalThis.__ftn};
  const extra=[];
  if(fw.upper){const d=new THREE.Mesh(new THREE.CylinderGeometry(1,1,.02,24),M.water);d.scale.set(fw.upper.r,1,fw.upper.r);d.position.y=fw.upper.y;scene.add(d);extra.push(d);}
  if(fw.upperSheet){const u=fw.upperSheet,h=u.top-u.bottom,s=new THREE.Mesh(new THREE.CylinderGeometry(u.rTop,u.rBottom,h,20,1,true),o.sheetMat);s.position.y=(u.top+u.bottom)/2;scene.add(s);extra.push(s);}
- const fit=r=>{const set=(m,k)=>{m.position.copy(k.p);m.scale.copy(k.s);};
+ const fit=r=>{const set=(m,k)=>{m.position.copy(k.p);m.scale.copy(k.s);m.rotation.y=k.r;};
   set(o.basin,orig.basin);set(o.bowl,orig.bowl);set(o.sheet,orig.sheet);Object.assign(globalThis.__ftn,o0);extra.forEach(m=>m.visible=r);
   if(!r)return;
-  o.basin.position.y=fw.basin.y;o.basin.scale.set(fw.basin.r/2.2,1,fw.basin.r/2.2);
+  o.basin.position.y=fw.basin.y;o.basin.scale.set(fw.basin.r/2.2,1,fw.basin.r/2.2);if(fw.basin.rot!=null)o.basin.rotation.y=fw.basin.rot;
   o.bowl.position.y=fw.bowl.y;o.bowl.scale.set(fw.bowl.r/.98,1,fw.bowl.r/.98);
   const sh=fw.sheet,k=(sh.rTop/1.02+sh.rBottom/1.12)/2;o.sheet.position.y=(sh.top+sh.bottom)/2;o.sheet.scale.set(k,(sh.top-sh.bottom)/1.22,k);
   Object.assign(globalThis.__ftn,{r0:fw.spray.r,rk:fw.spray.spread||.35,y0:fw.spray.y,yk:(fw.spray.y-fw.basin.y)/.81,ring:fw.ring});};

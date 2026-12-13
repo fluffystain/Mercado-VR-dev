@@ -90,6 +90,8 @@ jobs:
         run: |
           python tests/render.py --env mercado --cams church,fountain,fountain_close,shade,stalls --wx fair,downpour --gfx original,remastered --out shots --wait 15000
           python tests/render.py --env mercado --cams church,fountain,shade --wx fair --gfx remastered --sky qwantani --tag qwantani --out shots --wait 15000 || true
+          # MX-08 review: the same viewpoints with each fountain variant (hybrid is the default above)
+          for v in meshy procedural; do python tests/render.py --env mercado --cams church,fountain,fountain_close --wx fair --gfx remastered --extra fountain=$v --tag fountain-$v --out shots --wait 15000 || true; done
           for e in city woods suburb town; do python tests/render.py --env $e --cams 0,1 --wx fair --gfx original,remastered --out shots --wait 12000 || true; done
           python tests/contact_sheet.py shots sheets
       - uses: actions/upload-artifact@v4
