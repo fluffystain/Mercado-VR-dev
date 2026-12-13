@@ -6,7 +6,7 @@ on:
   push: { branches: [main] }
   workflow_dispatch:
 permissions: { contents: read, pages: write, id-token: write }
-concurrency: { group: pages, cancel-in-progress: true }
+concurrency: { group: pages, cancel-in-progress: false }   # queue deploys: a cancelled run would lose its upscale work
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,7 +16,8 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install opencv-python-headless numpy
       - name: Restore asset cache (AI upscales, models, Poly Haven downloads)
-        uses: actions/cache@v4
+        id: cache
+        uses: actions/cache/restore@v4
         with:
           path: .cache
           key: assets-${{ hashFiles('art-src/**', 'tools/textures/upscale.py', 'sourcing/polyhaven/approved.json', 'sourcing/polyhaven/shortlist.json') }}
@@ -28,12 +29,20 @@ jobs:
           python tools/textures/upscale.py ensure $SRCS > /dev/null 2>&1 && { echo 'all upscales cached'; exit 0; }
           pip install torch --index-url https://download.pytorch.org/whl/cpu
           python tools/textures/upscale.py run $SRCS
+      - name: Save upscales straight away (so later failures do not lose them)
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with: { path: .cache, key: 'assets-up-${{ github.run_id }}' }
       - name: Texture maps from source artwork
         run: python tools/textures/build_all.py
       - name: Poly Haven assets (approved, at locked checksums) and preview candidates
         run: |
           [ -f sourcing/polyhaven/approved.json ] && python tools/polyhaven/ph.py materialise || true
           [ -f sourcing/polyhaven/shortlist.json ] && python tools/polyhaven/ph.py candidates --top 4 || true
+      - name: Save downloads
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with: { path: .cache, key: '${{ steps.cache.outputs.cache-primary-key }}' }
       - name: Install KTX-Software (toktx)
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
