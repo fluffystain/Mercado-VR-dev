@@ -1,24 +1,24 @@
 # Poly Haven coverage of the asset manifest
 
-Generated 2026-12-13T11:38:58Z by tools/polyhaven/ph.py.
+Generated 2026-12-13T16:29:48Z by tools/polyhaven/ph.py.
 
 | | Entries |
 | --- | --- |
-| Manifest entries audited | 149 |
-| Poly Haven asset type (textures, HDRIs, models) | 58 |
+| Manifest entries audited | 150 |
+| Poly Haven asset type (textures, HDRIs, models) | 59 |
 | Strong match found | 22 |
 | Possible match (needs an artistic look) | 15 |
 | Searched, no suitable match | 21 |
-| Not yet searched | 0 |
+| Not yet searched | 1 |
 | Not a Poly Haven asset type | 91 |
-| Approved so far | 2 |
+| Approved so far | 3 |
 
 ## By type
 
 | Type | Eligible | Strong | Possible | None |
 | --- | --- | --- | --- | --- |
 | textures | 22 | 12 | 10 | 0 |
-| hdris | 6 | 5 | 1 | 0 |
+| hdris | 7 | 5 | 1 | 0 |
 | models | 30 | 5 | 4 | 21 |
 
 ## Entries
@@ -55,6 +55,7 @@ Generated 2026-12-13T11:38:58Z by tools/polyhaven/ph.py.
 | MX-08 | Cylinder fountain | models | none | Modular Fort 01 | 0.439 |
 | MX-13 | Sphere-cluster trees | models | possible | Jacaranda Tree | 0.569 |
 | MX-14 | Procedural sky (clear) | hdris | strong | Kloofendal 43d Clear (Pure Sky) | 0.716 |
+| MX-14-QN | Alternative sky for comparison (?sky=qwa | hdris | not searched |  |  |
 | MX-21 | Canvas papel picado | models | none | Moon Rock 07 | 0.405 |
 | MX-22 | Box carts | models | none | Tool Cart | 0.496 |
 | JP-01 | Japanese roof tiles | textures | strong | Grey Roof 01 | 0.655 |

@@ -282,7 +282,27 @@
    "maxCloud": 0.6,
    "source": "polyhaven",
    "slug": "kloofendal_43d_clear_puresky",
-   "status": "provisional"
+   "status": "provisional",
+   "alternates": {
+    "qwantani": {
+     "id": "MX-14-QN",
+     "source": "polyhaven",
+     "slug": "qwantani_noon_puresky",
+     "status": "approved",
+     "sun": [
+      0.521,
+      0.7642,
+      0.3802
+     ],
+     "intensity": 3.431
+    }
+   },
+   "sun": [
+    0.591,
+    0.6817,
+    0.4313
+   ],
+   "intensity": 1.422
   }
  }
 }

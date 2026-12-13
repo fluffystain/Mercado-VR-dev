@@ -815,9 +815,9 @@
   "category": "Landmark",
   "replaces": "Cylinder fountain",
   "ph_type": "models",
-  "query": "colonial plaza fountain octagonal stone basin",
+  "query": "carved cantera stone octagonal basin 5 1 m across",
   "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
-  "bespoke_kept": false
+  "bespoke_kept": true
  },
  {
   "id": "MX-09",
@@ -876,6 +876,16 @@
   "replaces": "Procedural sky (clear)",
   "ph_type": "hdris",
   "query": "clear sky sunny midday",
+  "reason": "HDR lighting: only a real HDRI can provide this; Poly Haven is the manifest's named source",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-14-QN",
+  "pack": "mercado",
+  "category": "Sky and lighting",
+  "replaces": "Alternative sky for comparison (?sky=qwantani)",
+  "ph_type": "hdris",
+  "query": "Search Qwantani noon pure sky",
   "reason": "HDR lighting: only a real HDRI can provide this; Poly Haven is the manifest's named source",
   "bespoke_kept": false
  },

@@ -82,5 +82,35 @@
    }
   },
   "include": {}
+ },
+ "MX-14-QN": {
+  "slug": "qwantani_noon_puresky",
+  "type": "hdris",
+  "res": "2k",
+  "source_url": "https://polyhaven.com/a/qwantani_noon_puresky",
+  "api": "https://api.polyhaven.com/files/qwantani_noon_puresky",
+  "licence": "CC0 1.0 (public domain)",
+  "approved_at": "2026-12-13T16:29:19Z",
+  "approved_by": "fluffystain",
+  "status": "approved",
+  "files": {
+   "hdr": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/qwantani_noon_puresky_2k.hdr",
+    "md5": "a316dccf04a17de5581240ed172790f0",
+    "sha256": "d070d48c8e802c92027b0f7b1965b5bd820b0d25afca225503abfec67e00ad07",
+    "size": 4184949,
+    "res": "2k",
+    "format": "hdr"
+   },
+   "hdr_1k": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/qwantani_noon_puresky_1k.hdr",
+    "md5": "ecd559633c4a70e069ab3bdd2e9a58f8",
+    "sha256": "7b51637c363377f25bcd1df8ab679127353de7f7ee0622b046f392e822e2ec76",
+    "size": 1089069,
+    "res": "1k",
+    "format": "hdr"
+   }
+  },
+  "include": {}
  }
 }
