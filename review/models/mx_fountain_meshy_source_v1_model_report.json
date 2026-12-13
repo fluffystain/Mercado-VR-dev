@@ -1,0 +1,838 @@
+{
+ "id": "MX-08",
+ "validation": "Passed with warnings",
+ "source": {
+  "file": "art-src/packs/mercado/models/mx_fountain_meshy_source_v1.glb",
+  "bytes": 20656452,
+  "gltf_version": "2.0",
+  "generator": "xpostprocessing",
+  "material_names": [
+   null
+  ],
+  "meshes": 1,
+  "materials": 1,
+  "textures": 0,
+  "images": 0,
+  "skins": 0,
+  "animations": 0,
+  "cameras": 0,
+  "extensions": [],
+  "triangles": 860648,
+  "vertices": 430322,
+  "has_normals": true,
+  "has_uv": false,
+  "has_vertex_colours": false,
+  "node_transforms": false,
+  "bbox_min": [
+   -0.952,
+   -0.808,
+   -0.929
+  ],
+  "bbox_max": [
+   0.9511,
+   0.8036,
+   0.9464
+  ],
+  "size": [
+   1.9031,
+   1.6116,
+   1.8754
+  ],
+  "footprint_radius": 1.046,
+  "height_profile": {
+   "0.0": 1.612,
+   "0.1": 1.572,
+   "0.2": 1.374,
+   "0.3": 0.876,
+   "0.4": 1.002,
+   "0.5": 1.001,
+   "0.6": 0.198,
+   "0.7": 0.198,
+   "0.8": 0.427,
+   "0.9": 0.427,
+   "1.0": 0.425
+  },
+  "textures_max_px": null,
+  "geometry": {
+   "triangles": 860648,
+   "vertices": 430322,
+   "welded_vertices": 430322,
+   "size": [
+    3.306,
+    2.8,
+    3.258
+   ],
+   "degenerate_triangles": 0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "parts": 1,
+   "largest_parts": [
+    {
+     "triangles": 860648,
+     "min": [
+      -1.653,
+      0.0,
+      -1.629
+     ],
+     "max": [
+      1.653,
+      2.8,
+      1.629
+     ]
+    }
+   ],
+   "holes": [],
+   "small_parts_triangles": 0
+  },
+  "radial_section": [
+   {
+    "r": 0.0,
+    "spans": [
+     [
+      2.56,
+      2.57
+     ],
+     [
+      2.73,
+      2.8
+     ]
+    ]
+   },
+   {
+    "r": 0.05,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.99,
+      2.07
+     ],
+     [
+      2.28,
+      2.76
+     ]
+    ]
+   },
+   {
+    "r": 0.1,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.41,
+      1.47
+     ],
+     [
+      1.77,
+      2.13
+     ],
+     [
+      2.28,
+      2.71
+     ]
+    ]
+   },
+   {
+    "r": 0.15,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.06,
+      1.18
+     ],
+     [
+      1.41,
+      1.97
+     ],
+     [
+      2.11,
+      2.14
+     ],
+     [
+      2.28,
+      2.29
+     ],
+     [
+      2.5,
+      2.52
+     ]
+    ]
+   },
+   {
+    "r": 0.2,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.91,
+      1.31
+     ],
+     [
+      1.42,
+      1.72
+     ],
+     [
+      2.12,
+      2.17
+     ],
+     [
+      2.29,
+      2.32
+     ]
+    ]
+   },
+   {
+    "r": 0.25,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.77,
+      1.01
+     ],
+     [
+      1.09,
+      1.11
+     ],
+     [
+      1.2,
+      1.32
+     ],
+     [
+      1.42,
+      1.43
+     ],
+     [
+      2.14,
+      2.2
+     ],
+     [
+      2.3,
+      2.37
+     ]
+    ]
+   },
+   {
+    "r": 0.3,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.6,
+      0.84
+     ],
+     [
+      1.3,
+      1.32
+     ],
+     [
+      1.42,
+      1.43
+     ],
+     [
+      2.16,
+      2.39
+     ]
+    ]
+   },
+   {
+    "r": 0.35,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.52,
+      0.76
+     ],
+     [
+      1.3,
+      1.33
+     ],
+     [
+      1.42,
+      1.43
+     ],
+     [
+      2.2,
+      2.39
+     ]
+    ]
+   },
+   {
+    "r": 0.4,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.34,
+      0.59
+     ],
+     [
+      1.3,
+      1.34
+     ],
+     [
+      1.43,
+      1.44
+     ],
+     [
+      2.3,
+      2.37
+     ]
+    ]
+   },
+   {
+    "r": 0.45,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.34,
+      0.53
+     ],
+     [
+      1.31,
+      1.46
+     ]
+    ]
+   },
+   {
+    "r": 0.5,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.34,
+      0.53
+     ],
+     [
+      1.32,
+      1.48
+     ]
+    ]
+   },
+   {
+    "r": 0.55,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.34,
+      0.34
+     ],
+     [
+      1.34,
+      1.52
+     ]
+    ]
+   },
+   {
+    "r": 0.6,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.36,
+      1.57
+     ]
+    ]
+   },
+   {
+    "r": 0.65,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.34,
+      0.34
+     ],
+     [
+      1.39,
+      1.67
+     ]
+    ]
+   },
+   {
+    "r": 0.7,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.34,
+      0.34
+     ],
+     [
+      1.42,
+      1.74
+     ]
+    ]
+   },
+   {
+    "r": 0.75,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.34,
+      0.34
+     ],
+     [
+      1.47,
+      1.61
+     ],
+     [
+      1.71,
+      1.74
+     ]
+    ]
+   },
+   {
+    "r": 0.8,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.34,
+      0.34
+     ],
+     [
+      1.54,
+      1.74
+     ]
+    ]
+   },
+   {
+    "r": 0.85,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.34,
+      0.34
+     ],
+     [
+      1.61,
+      1.72
+     ]
+    ]
+   },
+   {
+    "r": 0.9,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.34,
+      0.34
+     ],
+     [
+      1.62,
+      1.71
+     ]
+    ]
+   },
+   {
+    "r": 0.95,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.34,
+      0.34
+     ]
+    ]
+   },
+   {
+    "r": 1.0,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.34,
+      0.34
+     ]
+    ]
+   },
+   {
+    "r": 1.05,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.34,
+      0.34
+     ]
+    ]
+   },
+   {
+    "r": 1.1,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.33,
+      0.34
+     ]
+    ]
+   },
+   {
+    "r": 1.15,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.33,
+      0.34
+     ]
+    ]
+   },
+   {
+    "r": 1.2,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.33,
+      0.34
+     ]
+    ]
+   },
+   {
+    "r": 1.25,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.34,
+      0.34
+     ]
+    ]
+   },
+   {
+    "r": 1.3,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.34,
+      0.53
+     ],
+     [
+      0.63,
+      0.74
+     ]
+    ]
+   },
+   {
+    "r": 1.35,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.34,
+      0.74
+     ]
+    ]
+   },
+   {
+    "r": 1.4,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.34,
+      0.74
+     ]
+    ]
+   },
+   {
+    "r": 1.45,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.19,
+      0.2
+     ],
+     [
+      0.34,
+      0.74
+     ]
+    ]
+   },
+   {
+    "r": 1.5,
+    "spans": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.12,
+      0.74
+     ]
+    ]
+   },
+   {
+    "r": 1.55,
+    "spans": [
+     [
+      0.0,
+      0.74
+     ]
+    ]
+   },
+   {
+    "r": 1.6,
+    "spans": [
+     [
+      0.0,
+      0.74
+     ]
+    ]
+   },
+   {
+    "r": 1.65,
+    "spans": [
+     [
+      0.0,
+      0.74
+     ]
+    ]
+   },
+   {
+    "r": 1.7,
+    "spans": [
+     [
+      0.0,
+      0.74
+     ]
+    ]
+   },
+   {
+    "r": 1.75,
+    "spans": [
+     [
+      0.0,
+      0.16
+     ],
+     [
+      0.53,
+      0.74
+     ]
+    ]
+   },
+   {
+    "r": 1.8,
+    "spans": [
+     [
+      0.65,
+      0.72
+     ]
+    ]
+   }
+  ]
+ },
+ "checks": [
+  {
+   "check": "glTF 2.0 binary",
+   "result": "pass",
+   "detail": "version 2.0, generator xpostprocessing"
+  },
+  {
+   "check": "no Draco compression",
+   "result": "pass",
+   "detail": "Draco is decoded by our pipeline only in CI; export without it"
+  },
+  {
+   "check": "triangles within the intake limit",
+   "result": "pass",
+   "detail": "860,648 (intake limit 2,000,000; the pipeline makes LODs of 12,000 / 5,000 / 1,500)"
+  },
+  {
+   "check": "Y is up",
+   "result": "pass",
+   "detail": "size 1.90 x 1.61 x 1.88 (x, y, z); a fountain is about half as tall as it is wide. If Z is up, re-export with +Y up"
+  },
+  {
+   "check": "scale",
+   "result": "pass",
+   "detail": "rescaled x1.737 to the spec height of 2.8 m (Meshy exports are normalised, so this is expected)"
+  },
+  {
+   "check": "proportions: footprint fits the collision square",
+   "result": "pass",
+   "detail": "3.31 m across at 2.80 m tall (collision square 5.2 m, max 5.6 m incl. octagon corners)"
+  },
+  {
+   "check": "proportions: nothing reaches the benches",
+   "result": "pass",
+   "detail": "furthest point 1.82 m from the centre (benches at 5 m; keep within 2.85 m)"
+  },
+  {
+   "check": "proportions: basin not too small",
+   "result": "warn",
+   "detail": "3.31 m across (spec basin 5.12 m across the flats); the engine's water is sized for the spec basin | ACCEPTED: Compact garden-fountain proportions (3.3 m basin at the 2.8 m spec height). Accepted: a 0.17 m cantera plinth fills to the unchanged 5.2 m collision box and the water is refitted to the measured bowls (pack.json fountain.water)."
+  },
+  {
+   "check": "origin at the centre of the basin",
+   "result": "pass",
+   "detail": "bounding-box centre at x -0.00, z 0.01 (pipeline recentres if needed)"
+  },
+  {
+   "check": "base on the ground (y = 0)",
+   "result": "warn",
+   "detail": "lowest point y -0.808 (pipeline moves it to 0 if needed)"
+  },
+  {
+   "check": "no skins, animations, cameras or lights",
+   "result": "pass",
+   "detail": "skins 0, animations 0, cameras 0"
+  },
+  {
+   "check": "normals present",
+   "result": "pass",
+   "detail": "normals are generated by the pipeline if missing"
+  },
+  {
+   "check": "UVs (optional)",
+   "result": "pass",
+   "detail": "none: fine, the engine applies the stone with triplanar mapping"
+  },
+  {
+   "check": "materials",
+   "result": "pass",
+   "detail": "1 materials, 0 textures (untextured is expected; the engine assigns cantera stone)"
+  },
+  {
+   "check": "closed surface (no holes)",
+   "result": "pass",
+   "detail": "0 open edges in 0 holes"
+  },
+  {
+   "check": "no floating fragments",
+   "result": "pass",
+   "detail": "1 part(s); 0 triangles outside the main part"
+  },
+  {
+   "check": "no degenerate or non-manifold triangles",
+   "result": "pass",
+   "detail": "0 degenerate triangles, 0 non-manifold edges"
+  },
+  {
+   "check": "mx_fountain.glb within budget",
+   "result": "pass",
+   "detail": "11,996 triangles (max 20,000)"
+  },
+  {
+   "check": "mx_fountain_lod1.glb within budget",
+   "result": "pass",
+   "detail": "4,998 triangles (max 8,000)"
+  },
+  {
+   "check": "mx_fountain_lod2.glb within budget",
+   "result": "pass",
+   "detail": "1,496 triangles (max 2,500)"
+  }
+ ],
+ "optimisation": "weld, dedup, prune, simplify (meshoptimizer), meshopt compression",
+ "outputs": [
+  {
+   "file": "public/assets/packs/mercado/models/mx_fountain.glb",
+   "bytes": 57696,
+   "triangles": 11996,
+   "size": [
+    108313.0828,
+    91745.6469,
+    106699.9725
+   ]
+  },
+  {
+   "file": "public/assets/packs/mercado/models/mx_fountain_lod1.glb",
+   "bytes": 26048,
+   "triangles": 4998,
+   "size": [
+    108294.6506,
+    91743.254,
+    106681.8148
+   ]
+  },
+  {
+   "file": "public/assets/packs/mercado/models/mx_fountain_lod2.glb",
+   "bytes": 9496,
+   "triangles": 1496,
+   "size": [
+    108294.6506,
+    91716.8141,
+    106351.3157
+   ]
+  }
+ ],
+ "licence": {
+  "type": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "author": "Meshy",
+  "tool": "Meshy 6 Lite (free plan)",
+  "credit": "Model created with Meshy \u2013 CC BY 4.0 License",
+  "generated": "2026-12-13"
+ }
+}
