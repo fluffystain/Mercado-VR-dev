@@ -35,9 +35,28 @@ const pigeons=[];if(E.birds){const BB=E.birds,duck=BB.kind==='duck';const pm=new
  const NP=!duck&&E.style==='mx'?pigeonParts():null,pmx=NP?[1,.9,1.1].map(k=>new THREE.MeshStandardMaterial({color:new THREE.Color(k,k,k),vertexColors:true,roughness:.78})):null;
  for(let i=0;i<BB.n;i++){const g=new THREE.Group(),bm=NP?pmx[i%3]:pm;g.add(new THREE.Mesh(NP?NP.body:bg,bm));const wl=new THREE.Mesh(NP?NP.wing:wg,bm),wr=new THREE.Mesh(NP?NP.wing:wg,bm);wl.position.set(.05,.12,0);wr.position.set(-.05,.12,0);wr.rotation.y=Math.PI;g.add(wl,wr);
   const a=R()*TAU,r=rr(BB.r0,BB.r1);g.position.set(BB.x+Math.sin(a)*r,duck?-.02:0,BB.z+Math.cos(a)*r);g.rotation.y=R()*TAU;if(duck){wl.visible=wr.visible=false;}scene.add(g);pigeons.push({g,wl,wr,st:duck?'swim':'ground',t:R()*5,from:new THREE.Vector3(),to:new THREE.Vector3(),ft:0});}}
+/* MX-29 modular pigeon (remastered look): named parts, no skeleton. Each LOD level gets the same pivots (head and wings ride the
+   body; legs stay on the ground); the procedural bird stays on the group for the original look and as the fallback.
+   Animation only reads the AI's state: positions, timers and random draws are exactly as before. */
+{const tpl=pigeons.length&&E.style==='mx'&&E.birds.kind!=='duck'&&__ASSETS.hasModelSlots()&&__ASSETS.model('pigeon');
+ if(tpl)for(const p of pigeons){const rig=tpl.clone(true),levels=rig.isLOD?rig.levels.map(l=>l.object):[rig];
+  p.parts=levels.map(L=>{const o={};for(const n of['body','head','wingL','wingR','spreadL','spreadR','legL','legR'])o[n]=L.getObjectByName(n);
+   if(!o.body||!o.head)return null;for(const n of['head','wingL','wingR','spreadL','spreadR'])if(o[n]){o[n].position.sub(o.body.position);o.body.add(o[n]);}
+   o.headAt=o.head.position.clone();if(o.spreadL)o.spreadL.visible=false;if(o.spreadR)o.spreadR.visible=false;return o;}).filter(Boolean);
+  const old=p.g.children.slice(),fit=r=>{rig.visible=r;old.forEach(m=>m.visible=!r);};p.g.add(rig);p.rig=rig;(globalThis.__modelFits=globalThis.__modelFits||[]).push(fit);fit(!/[?&]gfx=original/.test(typeof location!=='undefined'&&location.search||''));}}
+function pigeonPose(p,dt){const now=performance.now(),fly=p.st==='fly',t=fly?Math.min(1,p.ft):0;
+ p.walk=Math.max(0,(p.walk||0)-dt);const k=fly?0:p.walk/.6,walking=k>0;p.rig.position.z=-.15*k;   // the AI's shuffle step, walked instead of jumped
+ const ph=(1-k)*Math.PI*6,peck=!fly&&!walking&&Math.sin(now/2300+p.t*1.7)<.35?Math.max(0,Math.sin(now/180+p.t*3)):0;
+ const airborne=fly&&t>.1&&t<.82,flap=Math.sin(now/45)*(t>.6&&t<.82?.45:1.05)+.12;
+ for(const o of p.parts){o.body.rotation.x=fly?(t<.2?-.4:t>.78?-.5:0):peck*.55;
+  o.head.rotation.x=fly?.2:peck*.75;o.head.rotation.y=!fly&&!walking&&!peck?Math.sin(now/900+p.t*2.3)*.6:0;
+  o.head.position.copy(o.headAt);if(walking)o.head.position.z+=Math.sin(ph*2)*.012;
+  o.legL.rotation.x=fly?(airborne?1.2:-.35):walking?Math.sin(ph)*.55:0;o.legR.rotation.x=fly?(airborne?1.2:-.35):walking?-Math.sin(ph)*.55:0;
+  o.wingL.visible=o.wingR.visible=!fly;if(o.spreadL){o.spreadL.visible=o.spreadR.visible=fly;o.spreadL.rotation.z=-flap;o.spreadR.rotation.z=flap;}}}
 function updPigeons(dt){const BB=E.birds;for(const p of pigeons){p.t-=dt;const dx=p.g.position.x-player.pos.x,dz=p.g.position.z-player.pos.z,pd=Math.hypot(dx,dz);
  if(p.st==='swim'){if(p.t<0){p.t=rr(2,5);p.g.rotation.y+=rr(-1.2,1.2);}if(pd<3)p.g.rotation.y=Math.atan2(dx,dz);const sp=pd<3?.6:.15;p.g.position.x+=Math.sin(p.g.rotation.y)*sp*dt;p.g.position.z+=Math.cos(p.g.rotation.y)*sp*dt;const ox=p.g.position.x-BB.x,oz=p.g.position.z-BB.z,od=Math.hypot(ox,oz);if(od>3){p.g.position.x=BB.x+ox/od*3;p.g.position.z=BB.z+oz/od*3;p.g.rotation.y+=Math.PI*.6;}p.g.children[0].rotation.x=Math.sin(performance.now()/400+p.t)*.08;continue;}
  if(p.st==='ground'){p.g.children[0].rotation.x=Math.max(0,Math.sin(performance.now()/180+p.t*3))*.5;p.wl.rotation.z=p.wr.rotation.z=0;
-  if(p.t<0){p.t=rr(1,4);p.g.rotation.y+=rr(-1,1);p.g.position.x+=Math.sin(p.g.rotation.y)*.15;p.g.position.z+=Math.cos(p.g.rotation.y)*.15;}
+  if(p.t<0){p.t=rr(1,4);p.g.rotation.y+=rr(-1,1);p.g.position.x+=Math.sin(p.g.rotation.y)*.15;p.g.position.z+=Math.cos(p.g.rotation.y)*.15;p.walk=.6;}
   if((pd<3.5&&player.speed>1.6)||pd<1.2||Math.random()<dt*.01){const a=R()*TAU,r=rr(BB.r0+1,BB.r1+3);p.from.copy(p.g.position);p.to.set(BB.x+Math.sin(a)*r,0,BB.z+Math.cos(a)*r);p.st='fly';p.ft=0;p.g.rotation.y=Math.atan2(p.to.x-p.from.x,p.to.z-p.from.z);}}
- else{p.ft+=dt/2.2;const t=Math.min(1,p.ft);p.g.position.lerpVectors(p.from,p.to,t);p.g.position.y=Math.sin(Math.PI*t)*4;const fl=Math.sin(performance.now()/40)*1.1;p.wl.rotation.z=fl;p.wr.rotation.z=fl;p.g.children[0].rotation.x=0;if(t>=1){p.st='ground';p.t=rr(1,3);}}}}
+ else{p.ft+=dt/2.2;const t=Math.min(1,p.ft);p.g.position.lerpVectors(p.from,p.to,t);p.g.position.y=Math.sin(Math.PI*t)*4;const fl=Math.sin(performance.now()/40)*1.1;p.wl.rotation.z=fl;p.wr.rotation.z=fl;p.g.children[0].rotation.x=0;if(t>=1){p.st='ground';p.t=rr(1,3);}}
+ if(p.rig)pigeonPose(p,dt);}}
