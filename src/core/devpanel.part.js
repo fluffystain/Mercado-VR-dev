@@ -51,9 +51,9 @@ const __DEV=(()=>{
  /* asset readout (optional, ?diag=1): which model slots loaded, LODs in use, fallbacks, people/pigeon upgrades, build commit */
  let build='dev';fetch('build.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.commit)build=j.commit.slice(0,7);}).catch(()=>{});
  function assets(){const A=window.__ASSETS;if(!A)return'';const want=Object.keys((A.pack&&A.pack.uses&&A.pack.uses.models)||{}),have=[...A.models.keys()],miss=want.filter(k=>!have.includes(k));
-  const mw=Object.keys((A.pack&&A.pack.uses&&A.pack.uses.materials)||{}),mh=[...A.materialSets.keys()],mm=mw.filter(k=>!mh.includes(k)),slots=have.map(k=>{const o=A.slotOptions(k)||{};return k+'='+(o.id||'?');}).join(' ');
+  const mw=Object.keys((A.pack&&A.pack.uses&&A.pack.uses.materials)||{}),mh=[...A.materialSets.keys()],mm=mw.filter(k=>!mh.includes(k)&&!(A.hybrids&&A.hybrids.has(k))),slots=have.map(k=>{const o=A.slotOptions(k)||{};return k+'='+(o.id||'?');}).join(' ');
   const warns=A.log.filter(l=>l[0]==='warn'||/procedural kept|no model file/.test(l[2])).map(l=>l[1]+': '+l[2].slice(0,40));
-  const ppl=typeof chars!=='undefined'?chars.filter(c=>c._ps!==undefined).length+'/'+chars.length:'-',pg=typeof pigeons!=='undefined'&&pigeons.length?(pigeons[0].g.children[0].geometry.attributes.color?'new mesh':'old mesh')+' x'+pigeons.length:'-';
+  const ppl=typeof chars!=='undefined'?chars.filter(c=>c._ps!==undefined).length+'/'+chars.length:'-',pg=typeof pigeons!=='undefined'&&pigeons.length?(pigeons[0].rig?'MX-29 model':pigeons[0].g.children[0].geometry.attributes.color?'procedural (new mesh)':'procedural (old mesh)')+' x'+pigeons.length:'-';
   return `build ${build}   tier ${A.lowRes?'low (LOD1+2 only)':'full'}\nslots ${slots||'none'}\nmaterials ${mh.join(',')||'none'}${mm.length?'   missing '+mm.join(',')+' (flat colour)':''}\nfallback ${miss.length?miss.join(',')+' (procedural)':'none'}${warns.length?'   warn '+warns.slice(0,2).join(' | '):''}\npeople styled ${ppl}   pigeons ${pg}`;}
  D.sample=()=>{const i=renderer.info.render;acc.calls+=i.calls;acc.tris+=i.triangles;renderer.info.reset();};
  (function tick(t){requestAnimationFrame(tick);if(!D.diag)return;frames++;worst=Math.max(worst,t-prevT);prevT=t;D.sample();
