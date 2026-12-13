@@ -61,14 +61,48 @@ export class AssetManager {
       const o = typeof spec === 'string' ? { id: spec } : spec;
       if (o.awaiting) { this.info(slot, `${o.id} awaiting delivery: procedural look kept`); continue; }
       if (o.palette) { jobs.push(this._hybridAttach(slot, o)); continue; }
-      jobs.push(this.loadMaterialSet(o.id).then(set => { if (set) this.materialSets.set(slot, { set, options: o }); }));
+      jobs.push(this._sourcedSet(o).then(set => { if (set) this.materialSets.set(slot, { set, options: o }); }));
     }
     for (const [slot, spec] of Object.entries(uses.models || {})) {
       const o = typeof spec === 'string' ? { id: spec } : spec;
       jobs.push(this.loadModel(o.id).then(g => { if (g) this.models.set(slot, this._prepModel(g.scene, o)); }));
     }
+    if (uses.environment && !uses.environment.awaiting && AssetManager.param('env') !== 'procedural') jobs.push(this._envAttach(uses.environment));
     await Promise.all(jobs);
     if (jobs.length) this.info('attached', `${this.materialSets.size} material sets, ${this.models.size} models`);
+  }
+
+  static param(name) { try { return new URLSearchParams(location.search).get(name); } catch (e) { return null; } }
+  /** A material set from its preferred source. Poly Haven files carry the suffix _ph; the bespoke
+   *  files keep the manifest names. ?src=bespoke or ?src=polyhaven overrides the pack for comparison.
+   *  If the preferred source has no files, the other one is used. */
+  async _sourcedSet(o) {
+    const want = AssetManager.param('src') || (o.source === 'polyhaven' ? 'polyhaven' : 'bespoke');
+    const order = want === 'polyhaven' ? ['_ph', ''] : ['', '_ph'];
+    for (const sfx of order) {
+      const set = await this.loadMaterialSet(o.id, sfx, { quiet: sfx !== order[order.length - 1] });
+      if (set) { set.source = sfx ? 'polyhaven' : 'bespoke'; this.info(o.id, 'material from ' + set.source); return set; }
+    }
+    return null;
+  }
+
+  /* ---------- environment (HDRI image-based lighting) ---------- */
+  async _envAttach(spec) {
+    const e = this.entry(spec.id); if (!e) { this.warn(spec.id, 'not in manifest'); return; }
+    let url = this.files(e).main; if (spec.source === 'polyhaven') url = url.replace(/(\.[a-z0-9]+)$/i, '_ph$1');
+    const tex = await this.loadTexture(url, false, { float: true });
+    if (!tex) return;
+    const k = spec.intensity || 1, d = tex.image && tex.image.data;
+    if (k !== 1 && d && typeof d.length === 'number') for (let i = 0; i < d.length; i++) if ((i & 3) !== 3) d[i] *= k;   // match the procedural sky's brightness
+    tex.needsUpdate = true;
+    this.env = { spec, tex, pmrem: null, maxCloud: spec.maxCloud ?? 0.6 };
+    this.info('environment', `${spec.id} ${spec.slug || ''} loaded (x${k}, used while cloud cover <= ${this.env.maxCloud})`);
+  }
+  /** The HDRI environment for the current cloud cover, or null to use the procedural sky's. */
+  envFor(renderer, cloud) {
+    const v = this.env; if (!v || cloud > v.maxCloud) return null;
+    if (!v.pmrem) { try { const pm = new THREE.PMREMGenerator(renderer); v.pmrem = pm.fromEquirectangular(v.tex).texture; pm.dispose(); } catch (err) { this.warn('environment', err); this.env = null; return null; } }
+    return v.pmrem;
   }
 
   /* ---------- game-facing ---------- */
@@ -191,6 +225,10 @@ export class AssetManager {
     this.look = mode; this._lookToast(mode);
     return mode;
   }
+  sourceState() {
+    const mats = {}; for (const [slot, { set }] of this.materialSets) mats[slot] = set.source || 'bespoke';
+    return { materials: mats, environment: this.env ? { id: this.env.spec.id, slug: this.env.spec.slug || null, maxCloud: this.env.maxCloud } : null };
+  }
   lookState() {
     return [...this.hybrids.values()].map(h => ({ slot: h.slot, mode: h.mode, tier: this.tier, lowRes: this.lowRes, counts: h.counts || {}, albedos: [...h.albedo.keys()],
       materials: [h.base, ...h.mats, ...Object.values(h.heroMats)].filter(Boolean).map(m => {
@@ -237,18 +275,27 @@ export class AssetManager {
     for (const k of m[2].split(',')) out[k.trim()] = this.base + m[1] + k.trim() + m[3];
     return out;
   }
-  async loadMaterialSet(id) {
+  async loadMaterialSet(id, suffix = '', { quiet = false } = {}) {
     const e = this.entry(id);
     if (!e) { this.warn(id, 'not in manifest'); return null; }
     const f = this.files(e);
+    if (suffix) for (const k in f) f[k] = f[k].replace(/(\.[a-z0-9]+)$/i, suffix + '$1');
+    this._quiet = quiet;
     const [map, normalMap, orm] = await Promise.all([
       f.albedo || f.main ? this.loadTexture(f.albedo || f.main, true) : null,
       f.normal ? this.loadTexture(f.normal, false) : null,
       f.orm ? this.loadTexture(f.orm, false) : null]);
+    this._quiet = false;
     if (!map && !normalMap && !orm) return null;
     return { id, map, normalMap, orm };
   }
-  async loadTexture(url, srgb) {
+  async loadTexture(url, srgb, opts = {}) {
+    if (/\.hdr$/i.test(url)) {
+      for (const u of this.lowRes ? [url.replace(/\.hdr$/i, '.1k.hdr'), url] : [url]) {
+        if (await this._exists(u)) return this._loadTexture(u, srgb, opts);
+      }
+      this.warn(url, 'no HDR file found'); return null;
+    }
     // A KTX2 file that is not built yet falls back to the processed PNG (or WebP) of the same name,
     // so assets can be tried in the game before compression.
     if (/\.ktx2$/i.test(url)) {
@@ -257,7 +304,7 @@ export class AssetManager {
       for (const u of tries) {
         if (await this._exists(u)) { const t = await this._loadTexture(u, srgb); if (t) return t; }
       }
-      this.warn(url, 'no KTX2, PNG or WebP file found');
+      if (!this._quiet) this.warn(url, 'no KTX2, PNG or WebP file found');
       return null;
     }
     return this._loadTexture(url, srgb);
@@ -265,11 +312,15 @@ export class AssetManager {
   async _exists(url) {
     try { const r = await fetch(url, { method: 'HEAD' }); return r.ok; } catch (e) { return false; }
   }
-  async _loadTexture(url, srgb) {
+  async _loadTexture(url, srgb, opts = {}) {
     try {
       let tex;
       if (/\.ktx2$/i.test(url)) tex = await (await this._ktx2()).loadAsync(url);
-      else if (/\.hdr$/i.test(url)) { const { RGBELoader } = await import(addonURL('loaders/RGBELoader.js')); tex = await new RGBELoader().loadAsync(url); tex.mapping = THREE.EquirectangularReflectionMapping; return tex; }
+      else if (/\.hdr$/i.test(url)) {
+        const { RGBELoader } = await import(addonURL('loaders/RGBELoader.js'));
+        const l = new RGBELoader(); if (opts.float) l.setDataType(THREE.FloatType);
+        tex = await l.loadAsync(url); tex.mapping = THREE.EquirectangularReflectionMapping; tex.userData.url = url; return tex;
+      }
       else tex = await new THREE.TextureLoader().loadAsync(url);
       tex.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
       tex.userData.url = url;

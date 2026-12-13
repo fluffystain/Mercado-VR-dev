@@ -1,0 +1,82 @@
+# Poly Haven sourcing, run by hand (Actions > Poly Haven sourcing > Run workflow).
+# It searches and downloads through the official API (api.polyhaven.com, unique User-Agent, cached),
+# commits the shortlist, thumbnails, approvals and register to this repository, then redeploys Pages.
+# The published game never calls the API: approved assets are processed and hosted with the game.
+name: Poly Haven sourcing
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'pilot = shortlist + candidates + comparison (+ provisional picks); shortlist; candidates; approve; audit-all'
+        type: choice
+        options: [pilot, shortlist, candidates, approve, audit-all]
+        default: pilot
+      ids:
+        description: 'Manifest IDs, comma-separated (pilot, shortlist, candidates)'
+        default: 'MX-01,MX-14'
+      approve:
+        description: 'For approve: ID=slug@2k ... (add the word provisional, or set alternate below)'
+        default: ''
+      alternate:
+        description: 'For approve: keep the bespoke asset as the default (offer Poly Haven with ?src=polyhaven)'
+        type: boolean
+        default: false
+permissions: { contents: write, actions: write }
+concurrency: { group: polyhaven, cancel-in-progress: false }
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TASK: ${{ inputs.task }}
+      IDS: ${{ inputs.ids }}
+      APPROVE: ${{ inputs.approve }}
+      ALTERNATE: ${{ inputs.alternate }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install opencv-python-headless numpy
+      - uses: actions/cache@v4
+        with: { path: .cache, key: 'assets-ph-${{ github.run_id }}', restore-keys: 'assets-' }
+      - name: Run
+        run: |
+          set -euo pipefail
+          ph() { python tools/polyhaven/ph.py "$@"; }
+          ids=$(echo "$IDS" | tr ',' ' ' | tr -s ' ')
+          python tools/textures/build_all.py > /dev/null   # bespoke maps, for comparisons
+          ph audit
+          case "$TASK" in
+            audit-all)  ph shortlist ;;
+            shortlist)  ph shortlist $ids ;;
+            candidates) ph shortlist $ids; ph candidates $ids ;;
+            pilot)
+              ph shortlist $ids; ph candidates $ids
+              for i in $ids; do
+                if [ -f "$(python -c "import json,sys;e={x['id']:x for x in json.load(open('public/assets/manifest.json'))['assets']}['$i'];print('public/assets/'+e['file'].split('{')[0]+'albedo.png')")" ]; then
+                  python tools/polyhaven/compare.py "$i"; fi
+              done
+              # pilot picks: the top HDRI becomes the provisional environment; a texture with bespoke
+              # artwork gets its top candidate as an alternate (?src=polyhaven), the bespoke one stays default
+              for i in $ids; do
+                spec=$(ph pick "$i" || true); [ -z "$spec" ] && continue
+                t=$(python -c "import json;print(json.load(open('sourcing/polyhaven/shortlist.json'))['$i']['type'])")
+                if [ "$t" = hdris ]; then ph approve $spec --provisional --wire; else ph approve $spec --alternate --wire; fi
+              done
+              ph materialise ;;
+            approve)
+              [ -n "$APPROVE" ] || { echo 'nothing to approve'; exit 1; }
+              if [ "$ALTERNATE" = true ]; then ph approve $APPROVE --alternate --wire; else ph approve $APPROVE --wire; fi
+              ph materialise ;;
+          esac
+          ph register; ph report
+      - name: Commit results
+        run: |
+          git config user.name 'mercado-asset-pipeline[bot]'
+          git config user.email 'mercado-asset-pipeline@users.noreply.github.com'
+          git add sourcing src/packs
+          git diff --cached --quiet && { echo 'no changes'; exit 0; }
+          git commit -m "Poly Haven: ${TASK} ${IDS} ${APPROVE}"
+          git push
+      - name: Redeploy Pages
+        run: gh workflow run pages.yml --ref ${{ github.ref_name }}

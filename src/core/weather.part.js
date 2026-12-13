@@ -37,7 +37,8 @@ function wxApply(force,dt=0){const g=sstep(clamp((WX.c-.45)/.55,0,1)),dark=1-.28
  if(grassFX){const u=grassFX.material.uniforms;u.wet.value=WX.wet;u.fogD.value=scene.fog.density;u.fogCol.value.copy(scene.fog.color);u.sunCol.value.copy(sun.color).multiplyScalar(sun.intensity*.24);u.skyCol.value.setRGB(.5,.56,.6).multiplyScalar(hemiL.intensity*1.1);u.wind.value.set(.4+WX.w,.25+WX.w*.6);}
  if(WX.envDirty&&(force||WX.t>=1||!renderer.xr.isPresenting)){WX.envDirty=false;rebuildEnv();}}
 let envRT=null;
-function rebuildEnv(){try{const pm=new THREE.PMREMGenerator(renderer);const es=new THREE.Scene();const em=skyMat.clone();em.uniforms.envMode={value:1};em.uniforms.sunDir={value:sunDir};em.uniforms.time={value:0};
+function rebuildEnv(){{const ht=__ASSETS.envFor&&__ASSETS.envFor(renderer,WX.c);if(ht){scene.environment=ht;return;}}   // asset seam: HDRI lighting in clear and fair weather
+ try{const pm=new THREE.PMREMGenerator(renderer);const es=new THREE.Scene();const em=skyMat.clone();em.uniforms.envMode={value:1};em.uniforms.sunDir={value:sunDir};em.uniforms.time={value:0};
  em.uniforms.zen={value:skyMat.uniforms.zen.value.clone()};em.uniforms.hor={value:skyMat.uniforms.hor.value.clone()};em.uniforms.cloud={value:skyMat.uniforms.cloud.value};em.uniforms.gnd={value:skyMat.uniforms.gnd.value};
  const m=new THREE.Mesh(new THREE.SphereGeometry(50,32,16),em);m.frustumCulled=false;es.add(m);const rt=pm.fromScene(es,.03);scene.environment=rt.texture;if(envRT)envRT.dispose();envRT=rt;pm.dispose();m.geometry.dispose();em.dispose();}catch(e){}}
 /* rain streaks: one draw call, drops wrap around the viewer */

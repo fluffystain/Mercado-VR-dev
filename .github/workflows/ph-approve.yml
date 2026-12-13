@@ -1,0 +1,51 @@
+# Approve Poly Haven candidates from the asset preview: its Approve button opens a prefilled issue
+# titled "[Poly Haven] Approve ...". Only issues opened by the repository owner are acted on, and the
+# issue text is parsed by Python (never pasted into the shell).
+name: Poly Haven approval
+on:
+  issues:
+    types: [opened]
+permissions: { contents: write, issues: write, actions: write }
+concurrency: { group: polyhaven, cancel-in-progress: false }
+jobs:
+  approve:
+    if: startsWith(github.event.issue.title, '[Poly Haven] Approve') && github.event.issue.user.login == github.repository_owner
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_BODY: ${{ github.event.issue.body }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install opencv-python-headless numpy
+      - uses: actions/cache@v4
+        with: { path: .cache, key: 'assets-ph-${{ github.run_id }}', restore-keys: 'assets-' }
+      - name: Parse and approve
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os, re, json
+          body = os.environ.get('ISSUE_BODY', '')
+          specs = re.findall(r'^\s*[-*]?\s*([A-Z]{2}-\d\d)\s*=\s*([a-z0-9_\-]+)\s*@?\s*(\dk)?', body, re.M)
+          alt = bool(re.search(r'^\s*alternate\s*:\s*yes', body, re.M | re.I))
+          json.dump({'specs': [f'{i}={s}@{r or "2k"}' for i, s, r in specs], 'alternate': alt}, open('/tmp/approve.json', 'w'))
+          print('approving', specs, 'alternate' if alt else '')
+          PY
+          SPECS=$(python -c "import json;print(' '.join(json.load(open('/tmp/approve.json'))['specs']))")
+          ALT=$(python -c "import json;print('--alternate' if json.load(open('/tmp/approve.json'))['alternate'] else '')")
+          [ -n "$SPECS" ] || { gh issue comment "$ISSUE" --body 'No approval lines found (expected lines like `MX-01 = slug @2k`).'; exit 1; }
+          python tools/polyhaven/ph.py approve $SPECS $ALT --wire --by "${{ github.event.issue.user.login }}"
+          python tools/polyhaven/ph.py materialise
+          python tools/polyhaven/ph.py register
+          python tools/polyhaven/ph.py report
+          echo "SPECS=$SPECS" >> "$GITHUB_ENV"
+      - name: Commit, redeploy, close
+        run: |
+          git config user.name 'mercado-asset-pipeline[bot]'
+          git config user.email 'mercado-asset-pipeline@users.noreply.github.com'
+          git add sourcing src/packs
+          git diff --cached --quiet || { git commit -m "Poly Haven approval (#${ISSUE}): ${SPECS}"; git push; }
+          gh workflow run pages.yml --ref ${{ github.event.repository.default_branch }}
+          gh issue close "$ISSUE" --comment "Approved and processed: \`${SPECS}\`. Pages is redeploying; the register is in sourcing/polyhaven/register.csv."

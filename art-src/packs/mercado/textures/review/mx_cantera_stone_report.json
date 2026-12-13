@@ -57,7 +57,7 @@
   }
  },
  "steps": [
-  "upscaled x1.63 with Lanczos + unsharp mask",
+  "upscaled x1.63 with Lanczos + unsharp mask (no AI upscale)",
   "height from the stone/joint layout (bright joints, 8.6% of the area)"
  ],
  "contact_sheet": "art-src/packs/mercado/textures/review/mx_cantera_stone_contact_sheet.jpg",

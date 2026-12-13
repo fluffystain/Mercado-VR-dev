@@ -29,6 +29,10 @@
  #hud .t{color:var(--amber);font-weight:600;margin-bottom:4px}
  #checks div{margin:2px 0}.pass{color:var(--ok)}.warn{color:var(--warn)}.fail{color:var(--bad)}
  #stats{color:var(--dim);margin-top:6px}
+ .phc{background:#111317;border:1px solid var(--line);border-radius:8px;padding:4px;cursor:pointer;font-size:11px;color:var(--dim)}
+ .phc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:5px;display:block;background:#222}
+ .phc b{color:var(--ink);font-weight:600;display:block;margin-top:3px}
+ .phc.sel{border-color:var(--amber)} .phc .st{color:var(--ok)}
  #status{position:absolute;right:10px;bottom:10px;background:rgba(10,11,14,.72);border-radius:6px;padding:5px 8px;font-size:12px;color:var(--dim)}
  .chk{display:flex;align-items:center;gap:6px;margin:4px 0;color:var(--ink)}.chk input{margin:0}
  @media (max-width:760px){#app{grid-template-columns:1fr;grid-template-rows:auto 60vh}#side{max-height:45vh}}
@@ -67,6 +71,14 @@
   <label for="cmpTint">Game colour for the neutral texture</label>
   <select id="cmpTint"></select>
   <div class="sub" id="cmpNote" style="margin-top:6px"></div>
+
+  <h2>Poly Haven candidates</h2>
+  <label for="phId">Shortlist for</label><select id="phId"><option value="">(no shortlist yet: run the Poly Haven workflow)</option></select>
+  <div id="phInfo" class="sub" style="margin-top:6px"></div>
+  <div id="phGrid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:6px"></div>
+  <label class="chk"><input id="phAlt" type="checkbox"> Keep the bespoke version as the default (alternate)</label>
+  <button id="phApprove" class="pri" style="width:100%;margin-top:6px" disabled>Approve selected candidate</button>
+  <div class="sub" style="margin-top:6px">Candidates are CC0 assets <a href="https://polyhaven.com" target="_blank" rel="noopener" style="color:var(--amber)">Powered by Poly Haven</a>. Approving opens a prefilled GitHub issue; the pipeline then downloads, processes and integrates the asset.</div>
 
   <h2>Spec from the manifest</h2>
   <div id="spec">Pick an ID or drop a file named after one.</div>

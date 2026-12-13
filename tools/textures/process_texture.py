@@ -109,6 +109,12 @@ def main():
     ap.add_argument('--strength', type=float, default=None); ap.add_argument('--no-fix-seams', action='store_true')
     ap.add_argument('--height', default=None, help='JSON: {"mode":"joints","rule":"warm|bright","delta":4,"radius":26,"profile":"dome|bevel","detail":0.15}')
     ap.add_argument('--neutralise', default=None, help='JSON {"chroma":0.12,"lightness":86}: make the albedo tintable (Lab: colour scaled to chroma x, mean lightness set)')
+    ap.add_argument('--normal-src', default=None, help='use this normal map (OpenGL) instead of generating one')
+    ap.add_argument('--orm-src', default=None, help='use this ORM/ARM map (R=AO, G=roughness, B=metalness)')
+    ap.add_argument('--ao-src', default=None); ap.add_argument('--rough-src', default=None); ap.add_argument('--metal-src', default=None)
+    ap.add_argument('--source-label', default=None, help='where the maps came from, for the report')
+    ap.add_argument('--upscaled-from', default=None, help='the original source, when the given source is an AI-upscaled copy')
+    ap.add_argument('--upscale-note', default=None, help='recorded as a warning, e.g. that AI upscaling was not available')
     ap.add_argument('--out-suffix', default='', help='e.g. _ochre: writes albedo_ochre, normal_ochre, orm_ochre')
     a = ap.parse_args()
     man = {e['id']: e for e in json.load(open(os.path.join(ROOT, 'public/assets/manifest.json')))['assets']}
@@ -123,7 +129,10 @@ def main():
 
     src = cv2.imread(a.source, cv2.IMREAD_UNCHANGED)
     if src is None: sys.exit('cannot read ' + a.source)
-    rep = {'id': a.id, 'source': os.path.relpath(a.source, ROOT), 'material_preset': mat, 'checks': [], 'outputs': []}
+    rep = {'id': a.id, 'source': os.path.relpath(a.upscaled_from or a.source, ROOT), 'material_preset': mat, 'checks': [], 'outputs': []}
+    if a.upscaled_from:
+        o = cv2.imread(a.upscaled_from, cv2.IMREAD_UNCHANGED)
+        rep['steps'] = [f'AI upscaled with Real-ESRGAN from {o.shape[1]}x{o.shape[0]} (seam-safe), cached copy {os.path.relpath(a.source, ROOT)}']
     def check(name, ok, detail, level='fail'):
         rep['checks'].append({'check': name, 'result': 'pass' if ok else level, 'detail': detail})
     h, w = src.shape[:2]
@@ -132,6 +141,7 @@ def main():
     im = src[..., :3] if src.ndim == 3 else cv2.cvtColor(src, cv2.COLOR_GRAY2BGR)
     tw, th = e.get('width', w), e.get('height', h)
     check('square/aspect matches manifest', abs(w / h - tw / th) < 0.01, f'{w}x{h} vs {tw}x{th}')
+    if a.upscale_note: check('AI upscaling', False, a.upscale_note, 'warn')
     check('power of two', (w & (w - 1)) == 0 and (h & (h - 1)) == 0, f'{w}x{h}', 'warn')
     up = max(tw / w, th / h)
     check('resolution', up <= 1.0, f'source {w}x{h}, target {tw}x{th}' + (f' (upscaled x{up:.2f}: detail will be soft)' if up > 1 else ''), 'warn' if up <= 1.7 else 'fail')
@@ -155,7 +165,7 @@ def main():
     im = resize_wrap(im, (tw, th), cv2.INTER_LANCZOS4 if up > 1 else cv2.INTER_AREA)
     if up > 1:   # gentle unsharp mask to recover some edge contrast after upscaling
         bl = wrap_blur(im, 1.2); im = cv2.addWeighted(im, 1.35, bl, -0.35, 0)
-        rep.setdefault('steps', []).append(f'upscaled x{up:.2f} with Lanczos + unsharp mask')
+        rep.setdefault('steps', []).append(f'upscaled x{up:.2f} with Lanczos + unsharp mask (no AI upscale)')
     if light >= 0.06:
         f = im.astype(np.float32); L = wrap_blur(cv2.cvtColor(im, cv2.COLOR_BGR2GRAY).astype(np.float32), tw / 8)   # wraps, so the flattened map still tiles
         im = (f * (L.mean() / np.maximum(L, 1))[..., None]).clip(0, 255).astype(np.uint8)
@@ -192,6 +202,27 @@ def main():
     rough = np.clip(r0 + rr * (0.5 - height), 0.05, 1)
     orm = np.dstack([np.full_like(ao, metal), rough, ao])     # BGR order for OpenCV -> R=ao G=rough B=metal
     files = {'albedo': im, 'normal': normal[..., ::-1], 'orm': (orm * 255).astype(np.uint8)}
+    # supplied maps (e.g. Poly Haven): used as delivered, resized with the same seam-safe resampling
+    def load_map(p, gray=False):
+        m = cv2.imread(p, cv2.IMREAD_GRAYSCALE if gray else cv2.IMREAD_COLOR)
+        if m is None: sys.exit('cannot read ' + p)
+        if m.dtype != np.uint8: m = (m / 257).astype(np.uint8)
+        return resize_wrap(m, (tw, th), cv2.INTER_AREA if m.shape[1] >= tw else cv2.INTER_CUBIC)
+    if a.normal_src:
+        files['normal'] = load_map(a.normal_src)
+        nn = files['normal'][..., ::-1].astype(np.float32) / 127.5 - 1; nn /= np.linalg.norm(nn, axis=2, keepdims=True) + 1e-6
+        tl = np.degrees(np.arccos(np.clip(nn[..., 2], -1, 1)))
+        rep.setdefault('stats', {})['normal_tilt_deg'] = {'mean': round(float(tl.mean()), 1), 'p95': round(float(np.percentile(tl, 95)), 1)}
+        rep.setdefault('steps', []).append('normal map supplied (not generated)')
+    if a.orm_src:
+        files['orm'] = load_map(a.orm_src); rep.setdefault('steps', []).append('ORM supplied (ARM map: R=AO, G=roughness, B=metal)')
+    elif a.ao_src or a.rough_src or a.metal_src:
+        o = files['orm'].copy()   # BGR order: B=metal, G=rough, R=ao
+        if a.ao_src: o[..., 2] = load_map(a.ao_src, True)
+        if a.rough_src: o[..., 1] = load_map(a.rough_src, True)
+        if a.metal_src: o[..., 0] = load_map(a.metal_src, True)
+        files['orm'] = o; rep.setdefault('steps', []).append('ORM assembled from supplied AO/roughness/metal maps')
+    if a.source_label: rep['source_label'] = a.source_label
     if a.neutral:
         hsvn = cv2.cvtColor(im, cv2.COLOR_BGR2HSV).astype(np.float32)
         hsvn[..., 1] *= 0.18; hsvn[..., 2] = np.clip(hsvn[..., 2] * (205 / max(1, hsvn[..., 2].mean())), 0, 255)

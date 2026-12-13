@@ -9,6 +9,11 @@
    "detail": "1254x1254 vs 2048x2048"
   },
   {
+   "check": "AI upscaling",
+   "result": "warn",
+   "detail": "AI upscaling not available in this build; Lanczos used (CI builds use Real-ESRGAN)"
+  },
+  {
    "check": "power of two",
    "result": "warn",
    "detail": "1254x1254"
@@ -57,7 +62,7 @@
   }
  },
  "steps": [
-  "upscaled x1.63 with Lanczos + unsharp mask"
+  "upscaled x1.63 with Lanczos + unsharp mask (no AI upscale)"
  ],
  "contact_sheet": "art-src/packs/mercado/textures/review/mx_plaster_limewash_ochre_contact_sheet.jpg",
  "validation": "Passed with warnings"

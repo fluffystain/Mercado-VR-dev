@@ -3,5 +3,6 @@
  "id": "MX-02-TQ",
  "source": "art-src/packs/mercado/textures/mx_plaster_limewash_turquoise_source_v1.png",
  "base": "art-src/packs/mercado/textures/mx_plaster_limewash_source_v1.png",
- "notes": "v1 from ChatGPT (brief batch 1). Delivered as a new wall, not an edit of MX-02, so it gets its own normal and ORM maps."
+ "notes": "v1 from ChatGPT (brief batch 1). Delivered as a new wall, not an edit of MX-02, so it gets its own normal and ORM maps.",
+ "upscale": "x2"
 }

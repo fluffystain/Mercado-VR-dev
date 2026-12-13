@@ -90,7 +90,8 @@ def check(a):
     else:
         # independent surface: process with its own maps, then rename to the variant names
         note = 'surface differs from the base: processed as an independent material with its own maps'
-        subprocess.run([sys.executable, os.path.join(ROOT, 'tools/textures/process_texture.py'), e['variantOf'], a.source, '--material', a.material, '--out-suffix', '_' + key], check=True)
+        extra = (['--upscaled-from', a.upscaled_from] if a.upscaled_from else []) + (['--upscale-note', a.upscale_note] if a.upscale_note else [])
+        subprocess.run([sys.executable, os.path.join(ROOT, 'tools/textures/process_texture.py'), e['variantOf'], a.source, '--material', a.material, '--out-suffix', '_' + key] + extra, check=True)
         im = cv2.imread(out_png)   # the processed albedo (seams repaired, lighting flattened)
     fails = [x for x in checks if x['result'] == 'fail']; warns = [x for x in checks if x['result'] == 'warn']
     verdict = 'Failed' if fails else 'Passed with warnings' if warns else 'Passed'
@@ -103,5 +104,6 @@ ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True
 d = sp.add_parser('derive'); d.add_argument('id'); d.add_argument('base'); d.add_argument('colour')
 d.add_argument('--chroma', type=float, default=0.5); d.add_argument('--lightness', type=float, default=1.0)
 k = sp.add_parser('check'); k.add_argument('id'); k.add_argument('source'); k.add_argument('base'); k.add_argument('--material', default='plaster')
+k.add_argument('--upscaled-from', default=None); k.add_argument('--upscale-note', default=None)
 a = ap.parse_args()
 derive(a) if a.cmd == 'derive' else check(a)

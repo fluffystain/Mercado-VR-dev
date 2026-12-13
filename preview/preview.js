@@ -349,6 +349,83 @@ async function applyCompare() {
   applyConditions();
 }
 
+/* ---------------- Poly Haven candidate browser ---------------- */
+const REPO = 'https://github.com/fluffystain/Mercado-VR-dev';
+const TILE_M = { 'MX-01': 2.5, 'MX-03': 3, 'MX-02': 2, 'SH-03': 1, 'SH-05': 2, 'SH-06': 4, 'SH-08': 3, 'SH-09': 3 };   // game UV scale per material
+let phShort = {}, phLock = {}, phSel = null, phEnvSaved = null;
+const mats2 = { gA: mk(), gB: mk() };
+const groundA = new THREE.Mesh(new THREE.PlaneGeometry(8, 16), mats2.gA), groundB = new THREE.Mesh(new THREE.PlaneGeometry(8, 16), mats2.gB);
+for (const [g, x] of [[groundA, -4], [groundB, 4]]) { g.rotation.x = -Math.PI / 2; g.position.set(x, 0.002, 0); g.receiveShadow = true; g.visible = false; scene.add(g); }
+mats.gA = mats2.gA; mats.gB = mats2.gB; mats.gA.userData.r0 = mats.gB.userData.r0 = 1;
+const isFloor = id => /cobble|paving|ground|floor|road|path|lawn|slab|asphalt/i.test(((manifest.find(e => e.id === id) || {}).replaces || '') + ' ' + ((manifest.find(e => e.id === id) || {}).file || ''));
+async function phLoad() {
+  try { phShort = await (await fetch(new URL('sourcing/polyhaven/shortlist.json', ROOT))).json(); } catch (e) { phShort = {}; }
+  try { phLock = await (await fetch(new URL('sourcing/polyhaven/approved.json', ROOT))).json(); } catch (e) { phLock = {}; }
+  const ids = Object.keys(phShort).sort();
+  if (ids.length) $('phId').innerHTML = ids.map(i => `<option value="${i}">${i} · ${phShort[i].type} · ${phShort[i].fit}${phLock[i] ? ' · ' + phLock[i].status + ': ' + phLock[i].slug : ''}</option>`).join('');
+  const want = new URLSearchParams(location.search).get('ph'); if (want && phShort[want]) $('phId').value = want;
+  phShow();
+}
+function phShow() {
+  const i = $('phId').value, s = phShort[i]; phSel = null; $('phApprove').disabled = true;
+  if (!s) { $('phGrid').innerHTML = ''; $('phInfo').textContent = ''; return; }
+  $('phInfo').textContent = `Search "${s.query}" · fit ${s.fit} · ${s.candidates.length} candidates` + (phLock[i] ? ` · ${phLock[i].status}: ${phLock[i].slug} @${phLock[i].res}` : '');
+  $('phGrid').innerHTML = s.candidates.map((c, k) => `<div class="phc" data-k="${k}"><img loading="lazy" alt="" src="${c.thumb ? new URL(c.thumb, ROOT).href : ''}">
+    <b>${c.name}</b>${c.score} · ${(c.dimensions_mm || [])[0] ? (c.dimensions_mm[0] / 1000) + ' m' : ''} ${(c.max_resolution || [])[0] ? '· ' + c.max_resolution[0] / 1024 + 'K max' : ''}
+    ${phLock[i] && phLock[i].slug === c.slug ? '<div class="st">' + phLock[i].status + '</div>' : ''}<div><a href="${c.url}" target="_blank" rel="noopener" style="color:var(--dim)">polyhaven.com</a></div></div>`).join('');
+  for (const el of $('phGrid').children) el.onclick = e => { if (e.target.tagName === 'A') return; phPick(i, +el.dataset.k).catch(err => status('Candidate: ' + err.message)); };
+}
+async function phFiles(slug) {
+  const base = new URL(`public/polyhaven-candidates/${slug}/`, ROOT);
+  const r = await fetch(new URL('info.json', base)); if (!r.ok) return null;
+  const info = await r.json(); info.base = base; return info;
+}
+async function phPick(i, k) {
+  const s = phShort[i], c = s.candidates[k]; phSel = { i, c };
+  [...$('phGrid').children].forEach((el, j) => el.classList.toggle('sel', j === k)); $('phApprove').disabled = false;
+  const info = await phFiles(c.slug);
+  if (!info) { status(`${c.slug}: candidate files not on this site yet (the Pages build downloads them for IDs in the review queue)`); return; }
+  resetReport(i, `Poly Haven ${c.name}`); showSpec(manifest.find(e => e.id === i));
+  if (s.type === 'hdris') {
+    const { RGBELoader } = await import('three/addons/loaders/RGBELoader.js');
+    const t = await new RGBELoader().loadAsync(new URL(info.files.hdr, info.base).href); t.mapping = THREE.EquirectangularReflectionMapping;
+    const pm = new THREE.PMREMGenerator(renderer); hdrEnv = pm.fromEquirectangular(t).texture; pm.dispose(); scene.background = t; envDirty = true;
+    addCheck('HDRI', 'pass', `${c.name}, ${info.res} preview (the game uses 2K, 1K on Low/VR). Choose a location to return to the procedural sky.`);
+    status(`Lighting with ${c.slug}`); return;
+  }
+  if (s.type === 'models') {
+    const g = await (await assets._gltf()).loadAsync(new URL(info.files.glb, info.base).href);
+    showModel(g); checkModel(g, manifest.find(e => e.id === i), null); status(`Model ${c.slug}`); return;
+  }
+  // textures: bespoke (left) against the candidate (right), at the same real-world scale
+  const load = async (f, srgb) => {
+    if (!f) return null;
+    const t = await new THREE.TextureLoader().loadAsync(new URL(f, info.base).href);
+    t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+  };
+  const [map, normalMap, orm] = await Promise.all([load(info.files.albedo, true), load(info.files.normal, false), load(info.files.arm, false)]);
+  const e = manifest.find(x => x.id === i), mine = await assets.loadMaterialSet(i);
+  const gameM = TILE_M[i] || 2, phM = ((c.dimensions_mm || [2000])[0]) / 1000, floor = isFloor(i);
+  const [mA, mB, W, Hh] = floor ? [mats.gA, mats.gB, 8, 16] : [mats.wallA, mats.wallB, 3.95, 3.2];
+  if (mine) applySet(mA, { map: mine.map.clone(), normalMap: mine.normalMap && mine.normalMap.clone(), orm: mine.orm && mine.orm.clone() }, { repeat: [W / gameM, Hh / gameM] });
+  for (const t of [mine && mine.map]) if (t) t.needsUpdate = true;
+  applySet(mB, { map, normalMap, orm }, { repeat: [W / phM, Hh / phM] });
+  for (const m of [mA, mB]) { m.userData.r0 = 1; m.color.set(0xffffff); m.needsUpdate = true; }
+  ground.visible = !floor; groundA.visible = groundB.visible = floor;
+  if (!floor) { $('cmpOn').checked = true; wall.visible = false; wallA.visible = wallB.visible = true; }
+  addCheck('comparison', 'pass', `left: ${mine ? 'bespoke ' + i : 'procedural (no bespoke maps)'} at ${gameM} m per tile · right: ${c.name} at its real ${phM} m`);
+  addCheck('maps supplied', info.files.normal && info.files.arm ? 'pass' : 'warn', Object.keys(info.files).join(', ') + ' (used as delivered, not regenerated)');
+  applyConditions(); status(`${i}: bespoke (left) vs ${c.slug} (right)`);
+}
+$('phId').onchange = phShow;
+$('phApprove').onclick = () => {
+  if (!phSel) return;
+  const { i, c } = phSel, alt = $('phAlt').checked;
+  const title = `[Poly Haven] Approve ${i} = ${c.slug}`;
+  const body = `- ${i} = ${c.slug} @2k\n${alt ? 'alternate: yes\n' : ''}\nSource: ${c.url} (CC0)\nScore ${c.score}, search "${phShort[i].query}".\n\nSubmitting this issue runs the Poly Haven approval workflow: download at locked checksums, process, wire into the game, redeploy.`;
+  window.open(`${REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`, '_blank', 'noopener');
+};
+
 /* ---------------- UI ---------------- */
 function updateStats() {
   const i = renderer.info.render, s = report.stats;
@@ -368,7 +445,7 @@ dz.onclick = () => { const i = document.createElement('input'); i.type = 'file';
 $('loadId').onclick = () => { texSet = null; loadId($('assetId').value.trim()).catch(err => status('Could not load: ' + err.message)); };
 $('assetId').onkeydown = e => { if (e.key === 'Enter') $('loadId').click(); };
 $('loc').onchange = () => {
-  const p = currentPack(); hdrEnv = null; scene.background = null;
+  const p = currentPack(); hdrEnv = null; scene.background = null; ground.visible = true; groundA.visible = groundB.visible = false;
   const s = new THREE.Vector3(...p.look.sky.sun).normalize();
   $('sun').value = Math.round(deg(Math.asin(s.y))); $('sunAz').value = Math.round((deg(Math.atan2(s.x, s.z)) + 360) % 360);
   $('wx').innerHTML = Object.keys(LOOK.WSTATES).map(k => `<option value="${k}"${p.look.weather.includes(k) ? '' : ' style="color:#777"'}>${k}${p.look.weather.includes(k) ? '' : ' (not used here)'}</option>`).join('');
@@ -406,6 +483,7 @@ async function start() {
   } else { $('cmpOn').disabled = true; }
   const P = new URLSearchParams(location.search);
   if (P.has('compare')) { $('cmpOn').checked = true; if (P.get('a')) $('cmpA').value = P.get('a'); if (P.get('b')) $('cmpB').value = P.get('b'); applyCompare(); }
+  phLoad();
   const q = new URLSearchParams(location.search).get('id');
   if (q) { $('assetId').value = q; $('loadId').click(); }
   status(`${manifest.length} manifest entries · drop files or load an ID`);

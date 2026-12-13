@@ -57,7 +57,7 @@
   }
  },
  "steps": [
-  "upscaled x1.63 with Lanczos + unsharp mask",
+  "upscaled x1.63 with Lanczos + unsharp mask (no AI upscale)",
   "baked lighting flattened",
   "height from the stone/joint layout (warm joints, 14.2% of the area)"
  ],

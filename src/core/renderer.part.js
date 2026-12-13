@@ -26,3 +26,4 @@ const skyMesh=new THREE.Mesh(new THREE.SphereGeometry(400,32,16),skyMat);skyMesh
 {const pm=new THREE.PMREMGenerator(renderer);const es=new THREE.Scene();const em=skyMat.clone();em.uniforms.envMode={value:1};em.uniforms.sunDir={value:sunDir};em.uniforms.time={value:0};const m=new THREE.Mesh(new THREE.SphereGeometry(50,32,16),em);m.frustumCulled=false;es.add(m);scene.environment=pm.fromScene(es,.03).texture;pm.dispose();}
 
 await __ASSETS.attach(renderer,{tier:qName});   // asset seam: load what this pack uses (1K builds on Low/VR)
+{const ht=__ASSETS.envFor&&__ASSETS.envFor(renderer,E.sky.cloud);if(ht)scene.environment=ht;}   // asset seam: HDRI lighting when the pack has one (clear and fair weather)

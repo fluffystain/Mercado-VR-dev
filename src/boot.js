@@ -23,6 +23,12 @@ async function boot() {
   const packs = {};
   await Promise.all(PACK_IDS.map(async id => { packs[id] = await getJSON(`src/packs/${id}/pack.json`); }));
 
+  // a pack lit by an HDRI takes its sun direction from it, so shadows match the image-based light
+  let envParam = null; try { envParam = new URLSearchParams(location.search).get('env'); } catch (e) { /* none */ }
+  for (const p of Object.values(packs)) {
+    const env = p.uses && p.uses.environment;
+    if (env && env.sun && !env.awaiting && envParam !== 'procedural') p.look.sky.sun = env.sun;
+  }
   const byEnv = Object.fromEntries(Object.values(packs).map(p => [p.envId, p]));
   let envId = decodeURIComponent((location.hash || '').slice(1));
   if (!byEnv[envId]) { try { envId = localStorage.getItem('mercadoEnv') || ''; } catch (e) { envId = ''; } }

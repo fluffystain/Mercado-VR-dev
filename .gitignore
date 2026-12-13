@@ -7,3 +7,8 @@ public/assets/**/*.ktx2
 __pycache__/
 .DS_Store
 node_modules/
+.cache/
+public/polyhaven-candidates/
+public/assets/**/*.hdr
+public/assets/**/*_ph.json
+public/assets/**/*_ph.glb

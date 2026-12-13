@@ -2,5 +2,6 @@
  "id": "MX-02",
  "source": "art-src/packs/mercado/textures/mx_plaster_limewash_source_v1.png",
  "material": "plaster",
- "notes": "v1 from ChatGPT, 1254 px. The original coral pink is kept as delivered and is the 'coral' palette colour. Colour variants share this material's normal and ORM maps."
+ "notes": "v1 from ChatGPT, 1254 px. The original coral pink is kept as delivered and is the 'coral' palette colour. Colour variants share this material's normal and ORM maps.",
+ "upscale": "x2"
 }
