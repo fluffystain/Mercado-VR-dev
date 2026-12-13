@@ -46,6 +46,6 @@ jobs:
           git config user.name 'mercado-asset-pipeline[bot]'
           git config user.email 'mercado-asset-pipeline@users.noreply.github.com'
           git add sourcing src/packs
-          git diff --cached --quiet || { git commit -m "Poly Haven approval (#${ISSUE}): ${SPECS}"; git push; }
+          git diff --cached --quiet || { git commit -m "Poly Haven approval (#${ISSUE}): ${SPECS}"; for n in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done; }
           gh workflow run pages.yml --ref ${{ github.event.repository.default_branch }}
           gh issue close "$ISSUE" --comment "Approved and processed: \`${SPECS}\`. Pages is redeploying; the register is in sourcing/polyhaven/register.csv."

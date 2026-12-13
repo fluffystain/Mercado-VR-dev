@@ -79,6 +79,6 @@ jobs:
           git add sourcing src/packs
           git diff --cached --quiet && { echo 'no changes'; exit 0; }
           git commit -m "Poly Haven: ${TASK} ${IDS} ${APPROVE}"
-          git push
+          for n in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
       - name: Redeploy Pages
         run: gh workflow run pages.yml --ref ${{ github.ref_name }}

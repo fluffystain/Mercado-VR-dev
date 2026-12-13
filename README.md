@@ -15,6 +15,7 @@ This is the development home of the El Mercado graphics overhaul. **It is separa
 | Phase 0 and 1 report | `docs/PHASE0-1_REPORT.md` |
 | Phase 2 report (Mexican pilot) | `docs/PHASE2_REPORT.md` |
 | Production briefs for ChatGPT | `docs/briefs/` |
+| Poly Haven sourcing (CC0 materials, HDRIs, models) | `docs/POLYHAVEN.md`, `tools/polyhaven/`, `sourcing/polyhaven/` |
 
 ## Run locally
 Any static server from the repo root, for example `python3 -m http.server 8000`, then open
@@ -27,6 +28,8 @@ Same geometry, same lighting, switched live:
 * any device: open `index.html?look=original#mercado` (or `palette`, `neutral`, `procedural`)
 * phone: add `?compare` for an on-screen **Look** button
 * asset preview: `preview/?compare&a=original&b=neutral` puts two walls side by side
+* bespoke against Poly Haven: `?src=bespoke` / `?src=polyhaven`; HDRI lighting off: `?env=procedural`
+* Poly Haven candidates: `preview/?ph=MX-01`
 
 ## Tests
 Python 3 + Playwright + Chrome. three.js is mocked, so no GPU or network is needed.
@@ -38,4 +41,6 @@ python3 tests/test_assets.py                # asset slots replace visuals only
 python3 tests/test_preview.py               # asset preview smoke test and comparison
 python3 tests/test_hybrid.py                # hybrid materials: variants, looks, tiers, no double tint
 node tests/test_resolver.mjs                # which game colours become which regional colour
+python3 tests/test_sources.py               # Poly Haven alternates and HDRI environment seams
+python3 tests/test_polyhaven.py             # Poly Haven pipeline against a fake API (no network)
 ```
