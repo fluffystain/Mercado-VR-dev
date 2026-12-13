@@ -1,0 +1,22 @@
+{
+ "kind": "model",
+ "id": "MX-11B",
+ "title": "Produce basket",
+ "source": "art-src/packs/mercado/models/mx_produce_basket_source_v1.glb",
+ "spec": "art-src/packs/mercado/models/mx_produce_basket.spec.json",
+ "licence": {
+  "type": "Generated for this project",
+  "author": "ChatGPT (programmatic geometry)",
+  "tool": "ChatGPT code-built GLB, not Meshy",
+  "generated": "2026-12-13",
+  "credit": ""
+ },
+ "notes": "Programmatic geometry written by ChatGPT from the MX-11 brief (docs/briefs/BATCH-03-models.md): no generative-AI mesh, no Meshy, no third-party licence.",
+ "provenance": {
+  "brief": "docs/briefs/BATCH-03-models.md (MX-11)",
+  "generator": "ChatGPT, programmatic 3D modelling, no Meshy",
+  "file": "mx_produce_basket_source_v1.glb",
+  "delivered_by": "fluffystain",
+  "delivered": "2026-12-13"
+ }
+}

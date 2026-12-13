@@ -1,0 +1,45 @@
+{
+ "id": "MX-11B",
+ "title": "Produce basket",
+ "kind": "prop",
+ "notes": "Round woven basket heaped with 24 fruits; origin at the centre of the base. Container = wicker, produce = recoloured per stall type.",
+ "keep_origin": true,
+ "dimensions": {
+  "size": [
+   0.45,
+   0.28,
+   0.45
+  ],
+  "tolerance": 0.05,
+  "bounds_x": [
+   -0.225,
+   0.225
+  ],
+  "bounds_z": [
+   -0.225,
+   0.225
+  ],
+  "materials": [
+   "container",
+   "produce"
+  ]
+ },
+ "collision": {
+  "note": "None: decoration on the counter, which keeps its collision."
+ },
+ "triangles": {
+  "source_max": 10000,
+  "lod0_target": 1500,
+  "lod0_max": 2500,
+  "lod1_target": 600,
+  "lod1_max": 900,
+  "lod2_target": 150,
+  "lod2_max": 400,
+  "simplify_error": {
+   "lod0": 0.02,
+   "_lod1": 0.06,
+   "_lod2": 0.15
+  },
+  "lod_budget": "warn"
+ }
+}

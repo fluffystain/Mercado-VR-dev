@@ -1,0 +1,365 @@
+{
+ "id": "MX-11B",
+ "validation": "Passed with warnings",
+ "source": {
+  "file": "art-src/packs/mercado/models/mx_produce_basket_source_v1.glb",
+  "bytes": 50700,
+  "gltf_version": "2.0",
+  "generator": "https://github.com/mikedh/trimesh",
+  "material_names": [
+   "container",
+   "produce"
+  ],
+  "meshes": 2,
+  "materials": 2,
+  "textures": 0,
+  "images": 0,
+  "skins": 0,
+  "animations": 0,
+  "cameras": 0,
+  "extensions": [],
+  "triangles": 2688,
+  "vertices": 1394,
+  "has_normals": false,
+  "has_uv": false,
+  "has_vertex_colours": false,
+  "node_transforms": false,
+  "bbox_min": [
+   -0.225,
+   0.0,
+   -0.225
+  ],
+  "bbox_max": [
+   0.225,
+   0.28,
+   0.225
+  ],
+  "size": [
+   0.45,
+   0.28,
+   0.45
+  ],
+  "footprint_radius": 0.225,
+  "height_profile": {
+   "0.0": 0.28,
+   "0.1": 0.278,
+   "0.2": 0.199
+  },
+  "textures_max_px": null,
+  "geometry": {
+   "triangles": 2688,
+   "vertices": 1394,
+   "welded_vertices": 1394,
+   "size": [
+    0.45,
+    0.28,
+    0.45
+   ],
+   "degenerate_triangles": 0,
+   "open_edges": 0,
+   "non_manifold_edges": 0,
+   "parts": 25,
+   "largest_parts": [
+    {
+     "triangles": 768,
+     "min": [
+      -0.225,
+      0.0,
+      -0.225
+     ],
+     "max": [
+      0.225,
+      0.16,
+      0.225
+     ]
+    },
+    {
+     "triangles": 80,
+     "min": [
+      -0.202,
+      0.107,
+      -0.045
+     ],
+     "max": [
+      -0.112,
+      0.199,
+      0.045
+     ]
+    },
+    {
+     "triangles": 80,
+     "min": [
+      -0.181,
+      0.107,
+      -0.123
+     ],
+     "max": [
+      -0.091,
+      0.199,
+      -0.034
+     ]
+    },
+    {
+     "triangles": 80,
+     "min": [
+      -0.181,
+      0.107,
+      0.034
+     ],
+     "max": [
+      -0.091,
+      0.199,
+      0.123
+     ]
+    },
+    {
+     "triangles": 80,
+     "min": [
+      -0.123,
+      0.107,
+      -0.181
+     ],
+     "max": [
+      -0.034,
+      0.199,
+      -0.091
+     ]
+    },
+    {
+     "triangles": 80,
+     "min": [
+      -0.123,
+      0.107,
+      0.091
+     ],
+     "max": [
+      -0.034,
+      0.199,
+      0.181
+     ]
+    },
+    {
+     "triangles": 80,
+     "min": [
+      -0.123,
+      0.186,
+      -0.027
+     ],
+     "max": [
+      -0.033,
+      0.278,
+      0.063
+     ]
+    },
+    {
+     "triangles": 80,
+     "min": [
+      -0.121,
+      0.134,
+      -0.06
+     ],
+     "max": [
+      -0.031,
+      0.226,
+      0.03
+     ]
+    },
+    {
+     "triangles": 80,
+     "min": [
+      -0.097,
+      0.134,
+      0.013
+     ],
+     "max": [
+      -0.007,
+      0.226,
+      0.103
+     ]
+    },
+    {
+     "triangles": 80,
+     "min": [
+      -0.086,
+      0.186,
+      -0.114
+     ],
+     "max": [
+      0.004,
+      0.278,
+      -0.024
+     ]
+    },
+    {
+     "triangles": 80,
+     "min": [
+      -0.07,
+      0.134,
+      -0.119
+     ],
+     "max": [
+      0.02,
+      0.226,
+      -0.029
+     ]
+    },
+    {
+     "triangles": 80,
+     "min": [
+      -0.052,
+      0.186,
+      0.035
+     ],
+     "max": [
+      0.038,
+      0.278,
+      0.125
+     ]
+    }
+   ],
+   "holes": [],
+   "small_parts_triangles": 1920
+  },
+  "radial_section": [
+   {
+    "r": 0.0,
+    "spans": [
+     [
+      0.0,
+      0.02
+     ],
+     [
+      0.16,
+      0.28
+     ]
+    ]
+   },
+   {
+    "r": 0.05,
+    "spans": [
+     [
+      0.13,
+      0.28
+     ]
+    ]
+   },
+   {
+    "r": 0.1,
+    "spans": [
+     [
+      0.0,
+      0.02
+     ],
+     [
+      0.11,
+      0.27
+     ]
+    ]
+   },
+   {
+    "r": 0.15,
+    "spans": [
+     [
+      0.01,
+      0.2
+     ]
+    ]
+   },
+   {
+    "r": 0.2,
+    "spans": [
+     [
+      0.09,
+      0.16
+     ]
+    ]
+   }
+  ]
+ },
+ "checks": [
+  {
+   "check": "glTF 2.0 binary",
+   "result": "pass",
+   "detail": "version 2.0, generator https://github.com/mikedh/trimesh"
+  },
+  {
+   "check": "no Draco compression",
+   "result": "pass",
+   "detail": "Draco is decoded by our pipeline only in CI; export without it"
+  },
+  {
+   "check": "triangles within the intake limit",
+   "result": "pass",
+   "detail": "2,688 (intake limit 10,000; the pipeline makes LODs of 1,500 / 600 / 150)"
+  },
+  {
+   "check": "Y is up",
+   "result": "pass",
+   "detail": "height 0.280 m (spec 0.28 m)"
+  },
+  {
+   "check": "footprint matches the spec",
+   "result": "pass",
+   "detail": "0.450 x 0.450 m (spec 0.45 x 0.45 m)"
+  },
+  {
+   "check": "inside the spec bounds (game coordinates)",
+   "result": "pass",
+   "detail": "x -0.23..0.23, z -0.23..0.23 (spec x -0.225..0.225, z -0.225..0.225); the origin is the game's stall origin and is kept"
+  },
+  {
+   "check": "base on the ground (y = 0)",
+   "result": "pass",
+   "detail": "lowest point y 0.000"
+  },
+  {
+   "check": "scale",
+   "result": "pass",
+   "detail": "metres, no rescale (props are never rescaled)"
+  },
+  {
+   "check": "no skins, animations, cameras or lights",
+   "result": "pass",
+   "detail": "skins 0, animations 0, cameras 0"
+  },
+  {
+   "check": "named material groups",
+   "result": "pass",
+   "detail": "found ['container', 'produce'], expected ['container', 'produce']"
+  },
+  {
+   "check": "normals present",
+   "result": "warn",
+   "detail": "flat/creased normals are generated by the engine if missing"
+  },
+  {
+   "check": "triangles within the intake limit",
+   "result": "pass",
+   "detail": "2,688 (intake limit 10,000; LOD0 is simplified to 1,500, max 2,500) | source is above the LOD0 maximum, LOD0 is made by simplification"
+  },
+  {
+   "check": "closed surface (no holes)",
+   "result": "pass",
+   "detail": "0 open edges in 0 holes"
+  },
+  {
+   "check": "no floating fragments",
+   "result": "warn",
+   "detail": "25 part(s); 1,920 triangles outside the main part"
+  },
+  {
+   "check": "no degenerate or non-manifold triangles",
+   "result": "pass",
+   "detail": "0 degenerate triangles, 0 non-manifold edges"
+  }
+ ],
+ "optimisation": "not run",
+ "outputs": [],
+ "licence": {
+  "type": "Generated for this project",
+  "author": "ChatGPT (programmatic geometry)",
+  "tool": "ChatGPT code-built GLB, not Meshy",
+  "generated": "2026-12-13",
+  "credit": ""
+ }
+}

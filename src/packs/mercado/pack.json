@@ -410,6 +410,40 @@
      }
     },
     "notes": "MX-24 stall body for style 'market' (posts, rails, counter, legs, rear crates). Named material groups steel / wood / countertop (the model's own palette: teal steel, pale timber). The oilcloth, canopy, back panel, goods and all collision stay procedural. SH-11 oak planks (triplanar) replace the wood colour once delivered."
+   },
+   "produceCrate": {
+    "id": "MX-11A",
+    "lod1": 14,
+    "lod2": 32,
+    "materials": {
+     "container": {
+      "color": "#b08a58",
+      "roughness": 0.9
+     },
+     "produce": {
+      "color": "#ffffff",
+      "roughness": 0.5,
+      "variation": 0.08
+     }
+    },
+    "notes": "MX-11A crate; the engine swaps the 'produce' group's material per stall type (stalls.part.js produce())."
+   },
+   "produceBasket": {
+    "id": "MX-11B",
+    "lod1": 14,
+    "lod2": 32,
+    "materials": {
+     "container": {
+      "color": "#b9934f",
+      "roughness": 0.92
+     },
+     "produce": {
+      "color": "#ffffff",
+      "roughness": 0.5,
+      "variation": 0.08
+     }
+    },
+    "notes": "MX-11B woven basket; same."
    }
   },
   "environment": {

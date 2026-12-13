@@ -1,0 +1,45 @@
+{
+ "id": "MX-11A",
+ "title": "Produce crate",
+ "kind": "prop",
+ "notes": "Shallow wooden crate heaped with 25 fruits; origin at the centre of the base on the ground (placed on the counter top at 0.855 m). Container = wood, produce = recoloured per stall type.",
+ "keep_origin": true,
+ "dimensions": {
+  "size": [
+   0.55,
+   0.26,
+   0.38
+  ],
+  "tolerance": 0.05,
+  "bounds_x": [
+   -0.275,
+   0.275
+  ],
+  "bounds_z": [
+   -0.19,
+   0.19
+  ],
+  "materials": [
+   "container",
+   "produce"
+  ]
+ },
+ "collision": {
+  "note": "None: decoration on the counter, which keeps its collision."
+ },
+ "triangles": {
+  "source_max": 10000,
+  "lod0_target": 1500,
+  "lod0_max": 2500,
+  "lod1_target": 600,
+  "lod1_max": 900,
+  "lod2_target": 150,
+  "lod2_max": 400,
+  "simplify_error": {
+   "lod0": 0.02,
+   "_lod1": 0.06,
+   "_lod2": 0.15
+  },
+  "lod_budget": "warn"
+ }
+}

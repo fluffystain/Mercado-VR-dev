@@ -440,7 +440,8 @@ export class AssetManager {
       if (!m.isMesh) return;
       if (!m.geometry.attributes.normal && toCreasedNormals) m.geometry = toCreasedNormals(m.geometry, Math.PI / 6);
       else if (!m.geometry.attributes.normal) m.geometry.computeVertexNormals();
-      const nm = named && named[m.material && m.material.name];
+      const gn = m.material && m.material.name, nm = named && named[gn];
+      if (nm && o.materials[gn].variation) this._pieceTint(m.geometry, o.materials[gn].variation);
       if (nm) m.material = nm; else if (mat) m.material = mat;
       m.castShadow = m.receiveShadow = true;
     });
@@ -466,11 +467,24 @@ export class AssetManager {
   _namedMaterials(spec) {
     const out = {};
     for (const [name, d] of Object.entries(spec)) {
-      const m = new THREE.MeshStandardMaterial({ color: new THREE.Color(d.color || 0xffffff), roughness: d.roughness ?? .8, metalness: d.metalness ?? 0 });
+      const m = new THREE.MeshStandardMaterial({ color: new THREE.Color(d.color || 0xffffff), roughness: d.roughness ?? .8, metalness: d.metalness ?? 0, vertexColors: !!d.variation });
       if (d.polygonOffset) { m.polygonOffset = true; m.polygonOffsetFactor = d.polygonOffset; m.polygonOffsetUnits = d.polygonOffset; }
       m.name = name; out[name] = m;
     }
     return out;
+  }
+
+  /** Per-piece brightness variation as vertex colours: every connected piece (one fruit) gets its own shade, +-v. */
+  _pieceTint(g, v) {
+    if (g.attributes.color) return;
+    const p = g.attributes.position, idx = g.index ? g.index.array : null, n = idx ? idx.length : p.count, key = new Map(), par = [];
+    const id = i => { const k = Math.round(p.getX(i) * 2e3) + ',' + Math.round(p.getY(i) * 2e3) + ',' + Math.round(p.getZ(i) * 2e3); let r = key.get(k); if (r === undefined) { r = par.length; par.push(r); key.set(k, r); } return r; };
+    const find = a => { while (par[a] !== a) { par[a] = par[par[a]]; a = par[a]; } return a; };
+    const vid = new Int32Array(p.count); for (let i = 0; i < p.count; i++) vid[i] = id(i);
+    for (let f = 0; f < n; f += 3) { const a = vid[idx ? idx[f] : f], b = vid[idx ? idx[f + 1] : f + 1], c = vid[idx ? idx[f + 2] : f + 2]; par[find(b)] = find(a); par[find(c)] = find(a); }
+    const col = new Float32Array(p.count * 3);
+    for (let i = 0; i < p.count; i++) { const r = find(vid[i]), h = Math.sin(r * 12.9898 + 4.1) * 43758.5453, u = (h - Math.floor(h)) * 2 - 1, k = 1 + u * v; col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = k; }
+    g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   }
 
   /** Keep only part of a model (e.g. a fountain's carved column and bowls without its basin): triangles whose

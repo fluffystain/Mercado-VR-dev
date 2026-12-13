@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "docs/asset-manifest.csv",
- "count": 158,
+ "count": 160,
  "assets": [
   {
    "id": "SH-01",
@@ -2626,6 +2626,40 @@
    "prompt": "See docs/briefs/BATCH-03-models.md, MX-24.",
    "trisBudget": 6000,
    "spec": "art-src/packs/mercado/models/mx_stall_body.spec.json"
+  },
+  {
+   "id": "MX-11A",
+   "pack": "mercado",
+   "category": "Prop",
+   "file": "packs/mercado/models/mx_produce_crate.glb",
+   "usedBy": "MX",
+   "replaces": "Piled goods and flat basket slabs (mangos, tomatoes, avocados, apples)",
+   "size": "LOD0 1.5k / LOD1 0.6k / LOD2 0.15k tris",
+   "format": "glTF binary, Meshopt; untextured, named groups container and produce",
+   "alpha": "No",
+   "lod": "LOD0/1/2",
+   "source": "ChatGPT programmatic geometry (not Meshy); spec art-src/packs/mercado/models/mx_produce_crate.spec.json",
+   "priority": "P1",
+   "prompt": "See docs/briefs/BATCH-03-models.md, MX-11.",
+   "trisBudget": 1500,
+   "spec": "art-src/packs/mercado/models/mx_produce_crate.spec.json"
+  },
+  {
+   "id": "MX-11B",
+   "pack": "mercado",
+   "category": "Prop",
+   "file": "packs/mercado/models/mx_produce_basket.glb",
+   "usedBy": "MX",
+   "replaces": "Piled goods and flat basket slabs (mangos, tomatoes, avocados, apples)",
+   "size": "LOD0 1.5k / LOD1 0.6k / LOD2 0.15k tris",
+   "format": "glTF binary, Meshopt; untextured, named groups container and produce",
+   "alpha": "No",
+   "lod": "LOD0/1/2",
+   "source": "ChatGPT programmatic geometry (not Meshy); spec art-src/packs/mercado/models/mx_produce_basket.spec.json",
+   "priority": "P1",
+   "prompt": "See docs/briefs/BATCH-03-models.md, MX-11.",
+   "trisBudget": 1500,
+   "spec": "art-src/packs/mercado/models/mx_produce_basket.spec.json"
   }
  ]
 }

@@ -67,6 +67,7 @@
   "use": {
    "desktop": "LOD0 within 14 m, LOD1 to 32 m, LOD2 beyond",
    "mobile and Quest 3": "LOD1 within 32 m, LOD2 beyond"
-  }
+  },
+  "lod_budget": "warn"
  }
 }

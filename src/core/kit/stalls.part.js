@@ -10,12 +10,21 @@ const BR=['#e91e63','#00acc1','#fdd835','#fb8c00','#43a047','#1e88e5','#8e24aa']
 function flowerBuckets(P,sets){for(let i=0;i<5;i++){const x=-1.2+i*.6,cm=pick(sets);put(C(.16,.12,.3,12),M.gloss,P,x,1.02,.7,0,0,0,1,1,1,'#2f6fb0');
  for(let k=0;k<10;k++){const a=k/10*TAU,rd=k?.09:0;put(C(.008,.008,.45,4),M.small,P,x+Math.sin(a)*rd,1.3,.7+Math.cos(a)*rd,0,0,0,1,1,1,'#3c7a2a');put(G.sph,M.gloss,P,x+Math.sin(a)*rd*1.3,1.55+R()*.08,.7+Math.cos(a)*rd*1.3,0,0,0,.06,.06,.06,vary(pick(cm),.05));}}}
 const tray=(P,x)=>put(B(.85,.03,.6),M.steel,P,x,.88,.7);
+/* MX-11: produce crates and baskets. With a model, the procedural piles and basket slabs of that group are suppressed (kept hidden for the
+   original look) and models tile the same area on the counter (0.855 m). The 'produce' group takes the stall's fruit colour; no random numbers are drawn. */
+const __pMats={};function __pMat(hex,rough){const k=hex+rough;return __pMats[k]||(__pMats[k]=new THREE.MeshStandardMaterial({color:hex,roughness:rough,metalness:0,vertexColors:true}));}
+function produce(P,key,x,z,w,d,cols,rough,procedural){const model=__ASSETS.hasModelSlots()&&__ASSETS.model(key);if(!model)return procedural();
+ __VS.suppress++;try{procedural();}finally{__VS.suppress--;}
+ const cw=key==='produceCrate'?.58:.47,cd=key==='produceCrate'?.41:.47,nx=Math.max(1,Math.floor(w/cw)),nz=Math.max(1,Math.floor(d/cd)),ry=Math.atan2(P.elements[8],P.elements[0]);
+ if(!__slotRoot.parent)scene.add(__slotRoot);
+ for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const o=model.clone(true),hex=cols[(i*2+j+(x<0?0:1))%cols.length];o.traverse(m=>{if(m.isMesh&&m.material&&m.material.name==='produce')m.material=__pMat(hex,rough);});
+  const v=new THREE.Vector3(x+(i-(nx-1)/2)*cw,.855,z+(j-(nz-1)/2)*cd).applyMatrix4(P);o.position.copy(v);o.rotation.y=ry+((i*5+j*3)%5-2)*.05;__slotRoot.add(o);}}
 const GOODS={
- mangos:P=>{basket(P,-.75,.7,1.3,.65);basket(P,.75,.7,1.3,.65);pile(P,-.75,.7,1.2,.6,['#f2a516','#e66a1f','#f0b020'],.065,3,[1,.8,1.25]);pile(P,.75,.7,1.2,.6,['#9bb23a','#c2a02a','#b5b53a'],.06,3,[1,.8,1.25]);},
+ mangos:P=>{produce(P,'produceBasket',-.75,.7,1.3,.65,['#f2a516','#e66a1f','#f0b020'],.45,()=>{basket(P,-.75,.7,1.3,.65);pile(P,-.75,.7,1.2,.6,['#f2a516','#e66a1f','#f0b020'],.065,3,[1,.8,1.25]);});produce(P,'produceBasket',.75,.7,1.3,.65,['#9bb23a','#c2a02a','#b5b53a'],.45,()=>{basket(P,.75,.7,1.3,.65);pile(P,.75,.7,1.2,.6,['#9bb23a','#c2a02a','#b5b53a'],.06,3,[1,.8,1.25]);});},
  limones:P=>{for(const x of[-1,0,1]){put(C(.22,.16,.14,14),M.gloss,P,x,.94,.7,0,0,0,1,1,1,'#c62828');pile(P,x,.7,.36,.36,['#4f9a2a','#5aa832','#3f8a22'],.035,4,[1,1,1],G.sph,1.0);}basket(P,0,.45,2.6,.2);pile(P,0,.45,2.5,.18,['#4f9a2a'],.035,1,[1,1,1],G.sph,.96);},
- jitomates:P=>{basket(P,-.7,.7,1.4,.65);basket(P,.8,.7,1.1,.65);pile(P,-.7,.7,1.3,.6,['#d1281b','#c4201a','#e03a22'],.05,3);pile(P,.8,.7,1,.6,['#efe3d0','#e8d6c0','#c9a0b8'],.055,3);},
+ jitomates:P=>{produce(P,'produceCrate',-.7,.7,1.4,.65,['#d1281b','#c4201a','#e03a22'],.3,()=>{basket(P,-.7,.7,1.4,.65);pile(P,-.7,.7,1.3,.6,['#d1281b','#c4201a','#e03a22'],.05,3);});produce(P,'produceCrate',.8,.7,1.1,.65,['#efe3d0','#e8d6c0','#c9a0b8'],.55,()=>{basket(P,.8,.7,1.1,.65);pile(P,.8,.7,1,.6,['#efe3d0','#e8d6c0','#c9a0b8'],.055,3);});},
  chiles:P=>{basket(P,-.75,.7,1.3,.65);basket(P,.75,.7,1.3,.65);for(let k=0;k<120;k++)put(G.caps,M.gloss,P,-.75+rr(-.58,.58),1.0+R()*.08,.7+rr(-.27,.27),Math.PI/2,R()*6,0,.016,.05,.016,vary(pick(['#7e130d','#9a1a10','#5a0f0a'])));for(let k=0;k<100;k++)put(G.caps,M.gloss,P,.75+rr(-.58,.58),1.0+R()*.07,.7+rr(-.27,.27),Math.PI/2,R()*6,0,.013,.04,.013,vary('#2f7a1d'));},
- aguacates:P=>{basket(P,0,.7,2.6,.65);pile(P,0,.7,2.5,.6,['#2c3d1a','#45561f','#22301a'],.055,3,[1,1.3,1]);},
+ aguacates:P=>{produce(P,'produceCrate',0,.7,2.6,.65,['#2c3d1a','#45561f','#22301a'],.8,()=>{basket(P,0,.7,2.6,.65);pile(P,0,.7,2.5,.6,['#2c3d1a','#45561f','#22301a'],.055,3,[1,1.3,1]);});},
  flores:P=>{for(let i=0;i<5;i++){const x=-1.2+i*.6,cm=pick([['#f28c0f','#f5b318'],['#c21d3b','#f2f0e6'],['#7a3ab0','#f2f0e6'],['#f28c0f']]);put(C(.16,.12,.3,12),M.gloss,P,x,1.02,.7,0,0,0,1,1,1,'#2f6fb0');
   for(let k=0;k<10;k++){const a=k/10*TAU,rd=k?.09:0;put(C(.008,.008,.45,4),M.small,P,x+Math.sin(a)*rd,1.3,.7+Math.cos(a)*rd,0,0,0,1,1,1,'#3c7a2a');put(G.sph,M.gloss,P,x+Math.sin(a)*rd*1.3,1.55+R()*.08,.7+Math.cos(a)*rd*1.3,0,0,0,.065,.05,.065,vary(pick(cm),.05));}}
   for(const x of[-2.05,2.05])for(let k=0;k<2;k++){put(C(.2,.16,.4,12),M.gloss,P,x,.2,1.1-k*.7,0,0,0,1,1,1,'#2f6fb0');for(let j=0;j<8;j++)put(G.sph,M.gloss,P,x+rr(-.15,.15),.5+rr(0,.15),1.1-k*.7+rr(-.15,.15),0,0,0,.07,.055,.07,vary('#f28c0f'));}},
@@ -35,7 +44,7 @@ const GOODS={
  tacos:P=>{put(C(.42,.42,.05,20),M.iron,P,-.6,.9,.6);put(C(.03,.03,1,6),M.steel,P,.7,1.35,.6);put(C(.13,.19,.55,12),M.matte,P,.7,1.25,.6,0,0,0,1,1,1,'#b8401a');put(G.sph2,M.gloss,P,.7,1.62,.6,0,0,0,.1,.12,.1,'#e3c13a');for(let i=0;i<4;i++)put(C(.06,.06,.08,10),M.gloss,P,-1.3+i*.15,.92,.95,0,0,0,1,1,1,pick(['#2e7d32','#c62828','#efe3d0','#4f9a2a']));
   for(const x of[-1.4,-.5,.5,1.4])put(C(.15,.13,.45,10),M.gloss,P,x,.225,2.75,0,0,0,1,1,1,'#c62828');},
  elotes:P=>{put(C(.32,.32,.5,16),M.steel,P,-.7,1.12,.6);for(let i=0;i<10;i++)put(C(.035,.035,.22,8),M.gloss,P,.3+(i%5)*.15,.92,.5+Math.floor(i/5)*.25,Math.PI/2,0,0,1,1,1,'#e9c63b');for(let i=0;i<5;i++)put(B(.05,.02,.22),M.matte,P,1.1+i*.06,.89,.85,0,R(),0,1,1,1,'#b9c27a');},
- apples:P=>{for(const x of[-.8,.8]){put(B(1.2,.25,.6),M.crate,P,x,.99,.7);pile(P,x,.7,1.1,.55,x<0?['#c62828','#b71c1c','#d84315']:['#8bc34a','#9ccc65','#7cb342'],.045,2,[1,.9,1],G.sph,1.1);}},
+ apples:P=>{for(const x of[-.8,.8]){const cs=x<0?['#c62828','#b71c1c','#d84315']:['#8bc34a','#9ccc65','#7cb342'];produce(P,'produceCrate',x,.7,1.2,.6,cs,.35,()=>{put(B(1.2,.25,.6),M.crate,P,x,.99,.7);pile(P,x,.7,1.1,.55,cs,.045,2,[1,.9,1],G.sph,1.1);});}},
  oranges:P=>{for(let i=0;i<6;i++){const x=-1.25+i*.5;put(C(.16,.11,.07,12),M.gloss,P,x,.9,.7,0,0,0,1,1,1,'#1e5fb4');pile(P,x,.7,.3,.3,['#f57c00','#fb8c00'],.045,3,[1,1,1],G.sph,.92);}},
  tulips:P=>flowerBuckets(P,[['#e53935','#c62828'],['#fdd835','#fbc02d'],['#f06292','#ec407a'],['#ffffff','#f5f5f5'],['#8e24aa']]),
  cheese:P=>{for(let i=0;i<4;i++){put(B(.5,.03,.4),M.wood,P,-1.1+i*.7,.86,.75,0,0,0,1,1,1,'#b08a5a');put(C(.16,.16,.12,18),M.matte,P,-1.1+i*.7,.94,.75,0,0,0,1,1,1,vary('#f2c14e',.04));}for(let i=0;i<8;i++)put(G.cone,M.matte,P,-1.2+i*.33,.92,.45,Math.PI/2,R(),0,.06,.12,.04,'#f6d27a');},
