@@ -1,0 +1,94 @@
+{
+ "MX-01": {
+  "slug": "pavement_05",
+  "type": "textures",
+  "res": "2k",
+  "source_url": "https://polyhaven.com/a/pavement_05",
+  "api": "https://api.polyhaven.com/files/pavement_05",
+  "licence": "CC0 1.0 (public domain)",
+  "approved_at": "2026-12-13T11:13:52Z",
+  "approved_by": "fluffystain",
+  "status": "alternate",
+  "files": {
+   "albedo": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/pavement_05/pavement_05_diff_2k.jpg",
+    "md5": "b64cf2175999d397d06f9ad763b6b6aa",
+    "sha256": "c3d0961df1c97afcc555cb478187ba0ebea106c786c061ae40d8c95faebf297a",
+    "size": 4326824,
+    "res": "2k",
+    "format": "jpg"
+   },
+   "normal": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/pavement_05/pavement_05_nor_gl_2k.png",
+    "md5": "327aecc220d174ba4eee48fcbd7684c4",
+    "sha256": "6691b0b35aa88f7a1f158bf81b981bdd91ad08f31b0f6cc26f29ce7bff360d97",
+    "size": 21484690,
+    "res": "2k",
+    "format": "png"
+   },
+   "arm": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/pavement_05/pavement_05_arm_2k.jpg",
+    "md5": "2338fca199c442dd37988551ac95c36c",
+    "sha256": "6113b340460e85929c8a6b76055837c8bc5ee034e9b0e5cbeb44286b1ce1aab8",
+    "size": 3872907,
+    "res": "2k",
+    "format": "jpg"
+   },
+   "rough": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/pavement_05/pavement_05_rough_2k.jpg",
+    "md5": "164db36d286a042dde704cb06f527453",
+    "sha256": "f045c91319b553232304230f8780709d2b05cf4fc4d03becade149722293870c",
+    "size": 1601352,
+    "res": "2k",
+    "format": "jpg"
+   },
+   "ao": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/pavement_05/pavement_05_ao_2k.jpg",
+    "md5": "b11538bcf0edc0310ac16d436a368c7a",
+    "sha256": "84405924cb853e5919c83a1ca13a430df66f8802b2ad31aefaba2da1e40d6a23",
+    "size": 3993379,
+    "res": "2k",
+    "format": "jpg"
+   },
+   "displacement": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/png/2k/pavement_05/pavement_05_disp_2k.png",
+    "md5": "381830db7b9a6ddcbf2b387a6a3d1880",
+    "sha256": "9b5deefdb4823f6fc63efc864a2d91366b4c3b0ad77272ae59be606303e0311c",
+    "size": 9307498,
+    "res": "2k",
+    "format": "png"
+   }
+  },
+  "include": {}
+ },
+ "MX-14": {
+  "slug": "kloofendal_43d_clear_puresky",
+  "type": "hdris",
+  "res": "2k",
+  "source_url": "https://polyhaven.com/a/kloofendal_43d_clear_puresky",
+  "api": "https://api.polyhaven.com/files/kloofendal_43d_clear_puresky",
+  "licence": "CC0 1.0 (public domain)",
+  "approved_at": "2026-12-13T11:13:52Z",
+  "approved_by": "fluffystain",
+  "status": "provisional",
+  "files": {
+   "hdr": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/kloofendal_43d_clear_puresky_2k.hdr",
+    "md5": "62f7cb7b1dac5a90a5bbde728606773b",
+    "sha256": "462a3cc63bfcd9fe0299137a0f33f4ade84e237f4cb6115fe46f5ab400693fe6",
+    "size": 4624289,
+    "res": "2k",
+    "format": "hdr"
+   },
+   "hdr_1k": {
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_43d_clear_puresky_1k.hdr",
+    "md5": "ebc2045f4fa29ba75cd3834089ad8d14",
+    "sha256": "de7ba9d0b070470dbb70d0144294c8708068df353537b26ab59c394707e84377",
+    "size": 1184531,
+    "res": "1k",
+    "format": "hdr"
+   }
+  },
+  "include": {}
+ }
+}

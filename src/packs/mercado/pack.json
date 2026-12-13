@@ -142,7 +142,11 @@
    },
    "cobble": {
     "id": "MX-01",
-    "notes": "Plaza floor. UVs: 1 tile = 2.5 m. Pre-coloured; the floor has no game tint."
+    "notes": "Plaza floor. UVs: 1 tile = 2.5 m. Pre-coloured; the floor has no game tint.",
+    "alternate": {
+     "source": "polyhaven",
+     "slug": "pavement_05"
+    }
    },
    "stone": {
     "id": "MX-03",
@@ -159,6 +163,13 @@
     "notes": "Stall canopies and back sheets. Neutral tintable: each stall keeps its tarp colour. Repeat gives a 1 m weave tile on the 3.9 x 3.2 m canopy."
    }
   },
-  "models": {}
+  "models": {},
+  "environment": {
+   "id": "MX-14",
+   "maxCloud": 0.6,
+   "source": "polyhaven",
+   "slug": "kloofendal_43d_clear_puresky",
+   "status": "provisional"
+  }
  }
 }

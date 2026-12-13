@@ -1,0 +1,445 @@
+{
+ "MX-01": {
+  "type": "textures",
+  "query": "cobblestone basalt plaza paving",
+  "shortlisted_at": "2026-12-13T11:13:27Z",
+  "candidates": [
+   {
+    "slug": "pavement_05",
+    "name": "Pavement 05",
+    "score": 0.599,
+    "search_score": 0.671,
+    "tag_overlap": 0.25,
+    "categories": [
+     "outdoor",
+     "man made",
+     "floor",
+     "brick",
+     "cobblestone"
+    ],
+    "tags": [
+     "stones",
+     "path",
+     "floor",
+     "pavement",
+     "sidewalk",
+     "pathway",
+     "cobblestone",
+     "stone",
+     "paving",
+     "brick",
+     "bricks",
+     "walkway"
+    ],
+    "dimensions_mm": [
+     3449.9998092651367,
+     3449.9998092651367
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Jan Burghardt"
+    ],
+    "url": "https://polyhaven.com/a/pavement_05",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/pavement_05.png"
+   },
+   {
+    "slug": "floor_pattern_02",
+    "name": "Floor Pattern 02",
+    "score": 0.597,
+    "search_score": 0.669,
+    "tag_overlap": 0.25,
+    "categories": [
+     "floor",
+     "road",
+     "outdoor",
+     "man made",
+     "cobblestone"
+    ],
+    "tags": [
+     "pavement",
+     "cobblestone",
+     "patterned stone",
+     "pavement patterned",
+     "pavers",
+     "decorative paving",
+     "historical style",
+     "sidewalk"
+    ],
+    "dimensions_mm": [
+     1200.0000476837158,
+     1200.0000476837158
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/floor_pattern_02",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/floor_pattern_02.png"
+   },
+   {
+    "slug": "cobblestone_04",
+    "name": "Cobblestone 04",
+    "score": 0.587,
+    "search_score": 0.652,
+    "tag_overlap": 0.25,
+    "categories": [
+     "floor",
+     "man made",
+     "cobblestone",
+     "plaster-concrete",
+     "concrete"
+    ],
+    "tags": [
+     "rough",
+     "concrete",
+     "uneven",
+     "weathered",
+     "exterior",
+     "cobblestone",
+     "paving",
+     "stonework",
+     "square",
+     "grid",
+     "weatherbeaten",
+     "coarse"
+    ],
+    "dimensions_mm": [
+     2019.9999809265137,
+     2019.9999809265137
+    ],
+    "max_resolution": [
+     16384,
+     16384
+    ],
+    "authors": [
+     "Charlotte Baglioni"
+    ],
+    "url": "https://polyhaven.com/a/cobblestone_04",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/cobblestone_04.png"
+   },
+   {
+    "slug": "stone_floor",
+    "name": "Stone Floor",
+    "score": 0.582,
+    "search_score": 0.645,
+    "tag_overlap": 0.25,
+    "categories": [
+     "outdoor",
+     "man made",
+     "floor",
+     "rock",
+     "cobblestone"
+    ],
+    "tags": [
+     "rough",
+     "old",
+     "uneven",
+     "worn",
+     "brown",
+     "dirty",
+     "dry",
+     "rock",
+     "floor",
+     "pathway",
+     "paving",
+     "stone"
+    ],
+    "dimensions_mm": [
+     1849.9999046325684,
+     1849.9999046325684
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Dimitrios Savva"
+    ],
+    "url": "https://polyhaven.com/a/stone_floor",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/stone_floor.png"
+   },
+   {
+    "slug": "floor_pattern_01",
+    "name": "Floor Pattern 01",
+    "score": 0.576,
+    "search_score": 0.685,
+    "tag_overlap": 0.12,
+    "categories": [
+     "floor",
+     "road",
+     "outdoor",
+     "man made",
+     "dirty",
+     "cobblestone"
+    ],
+    "tags": [
+     "cobblestone",
+     "moss",
+     "castle",
+     "fort",
+     "pavement"
+    ],
+    "dimensions_mm": [
+     1200.0000476837158,
+     1200.0000476837158
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/floor_pattern_01",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/floor_pattern_01.png"
+   },
+   {
+    "slug": "cobblestone_floor_03",
+    "name": "Cobblestone Floor 03",
+    "score": 0.568,
+    "search_score": 0.672,
+    "tag_overlap": 0.12,
+    "categories": [
+     "floor",
+     "outdoor",
+     "dirty",
+     "man made",
+     "cobblestone"
+    ],
+    "tags": [
+     "cobblestone",
+     "plastered",
+     "mud",
+     "moss",
+     "pavement"
+    ],
+    "dimensions_mm": [
+     2400.0000953674316,
+     2400.0000953674316
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/cobblestone_floor_03",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/cobblestone_floor_03.png"
+   }
+  ],
+  "fit": "possible"
+ },
+ "MX-14": {
+  "type": "hdris",
+  "query": "clear sky sunny midday",
+  "shortlisted_at": "2026-12-13T11:13:31Z",
+  "candidates": [
+   {
+    "slug": "kloofendal_43d_clear_puresky",
+    "name": "Kloofendal 43d Clear (Pure Sky)",
+    "score": 0.716,
+    "search_score": 0.716,
+    "tag_overlap": 0.6,
+    "categories": [
+     "outdoor",
+     "natural light",
+     "nature",
+     "partly cloudy",
+     "clear",
+     "skies",
+     "high contrast",
+     "midday",
+     "pure skies"
+    ],
+    "tags": [
+     "pure skies"
+    ],
+    "dimensions_mm": null,
+    "max_resolution": [
+     24576,
+     12288
+    ],
+    "authors": [
+     "Greg Zaal"
+    ],
+    "url": "https://polyhaven.com/a/kloofendal_43d_clear_puresky",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/kloofendal_43d_clear_puresky.png"
+   },
+   {
+    "slug": "pizzo_pernice_puresky",
+    "name": "Pizzo Pernice (Pure Sky)",
+    "score": 0.713,
+    "search_score": 0.712,
+    "tag_overlap": 0.6,
+    "categories": [
+     "natural light",
+     "outdoor",
+     "nature",
+     "high contrast",
+     "skies",
+     "clear",
+     "midday",
+     "pure skies"
+    ],
+    "tags": [
+     "pure skies"
+    ],
+    "dimensions_mm": null,
+    "max_resolution": [
+     20634,
+     10317
+    ],
+    "authors": [
+     "Andreas Mischok",
+     "Jarod Guest"
+    ],
+    "url": "https://polyhaven.com/a/pizzo_pernice_puresky",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/pizzo_pernice_puresky.png"
+   },
+   {
+    "slug": "qwantani_noon_puresky",
+    "name": "Qwantani Noon (Pure Sky)",
+    "score": 0.689,
+    "search_score": 0.676,
+    "tag_overlap": 0.6,
+    "categories": [
+     "outdoor",
+     "natural light",
+     "nature",
+     "skies",
+     "high contrast",
+     "midday",
+     "clear",
+     "pure skies"
+    ],
+    "tags": [
+     "pure skies"
+    ],
+    "dimensions_mm": null,
+    "max_resolution": [
+     24576,
+     12288
+    ],
+    "authors": [
+     "Greg Zaal",
+     "Jarod Guest"
+    ],
+    "url": "https://polyhaven.com/a/qwantani_noon_puresky",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/qwantani_noon_puresky.png"
+   },
+   {
+    "slug": "sunflowers_puresky",
+    "name": "Sunflowers (Pure Sky)",
+    "score": 0.677,
+    "search_score": 0.734,
+    "tag_overlap": 0.4,
+    "categories": [
+     "outdoor",
+     "skies",
+     "nature",
+     "midday",
+     "partly cloudy",
+     "high contrast",
+     "natural light",
+     "pure skies"
+    ],
+    "tags": [
+     "pure skies"
+    ],
+    "dimensions_mm": null,
+    "max_resolution": [
+     16384,
+     8192
+    ],
+    "authors": [
+     "Jarod Guest",
+     "Sergej Majboroda"
+    ],
+    "url": "https://polyhaven.com/a/sunflowers_puresky",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/sunflowers_puresky.png"
+   },
+   {
+    "slug": "qwantani_mid_morning_puresky",
+    "name": "Qwantani Mid Morning (Pure Sky)",
+    "score": 0.668,
+    "search_score": 0.719,
+    "tag_overlap": 0.4,
+    "categories": [
+     "outdoor",
+     "natural light",
+     "nature",
+     "skies",
+     "high contrast",
+     "morning-afternoon",
+     "clear",
+     "pure skies"
+    ],
+    "tags": [
+     "pure skies"
+    ],
+    "dimensions_mm": null,
+    "max_resolution": [
+     24576,
+     12288
+    ],
+    "authors": [
+     "Greg Zaal",
+     "Jarod Guest"
+    ],
+    "url": "https://polyhaven.com/a/qwantani_mid_morning_puresky",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/qwantani_mid_morning_puresky.png"
+   },
+   {
+    "slug": "kloppenheim_03_puresky",
+    "name": "Kloppenheim 03 (Pure Sky)",
+    "score": 0.663,
+    "search_score": 0.713,
+    "tag_overlap": 0.4,
+    "categories": [
+     "outdoor",
+     "skies",
+     "nature",
+     "midday",
+     "partly cloudy",
+     "medium contrast",
+     "natural light",
+     "pure skies"
+    ],
+    "tags": [
+     "pure skies"
+    ],
+    "dimensions_mm": null,
+    "max_resolution": [
+     24576,
+     12288
+    ],
+    "authors": [
+     "Greg Zaal",
+     "Jarod Guest"
+    ],
+    "url": "https://polyhaven.com/a/kloppenheim_03_puresky",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/kloppenheim_03_puresky.png"
+   }
+  ],
+  "fit": "strong"
+ }
+}

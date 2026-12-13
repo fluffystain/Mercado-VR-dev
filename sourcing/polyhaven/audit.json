@@ -1,0 +1,1492 @@
+[
+ {
+  "id": "SH-01",
+  "pack": "shared",
+  "category": "Shared system",
+  "replaces": "None",
+  "ph_type": null,
+  "query": null,
+  "reason": "engine system",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-02",
+  "pack": "shared",
+  "category": "Shared system",
+  "replaces": "Per-object procedural materials",
+  "ph_type": null,
+  "query": null,
+  "reason": "engine system",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-03",
+  "pack": "shared",
+  "category": "Material (tileable PBR)",
+  "replaces": "Stall tarps and awnings",
+  "ph_type": "textures",
+  "query": "fabric canvas woven",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-04",
+  "pack": "shared",
+  "category": "Material (tileable PBR)",
+  "replaces": "Tin roofs, shutters",
+  "ph_type": "textures",
+  "query": "corrugated metal",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-05",
+  "pack": "shared",
+  "category": "Material (tileable PBR)",
+  "replaces": "Pavements (procedural 'slab' set)",
+  "ph_type": "textures",
+  "query": "paving slabs stone",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-06",
+  "pack": "shared",
+  "category": "Material (tileable PBR)",
+  "replaces": "Roads (procedural 'asphalt' set)",
+  "ph_type": "textures",
+  "query": "asphalt road",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-07",
+  "pack": "shared",
+  "category": "Material (tileable PBR)",
+  "replaces": "Roofs",
+  "ph_type": "textures",
+  "query": "slate roof tiles",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-08",
+  "pack": "shared",
+  "category": "Material (tileable PBR)",
+  "replaces": "Woodland ground (procedural 'forest' set)",
+  "ph_type": "textures",
+  "query": "forest floor leaves",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-09",
+  "pack": "shared",
+  "category": "Material (tileable PBR)",
+  "replaces": "Footpaths, rural track (procedural 'gravel' set)",
+  "ph_type": "textures",
+  "query": "dirt path packed earth",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-10",
+  "pack": "shared",
+  "category": "Material (tileable PBR)",
+  "replaces": "Tree trunks",
+  "ph_type": "textures",
+  "query": "bark oak",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-11",
+  "pack": "shared",
+  "category": "Material (tileable PBR)",
+  "replaces": "Stall counters, benches, boardwalk",
+  "ph_type": "textures",
+  "query": "wood planks timber",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-12",
+  "pack": "shared",
+  "category": "Trim sheet / facade atlas",
+  "replaces": "Shopfront panels (canvas-drawn signs)",
+  "ph_type": null,
+  "query": null,
+  "reason": "bespoke atlas",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-13",
+  "pack": "shared",
+  "category": "Trim sheet / facade atlas",
+  "replaces": "Upper-floor windows",
+  "ph_type": null,
+  "query": null,
+  "reason": "bespoke atlas",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-14",
+  "pack": "shared",
+  "category": "Decal",
+  "replaces": "Dark grime at wall bases",
+  "ph_type": null,
+  "query": null,
+  "reason": "decal with transparency: Poly Haven textures are opaque tiling materials",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-15",
+  "pack": "shared",
+  "category": "Decal",
+  "replaces": "Plaster cracks and patches",
+  "ph_type": null,
+  "query": null,
+  "reason": "decal with transparency: Poly Haven textures are opaque tiling materials",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-16",
+  "pack": "shared",
+  "category": "Decal",
+  "replaces": "Rust streaks under fixings",
+  "ph_type": null,
+  "query": null,
+  "reason": "decal with transparency: Poly Haven textures are opaque tiling materials",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-17",
+  "pack": "shared",
+  "category": "Decal",
+  "replaces": "Gum, oil and drink stains",
+  "ph_type": null,
+  "query": null,
+  "reason": "decal with transparency: Poly Haven textures are opaque tiling materials",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-18",
+  "pack": "shared",
+  "category": "Decal",
+  "replaces": "Drain covers and utility lids",
+  "ph_type": null,
+  "query": null,
+  "reason": "decal with transparency: Poly Haven textures are opaque tiling materials",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-19",
+  "pack": "shared",
+  "category": "Decal",
+  "replaces": "Road markings",
+  "ph_type": null,
+  "query": null,
+  "reason": "decal with transparency: Poly Haven textures are opaque tiling materials",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-20",
+  "pack": "shared",
+  "category": "Decal",
+  "replaces": "Notices and posters",
+  "ph_type": null,
+  "query": null,
+  "reason": "decal with transparency: Poly Haven textures are opaque tiling materials",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-21",
+  "pack": "shared",
+  "category": "Decal",
+  "replaces": "Leaves on paths",
+  "ph_type": null,
+  "query": null,
+  "reason": "decal with transparency: Poly Haven textures are opaque tiling materials",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-22",
+  "pack": "shared",
+  "category": "Decal",
+  "replaces": "Puddle shape (v6 radial gradient)",
+  "ph_type": null,
+  "query": null,
+  "reason": "decal with transparency: Poly Haven textures are opaque tiling materials",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-23",
+  "pack": "shared",
+  "category": "Signage",
+  "replaces": "Shop fascia lettering",
+  "ph_type": null,
+  "query": null,
+  "reason": "bespoke lettering",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-24",
+  "pack": "shared",
+  "category": "Signage",
+  "replaces": "CCTV warning signs",
+  "ph_type": null,
+  "query": null,
+  "reason": "bespoke lettering",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-25",
+  "pack": "shared",
+  "category": "Signage",
+  "replaces": "Street name plates",
+  "ph_type": null,
+  "query": null,
+  "reason": "bespoke lettering",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-26",
+  "pack": "shared",
+  "category": "Goods atlas",
+  "replaces": "Goods on UK stalls and kiosks",
+  "ph_type": null,
+  "query": null,
+  "reason": "bespoke atlas",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-27",
+  "pack": "shared",
+  "category": "Vegetation",
+  "replaces": "Lollipop tree canopies",
+  "ph_type": null,
+  "query": null,
+  "reason": "alpha cards / shader grass",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-28",
+  "pack": "shared",
+  "category": "Vegetation",
+  "replaces": "Cone trees",
+  "ph_type": null,
+  "query": null,
+  "reason": "alpha cards / shader grass",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-29",
+  "pack": "shared",
+  "category": "Vegetation",
+  "replaces": "Box hedges",
+  "ph_type": null,
+  "query": null,
+  "reason": "alpha cards / shader grass",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-30",
+  "pack": "shared",
+  "category": "Vegetation",
+  "replaces": "Shader grass (v6), adds ferns and flowers",
+  "ph_type": null,
+  "query": null,
+  "reason": "alpha cards / shader grass",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-31",
+  "pack": "shared",
+  "category": "Sky and lighting",
+  "replaces": "Procedural sky (fair)",
+  "ph_type": "hdris",
+  "query": "partly cloudy sky",
+  "reason": "HDR lighting: only a real HDRI can provide this; Poly Haven is the manifest's named source",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-32",
+  "pack": "shared",
+  "category": "Sky and lighting",
+  "replaces": "Procedural sky (overcast, drizzle, rain)",
+  "ph_type": "hdris",
+  "query": "overcast sky",
+  "reason": "HDR lighting: only a real HDRI can provide this; Poly Haven is the manifest's named source",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-33",
+  "pack": "shared",
+  "category": "Sky and lighting",
+  "replaces": "Procedural sky (mist)",
+  "ph_type": "hdris",
+  "query": "misty morning fog",
+  "reason": "HDR lighting: only a real HDRI can provide this; Poly Haven is the manifest's named source",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-34",
+  "pack": "shared",
+  "category": "Sky and lighting",
+  "replaces": "Sky shader cloud noise",
+  "ph_type": null,
+  "query": null,
+  "reason": "stylised sky layer or backdrop: not an HDRI asset (could be cut from an approved HDRI later)",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-35",
+  "pack": "shared",
+  "category": "Sky and lighting",
+  "replaces": "Edge-of-map blank walls",
+  "ph_type": null,
+  "query": null,
+  "reason": "stylised sky layer or backdrop: not an HDRI asset (could be cut from an approved HDRI later)",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-36",
+  "pack": "shared",
+  "category": "Character",
+  "replaces": "Procedural tube-ring body (male)",
+  "ph_type": null,
+  "query": null,
+  "reason": "characters are bespoke (rigged, regional clothing)",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-37",
+  "pack": "shared",
+  "category": "Character",
+  "replaces": "Procedural tube-ring body (female)",
+  "ph_type": null,
+  "query": null,
+  "reason": "characters are bespoke (rigged, regional clothing)",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-38",
+  "pack": "shared",
+  "category": "Character",
+  "replaces": "Face tiles (256x128 canvas)",
+  "ph_type": null,
+  "query": null,
+  "reason": "characters are bespoke (rigged, regional clothing)",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-39",
+  "pack": "shared",
+  "category": "Character",
+  "replaces": "Clothing tiles: denim, plaid, knit, hi-vis",
+  "ph_type": null,
+  "query": null,
+  "reason": "characters are bespoke (rigged, regional clothing)",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-40",
+  "pack": "shared",
+  "category": "Character",
+  "replaces": "Outfit: British shopper",
+  "ph_type": null,
+  "query": null,
+  "reason": "characters are bespoke (rigged, regional clothing)",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-41",
+  "pack": "shared",
+  "category": "Character",
+  "replaces": "Outfit: walker / dog walker",
+  "ph_type": null,
+  "query": null,
+  "reason": "characters are bespoke (rigged, regional clothing)",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-42",
+  "pack": "shared",
+  "category": "Character",
+  "replaces": "Outfit: police (generic, no force insignia)",
+  "ph_type": null,
+  "query": null,
+  "reason": "characters are bespoke (rigged, regional clothing)",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-43",
+  "pack": "shared",
+  "category": "Character",
+  "replaces": "Outfit: amateur private investigator (stands out)",
+  "ph_type": null,
+  "query": null,
+  "reason": "characters are bespoke (rigged, regional clothing)",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-44",
+  "pack": "shared",
+  "category": "Character",
+  "replaces": "Outfit: jogger",
+  "ph_type": null,
+  "query": null,
+  "reason": "characters are bespoke (rigged, regional clothing)",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-45",
+  "pack": "shared",
+  "category": "Character",
+  "replaces": "Bald heads under hat props",
+  "ph_type": null,
+  "query": null,
+  "reason": "characters are bespoke (rigged, regional clothing)",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-46",
+  "pack": "shared",
+  "category": "Character",
+  "replaces": "Sine-wave procedural poses",
+  "ph_type": null,
+  "query": null,
+  "reason": "characters are bespoke (rigged, regional clothing)",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-47",
+  "pack": "shared",
+  "category": "Animal / vehicle",
+  "replaces": "Procedural dog",
+  "ph_type": null,
+  "query": null,
+  "reason": "procedural animation",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-48",
+  "pack": "shared",
+  "category": "Animal / vehicle",
+  "replaces": "Procedural sniffer dog",
+  "ph_type": null,
+  "query": null,
+  "reason": "procedural animation",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-49",
+  "pack": "shared",
+  "category": "Animal / vehicle",
+  "replaces": "Procedural pigeons",
+  "ph_type": null,
+  "query": null,
+  "reason": "procedural animation",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-50",
+  "pack": "shared",
+  "category": "Animal / vehicle",
+  "replaces": "Procedural ducks",
+  "ph_type": null,
+  "query": null,
+  "reason": "procedural animation",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-51",
+  "pack": "shared",
+  "category": "Animal / vehicle",
+  "replaces": "Procedural drone (pro team)",
+  "ph_type": null,
+  "query": null,
+  "reason": "procedural animation",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-52",
+  "pack": "shared",
+  "category": "Prop",
+  "replaces": "Box-built stalls (styles market, shop, kiosk)",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-53",
+  "pack": "shared",
+  "category": "Prop",
+  "replaces": "Town square gazebos",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-54",
+  "pack": "shared",
+  "category": "Prop",
+  "replaces": "Box-built CCTV cameras",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-55",
+  "pack": "shared",
+  "category": "Prop",
+  "replaces": "Lamp posts (London style and others)",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-56",
+  "pack": "shared",
+  "category": "Prop",
+  "replaces": "Box benches",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-57",
+  "pack": "shared",
+  "category": "Prop",
+  "replaces": "Postbox, phone box, bins, bollards",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-58",
+  "pack": "shared",
+  "category": "Prop",
+  "replaces": "Box-built cars",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-59",
+  "pack": "shared",
+  "category": "Prop",
+  "replaces": "Line bicycles",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-60",
+  "pack": "shared",
+  "category": "Prop",
+  "replaces": "Box ice cream van",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-61",
+  "pack": "shared",
+  "category": "Prop",
+  "replaces": "Cone umbrellas (v6)",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-62",
+  "pack": "shared",
+  "category": "Particles and effects",
+  "replaces": "None (new: splashes)",
+  "ph_type": null,
+  "query": null,
+  "reason": "shader effect",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-63",
+  "pack": "shared",
+  "category": "Particles and effects",
+  "replaces": "None (new: puddle ripples)",
+  "ph_type": null,
+  "query": null,
+  "reason": "shader effect",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-64",
+  "pack": "shared",
+  "category": "Particles and effects",
+  "replaces": "Steam particles",
+  "ph_type": null,
+  "query": null,
+  "reason": "shader effect",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-65",
+  "pack": "shared",
+  "category": "Particles and effects",
+  "replaces": "Dust particles",
+  "ph_type": null,
+  "query": null,
+  "reason": "shader effect",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-66",
+  "pack": "shared",
+  "category": "Particles and effects",
+  "replaces": "None (new: falling leaves)",
+  "ph_type": null,
+  "query": null,
+  "reason": "shader effect",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-67",
+  "pack": "shared",
+  "category": "Particles and effects",
+  "replaces": "Flat lake disc",
+  "ph_type": null,
+  "query": null,
+  "reason": "shader effect",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-68",
+  "pack": "shared",
+  "category": "Particles and effects",
+  "replaces": "None (new: distant birds)",
+  "ph_type": null,
+  "query": null,
+  "reason": "shader effect",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-69",
+  "pack": "shared",
+  "category": "Interface",
+  "replaces": "Text title",
+  "ph_type": null,
+  "query": null,
+  "reason": "interface art",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-70",
+  "pack": "shared",
+  "category": "Interface",
+  "replaces": "Text buttons for locations",
+  "ph_type": null,
+  "query": null,
+  "reason": "interface art",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-71",
+  "pack": "shared",
+  "category": "Interface",
+  "replaces": "Emoji and text labels",
+  "ph_type": null,
+  "query": null,
+  "reason": "interface art",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-72",
+  "pack": "shared",
+  "category": "Interface",
+  "replaces": "Text-only VR prompts",
+  "ph_type": null,
+  "query": null,
+  "reason": "interface art",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-73",
+  "pack": "shared",
+  "category": "Interface",
+  "replaces": "Plain loading screen",
+  "ph_type": null,
+  "query": null,
+  "reason": "interface art",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-74",
+  "pack": "shared",
+  "category": "Interface",
+  "replaces": "Google Fonts at runtime",
+  "ph_type": null,
+  "query": null,
+  "reason": "interface art",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-01",
+  "pack": "mercado",
+  "category": "Material (tileable PBR)",
+  "replaces": "Plaza cobbles (procedural 'cobble' set)",
+  "ph_type": "textures",
+  "query": "cobblestone basalt plaza paving",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-02",
+  "pack": "mercado",
+  "category": "Material (tileable PBR)",
+  "replaces": "Stucco walls (procedural 'stucco' set)",
+  "ph_type": "textures",
+  "query": "lime-washed plaster wall from Oaxaca faded pastel pink with patches",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": true
+ },
+ {
+  "id": "MX-03",
+  "pack": "mercado",
+  "category": "Material (tileable PBR)",
+  "replaces": "Church and arcade stone",
+  "ph_type": "textures",
+  "query": "green stone blocks wall ashlar",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-04",
+  "pack": "mercado",
+  "category": "Material (tileable PBR)",
+  "replaces": "Roof and floor tiles",
+  "ph_type": "textures",
+  "query": "terracotta floor tiles",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-05",
+  "pack": "mercado",
+  "category": "Building kit",
+  "replaces": "Box buildings with stucco",
+  "ph_type": null,
+  "query": null,
+  "reason": "bespoke modular kit",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-06",
+  "pack": "mercado",
+  "category": "Trim sheet / facade atlas",
+  "replaces": "Shopfront and window details on stucco blocks",
+  "ph_type": null,
+  "query": null,
+  "reason": "bespoke atlas",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-07",
+  "pack": "mercado",
+  "category": "Landmark",
+  "replaces": "Box church front",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-08",
+  "pack": "mercado",
+  "category": "Landmark",
+  "replaces": "Cylinder fountain",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-09",
+  "pack": "mercado",
+  "category": "Decal",
+  "replaces": "Posters on walls",
+  "ph_type": null,
+  "query": null,
+  "reason": "decal with transparency: Poly Haven textures are opaque tiling materials",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-10",
+  "pack": "mercado",
+  "category": "Signage",
+  "replaces": "Stall signs (canvas text)",
+  "ph_type": null,
+  "query": null,
+  "reason": "bespoke lettering",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-11",
+  "pack": "mercado",
+  "category": "Goods atlas",
+  "replaces": "Piled goods on market stalls",
+  "ph_type": null,
+  "query": null,
+  "reason": "bespoke atlas",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-12",
+  "pack": "mercado",
+  "category": "Vegetation",
+  "replaces": "Plaza trees and pot plants",
+  "ph_type": null,
+  "query": null,
+  "reason": "alpha cards / shader grass",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-13",
+  "pack": "mercado",
+  "category": "Vegetation model",
+  "replaces": "Sphere-cluster trees",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-14",
+  "pack": "mercado",
+  "category": "Sky and lighting",
+  "replaces": "Procedural sky (clear)",
+  "ph_type": "hdris",
+  "query": "clear sky sunny midday",
+  "reason": "HDR lighting: only a real HDRI can provide this; Poly Haven is the manifest's named source",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-15",
+  "pack": "mercado",
+  "category": "Sky and lighting",
+  "replaces": "Procedural distant mountains",
+  "ph_type": null,
+  "query": null,
+  "reason": "stylised sky layer or backdrop: not an HDRI asset (could be cut from an approved HDRI later)",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-16",
+  "pack": "mercado",
+  "category": "Colour grade",
+  "replaces": "Default ACES look",
+  "ph_type": null,
+  "query": null,
+  "reason": "colour grading LUT",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-17",
+  "pack": "mercado",
+  "category": "Character",
+  "replaces": "Clothing tiles: huipil, rebozo, guayabera, floral",
+  "ph_type": null,
+  "query": null,
+  "reason": "characters are bespoke (rigged, regional clothing)",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-18",
+  "pack": "mercado",
+  "category": "Character",
+  "replaces": "Outfit: Mexican local shopper",
+  "ph_type": null,
+  "query": null,
+  "reason": "characters are bespoke (rigged, regional clothing)",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-19",
+  "pack": "mercado",
+  "category": "Character",
+  "replaces": "Outfit: Mexican vendor",
+  "ph_type": null,
+  "query": null,
+  "reason": "characters are bespoke (rigged, regional clothing)",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-20",
+  "pack": "mercado",
+  "category": "Character",
+  "replaces": "Outfit: Mexican municipal police (generic)",
+  "ph_type": null,
+  "query": null,
+  "reason": "characters are bespoke (rigged, regional clothing)",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-21",
+  "pack": "mercado",
+  "category": "Prop",
+  "replaces": "Canvas papel picado",
+  "ph_type": "models",
+  "query": "Flat front-on texture of a string of Mexican papel picado",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-22",
+  "pack": "mercado",
+  "category": "Prop",
+  "replaces": "Box carts",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "MX-23",
+  "pack": "mercado",
+  "category": "Interface",
+  "replaces": "Menu background (live scene)",
+  "ph_type": null,
+  "query": null,
+  "reason": "interface art",
+  "bespoke_kept": false
+ },
+ {
+  "id": "JP-01",
+  "pack": "japan",
+  "category": "Material (tileable PBR)",
+  "replaces": "Japanese roof tiles",
+  "ph_type": "textures",
+  "query": "japanese kawara clay roof tiles glazed dark silver-grey",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": false
+ },
+ {
+  "id": "JP-02",
+  "pack": "japan",
+  "category": "Material (tileable PBR)",
+  "replaces": "Wooden walls",
+  "ph_type": "textures",
+  "query": "weathered Japanese cedar board siding horizontal planks",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": false
+ },
+ {
+  "id": "JP-03",
+  "pack": "japan",
+  "category": "Material (tileable PBR)",
+  "replaces": "Shop shutters",
+  "ph_type": "textures",
+  "query": "painted roller shutter of a small Japanese shop horizontal slats",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": false
+ },
+ {
+  "id": "JP-04",
+  "pack": "japan",
+  "category": "Building kit",
+  "replaces": "Box shops and houses",
+  "ph_type": null,
+  "query": null,
+  "reason": "bespoke modular kit",
+  "bespoke_kept": false
+ },
+ {
+  "id": "JP-05",
+  "pack": "japan",
+  "category": "Trim sheet / facade atlas",
+  "replaces": "Sh\u014dtengai shopfronts",
+  "ph_type": null,
+  "query": null,
+  "reason": "bespoke atlas",
+  "bespoke_kept": false
+ },
+ {
+  "id": "JP-06",
+  "pack": "japan",
+  "category": "Landmark",
+  "replaces": "None (open street)",
+  "ph_type": null,
+  "query": null,
+  "reason": "nothing to replace",
+  "bespoke_kept": false
+ },
+ {
+  "id": "JP-07",
+  "pack": "japan",
+  "category": "Signage",
+  "replaces": "Sh\u014dtengai signs",
+  "ph_type": null,
+  "query": null,
+  "reason": "bespoke lettering",
+  "bespoke_kept": false
+ },
+ {
+  "id": "JP-08",
+  "pack": "japan",
+  "category": "Goods atlas",
+  "replaces": "Goods in Japanese shops",
+  "ph_type": null,
+  "query": null,
+  "reason": "bespoke atlas",
+  "bespoke_kept": false
+ },
+ {
+  "id": "JP-09",
+  "pack": "japan",
+  "category": "Sky and lighting",
+  "replaces": "Procedural sky (Sh\u014dtengai default)",
+  "ph_type": "hdris",
+  "query": "golden hour sunset sky",
+  "reason": "HDR lighting: only a real HDRI can provide this; Poly Haven is the manifest's named source",
+  "bespoke_kept": false
+ },
+ {
+  "id": "JP-10",
+  "pack": "japan",
+  "category": "Colour grade",
+  "replaces": "Default ACES look",
+  "ph_type": null,
+  "query": null,
+  "reason": "colour grading LUT",
+  "bespoke_kept": false
+ },
+ {
+  "id": "JP-11",
+  "pack": "japan",
+  "category": "Character",
+  "replaces": "Clothing tiles for suburb",
+  "ph_type": null,
+  "query": null,
+  "reason": "characters are bespoke (rigged, regional clothing)",
+  "bespoke_kept": false
+ },
+ {
+  "id": "JP-12",
+  "pack": "japan",
+  "category": "Character",
+  "replaces": "Outfit: Japanese commuter",
+  "ph_type": null,
+  "query": null,
+  "reason": "characters are bespoke (rigged, regional clothing)",
+  "bespoke_kept": false
+ },
+ {
+  "id": "JP-13",
+  "pack": "japan",
+  "category": "Prop",
+  "replaces": "Box vending machines",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "JP-14",
+  "pack": "japan",
+  "category": "Prop",
+  "replaces": "Line utility poles",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "JP-15",
+  "pack": "japan",
+  "category": "Prop",
+  "replaces": "None (sound only)",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "JP-16",
+  "pack": "japan",
+  "category": "Prop",
+  "replaces": "None",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "JP-17",
+  "pack": "japan",
+  "category": "Interface",
+  "replaces": "Menu background",
+  "ph_type": null,
+  "query": null,
+  "reason": "interface art",
+  "bespoke_kept": false
+ },
+ {
+  "id": "WD-01",
+  "pack": "woodland",
+  "category": "Signage",
+  "replaces": "Woodland trails board",
+  "ph_type": null,
+  "query": null,
+  "reason": "bespoke lettering",
+  "bespoke_kept": false
+ },
+ {
+  "id": "WD-02",
+  "pack": "woodland",
+  "category": "Vegetation model",
+  "replaces": "Sphere-cluster and cone trees",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "WD-03",
+  "pack": "woodland",
+  "category": "Colour grade",
+  "replaces": "Default ACES look",
+  "ph_type": null,
+  "query": null,
+  "reason": "colour grading LUT",
+  "bespoke_kept": false
+ },
+ {
+  "id": "WD-04",
+  "pack": "woodland",
+  "category": "Prop",
+  "replaces": "Box boardwalk, posts and benches",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "WD-05",
+  "pack": "woodland",
+  "category": "Prop",
+  "replaces": "Flat pond disc",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "WD-06",
+  "pack": "woodland",
+  "category": "Prop",
+  "replaces": "None",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "WD-07",
+  "pack": "woodland",
+  "category": "Particles and effects",
+  "replaces": "None (new: light shafts)",
+  "ph_type": null,
+  "query": null,
+  "reason": "shader effect",
+  "bespoke_kept": false
+ },
+ {
+  "id": "WD-08",
+  "pack": "woodland",
+  "category": "Interface",
+  "replaces": "Menu background",
+  "ph_type": null,
+  "query": null,
+  "reason": "interface art",
+  "bespoke_kept": false
+ },
+ {
+  "id": "TN-01",
+  "pack": "town",
+  "category": "Material (tileable PBR)",
+  "replaces": "Red brick houses and station",
+  "ph_type": "textures",
+  "query": "red brick wall English stretcher bond",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": false
+ },
+ {
+  "id": "TN-02",
+  "pack": "town",
+  "category": "Material (tileable PBR)",
+  "replaces": "Town centre stone buildings",
+  "ph_type": "textures",
+  "query": "honey-coloured Cotswold limestone rubble wall with dressed blocks warm golden",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": false
+ },
+ {
+  "id": "TN-03",
+  "pack": "town",
+  "category": "Material (tileable PBR)",
+  "replaces": "Rendered houses",
+  "ph_type": "textures",
+  "query": "painted pebbledash render on a British semi-detached house off-white",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": false
+ },
+ {
+  "id": "TN-04",
+  "pack": "town",
+  "category": "Material (tileable PBR)",
+  "replaces": "Park lawn base",
+  "ph_type": "textures",
+  "query": "mown park lawn seen from above mixed grasses and a",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": false
+ },
+ {
+  "id": "TN-05",
+  "pack": "town",
+  "category": "Building kit",
+  "replaces": "Box houses with gables",
+  "ph_type": null,
+  "query": null,
+  "reason": "bespoke modular kit",
+  "bespoke_kept": false
+ },
+ {
+  "id": "TN-06",
+  "pack": "town",
+  "category": "Building kit",
+  "replaces": "Box shops around the market square",
+  "ph_type": null,
+  "query": null,
+  "reason": "bespoke modular kit",
+  "bespoke_kept": false
+ },
+ {
+  "id": "TN-07",
+  "pack": "town",
+  "category": "Trim sheet / facade atlas",
+  "replaces": "Semi-detached house details",
+  "ph_type": null,
+  "query": null,
+  "reason": "bespoke atlas",
+  "bespoke_kept": false
+ },
+ {
+  "id": "TN-08",
+  "pack": "town",
+  "category": "Landmark",
+  "replaces": "Box station front",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "TN-09",
+  "pack": "town",
+  "category": "Signage",
+  "replaces": "Country park map sign (photo task target)",
+  "ph_type": null,
+  "query": null,
+  "reason": "bespoke lettering",
+  "bespoke_kept": false
+ },
+ {
+  "id": "TN-10",
+  "pack": "town",
+  "category": "Signage",
+  "replaces": "Station name sign",
+  "ph_type": null,
+  "query": null,
+  "reason": "bespoke lettering",
+  "bespoke_kept": false
+ },
+ {
+  "id": "TN-11",
+  "pack": "town",
+  "category": "Vegetation",
+  "replaces": "Field and park edge grass",
+  "ph_type": null,
+  "query": null,
+  "reason": "alpha cards / shader grass",
+  "bespoke_kept": false
+ },
+ {
+  "id": "TN-12",
+  "pack": "town",
+  "category": "Colour grade",
+  "replaces": "Default ACES look",
+  "ph_type": null,
+  "query": null,
+  "reason": "colour grading LUT",
+  "bespoke_kept": false
+ },
+ {
+  "id": "TN-13",
+  "pack": "town",
+  "category": "Landmark",
+  "replaces": "Box memorial",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "TN-14",
+  "pack": "town",
+  "category": "Landmark",
+  "replaces": "Cylinder bandstand",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "TN-15",
+  "pack": "town",
+  "category": "Prop",
+  "replaces": "Box barn, hedges and gates",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "TN-16",
+  "pack": "town",
+  "category": "Prop",
+  "replaces": "Box kiosk, benches, bins",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "TN-17",
+  "pack": "town",
+  "category": "Interface",
+  "replaces": "Menu background",
+  "ph_type": null,
+  "query": null,
+  "reason": "interface art",
+  "bespoke_kept": false
+ },
+ {
+  "id": "LN-01",
+  "pack": "london",
+  "category": "Material (tileable PBR)",
+  "replaces": "Brick walls (procedural 'brick' set)",
+  "ph_type": "textures",
+  "query": "london yellow stock brick wall in Flemish bond soot-darkened and",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": false
+ },
+ {
+  "id": "LN-02",
+  "pack": "london",
+  "category": "Material (tileable PBR)",
+  "replaces": "Stone dressings, banks",
+  "ph_type": "textures",
+  "query": "portland limestone ashlar blocks pale cream with fossil shell flecks",
+  "reason": "tileable PBR material: Poly Haven textures come with colour, normal, ARM and displacement",
+  "bespoke_kept": false
+ },
+ {
+  "id": "LN-03",
+  "pack": "london",
+  "category": "Building kit",
+  "replaces": "Box high-street buildings",
+  "ph_type": null,
+  "query": null,
+  "reason": "bespoke modular kit",
+  "bespoke_kept": false
+ },
+ {
+  "id": "LN-04",
+  "pack": "london",
+  "category": "Landmark",
+  "replaces": "None",
+  "ph_type": null,
+  "query": null,
+  "reason": "nothing to replace",
+  "bespoke_kept": false
+ },
+ {
+  "id": "LN-05",
+  "pack": "london",
+  "category": "Vegetation",
+  "replaces": "Lollipop trees",
+  "ph_type": null,
+  "query": null,
+  "reason": "alpha cards / shader grass",
+  "bespoke_kept": false
+ },
+ {
+  "id": "LN-06",
+  "pack": "london",
+  "category": "Colour grade",
+  "replaces": "Default ACES look",
+  "ph_type": null,
+  "query": null,
+  "reason": "colour grading LUT",
+  "bespoke_kept": false
+ },
+ {
+  "id": "LN-07",
+  "pack": "london",
+  "category": "Prop",
+  "replaces": "None (traffic sound only)",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "LN-08",
+  "pack": "london",
+  "category": "Prop",
+  "replaces": "Painted stripes only",
+  "ph_type": "models",
+  "query": "Product-style 3D modelling reference three-quarter view and front view of",
+  "reason": "3D model: Poly Haven has a curated CC0 model library; suitability decided by the shortlist score",
+  "bespoke_kept": false
+ },
+ {
+  "id": "LN-09",
+  "pack": "london",
+  "category": "Interface",
+  "replaces": "Menu background",
+  "ph_type": null,
+  "query": null,
+  "reason": "interface art",
+  "bespoke_kept": false
+ },
+ {
+  "id": "SH-75",
+  "pack": "shared",
+  "category": "Sky and lighting",
+  "replaces": "Procedural sky (clear)",
+  "ph_type": "hdris",
+  "query": "clear sky temperate",
+  "reason": "HDR lighting: only a real HDRI can provide this; Poly Haven is the manifest's named source",
+  "bespoke_kept": false
+ }
+]
