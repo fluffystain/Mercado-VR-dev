@@ -33,6 +33,19 @@ LICENCES = {   # Sketchfab licence slugs -> our policy
     'by-nc-nd': ('CC BY-NC-ND 4.0', 'refused', ''), 'st': ('Sketchfab Standard', 'refused (store licence)', ''),
     'ed': ('Editorial', 'refused (editorial)', '')}
 # What to look for first (the art direction's priorities): manifest ID or new slot -> queries, budget
+NOUNS = {'SH-BIRD-PIGEON': ('pigeon', 'dove'), 'SH-BIRD-SMALL': ('sparrow', 'robin', 'bird', 'finch', 'starling', 'crow', 'blackbird'),
+         'SH-DOG': ('dog', 'labrador', 'retriever', 'terrier', 'shepherd', 'puppy', 'beagle'), 'SH-SQUIRREL': ('squirrel',),
+         'SH-59': ('bicycle', 'bike'), 'SH-58': ('car', 'hatchback', 'sedan', 'taxi', 'van'), 'SH-56': ('bench',),
+         'SH-55': ('lamp post', 'lamppost', 'street lamp', 'street light', 'streetlight', 'lamp'),
+         'SH-57': ('post box', 'postbox', 'mailbox', 'phone box', 'telephone box', 'phone booth', 'bin', 'trash can', 'litter', 'bollard'),
+         'NPC-ADULT': ('man', 'woman', 'person', 'people', 'human', 'character', 'male', 'female')}
+STYLE_OUT = ('low poly', 'lowpoly', 'low-poly', 'stylized', 'stylised', 'cartoon', 'toon', 'chibi', 'anime', 'pack', 'kit', 'city', 'voxel', 'pixel')
+REFUSE_WORDS = ('gun', 'rifle', 'weapon', 'zombie', 'monster', 'horror', 'sci-fi', 'robot', 'soldier', 'fighter', 'download ', ' for pc')
+import re as _re
+def relevant(slot, c):
+    text = ' '.join([c.get('name') or ''] + (c.get('tags') or [])).lower()
+    if any(w in text for w in REFUSE_WORDS): return False
+    return any(_re.search(r'\b' + _re.escape(n) + r'\b', text) for n in NOUNS.get(slot, ('',)))
 PRIORITY = [
     ('Birds', 'SH-BIRD-PIGEON', ['pigeon rigged animated', 'rock dove pigeon', 'city pigeon'], 8000),
     ('Birds', 'SH-BIRD-SMALL', ['sparrow rigged animated', 'small bird animated'], 6000),
@@ -79,7 +92,8 @@ def sketchfab_search(q, count=12):
                         'download': 'Sketchfab Download API (free account token)', 'formats': [k for k in arch] or ['gltf', 'glb'],
                         'triangles': m.get('faceCount'), 'vertices': m.get('vertexCount'), 'animations': m.get('animationCount'),
                         'textures': (glb or gltf).get('textureCount'), 'size_bytes': (glb or gltf).get('size'),
-                        'thumb': thumbs[0]['url'] if thumbs else None, 'likes': m.get('likeCount'), 'staffpick': bool(m.get('staffpickedAt'))})
+                        'thumb': thumbs[0]['url'] if thumbs else None, 'likes': m.get('likeCount'), 'staffpick': bool(m.get('staffpickedAt')),
+                        'tags': [t.get('name') for t in (m.get('tags') or []) if isinstance(t, dict)][:20]})
     return out
 
 def score(c, budget):
@@ -90,6 +104,9 @@ def score(c, budget):
     s += 0.5 if t and t <= budget * 3 else 0.2 if t and t <= budget * 12 else 0      # LODs reduce up to ~12x cleanly
     s += 0.3 if (c.get('textures') or 0) > 0 else 0
     s += min(0.4, (c.get('likes') or 0) / 500) + (0.2 if c.get('staffpick') else 0)
+    text = ' '.join([c.get('name') or ''] + (c.get('tags') or [])).lower()
+    if any(w in text for w in STYLE_OUT): s -= 0.8          # art direction: realistic, not low-poly or cartoon; single objects, not packs
+    if any(w in text for w in ('realistic', 'photogrammetry', 'scan', 'scanned', 'pbr', 'game ready', 'game-ready')): s += 0.4
     return round(s, 3)
 
 def cmd_search(a):
@@ -105,6 +122,7 @@ def cmd_search(a):
             time.sleep(1)   # polite: well under the API's limits
         for d in sup['direct']:   # registered direct-download models for this slot
             if d.get('slot') == slot: found.append({**d, 'query': 'registered'})
+        found = [c for c in found if c['supplier'] != 'sketchfab' or relevant(slot, c)]
         for c in found: c['score'] = score(c, budget) + (0.5 if c['supplier'] != 'sketchfab' else 0)
         found.sort(key=lambda c: -c['score'])
         cands['slots'][slot] = {'group': group, 'budget_tris': budget, 'queries': queries, 'searched_at': now(),
@@ -127,8 +145,8 @@ def cmd_fetch(a):
     cands = load('candidates.json', {'slots': {}}); token = os.environ.get('SKETCHFAB_TOKEN')
     os.makedirs(CACHE, exist_ok=True)
     for slot, v in cands['slots'].items():
-        for c in v['candidates'][:a.top]:
-            if c.get('inspected'): continue
+        for c in [x for i, x in enumerate(v['candidates']) if i < a.top or x['supplier'] != 'sketchfab']:   # direct suppliers always
+            if c.get('inspected') and 'triangles' in c['inspected']: continue
             path = os.path.join(CACHE, f"{c['supplier']}_{c['key']}.glb")
             try:
                 if not os.path.exists(path):
