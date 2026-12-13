@@ -86,6 +86,7 @@ def download(url, md5=None, sub=''):
 def manifest():
     return [e for e in json.load(open(os.path.join(ROOT, 'public/assets/manifest.json')))['assets'] if not e.get('variantOf')]
 
+STOP = {'with', 'and', 'the', 'for', 'from', 'of', 'a', 'an', 'in', 'on', 'its', 'some', 'very', 'slightly', 'seen', 'above'}
 BOILER = re.compile(r'^(seamless tileable texture|orthographic[^,]*|flat even lighting|no shadows|no highlights|no perspective|no text|photographic detail|'
                     r'game-ready[^,]*|low poly[^,]*|pbr[^,]*|real-world scale[^,]*|centred[^,]*|clean topology[^,]*|square 1:1)$', re.I)
 QUERY_OVERRIDES = {   # hand-tuned searches for the pilot; others are derived from the manifest prompt
@@ -115,10 +116,16 @@ def query_for(e):
     if e['id'] in QUERY_OVERRIDES:
         q = QUERY_OVERRIDES[e['id']]; return ' | '.join(q) if isinstance(q, list) else q
     p = re.split(r',\s*cinematic stylised realism', e.get('prompt', ''), flags=re.I)[0]
+    if 'no branding,' in p: p = p.split('no branding,', 1)[1]   # model prompts: drop the shared studio-reference preamble
+    clean = lambda t: ' '.join(w for w in re.sub(r"[^a-zA-Z0-9 \-]", ' ', t).split() if w.lower() not in STOP)[:100]
+    if e['category'] in ('Prop', 'Landmark', 'Vegetation model', 'Vegetation'):
+        head, _, tail = p.partition(':')
+        head = re.sub(r'^\s*(a |an )?set of \w+\s+', '', head.strip(), flags=re.I)
+        qs = [clean(' '.join(head.split()[:8]))]
+        if tail: qs += [clean(' '.join(x.split()[:7])) for x in re.split(r'[,;]', tail)[:2] if x.strip()]
+        return ' | '.join(dict.fromkeys(q for q in qs if q))
     parts = [x.strip() for x in p.split(',') if x.strip() and not BOILER.match(x.strip())]
-    q = ' '.join(parts[:2]) or e['replaces']
-    q = re.sub(r"[^a-zA-Z0-9 \-]", ' ', q)
-    return ' '.join(q.split()[:10])[:100]
+    return clean(' '.join(' '.join(parts[:2]).split()[:10])) or clean(e['replaces'])
 
 def cmd_audit(a):
     rows = []
