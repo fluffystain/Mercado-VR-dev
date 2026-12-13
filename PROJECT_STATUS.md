@@ -14,22 +14,23 @@
 - Software-rendered (SwiftShader) checks: fountain variants, overcast sky. Sunny-sky sheets pending (Visual check run).
 - Real device (iPhone / Quest 3): NOT tested. Nothing is validated there.
 
-## Latest task: MX-24 market stall body integrated (ChatGPT programmatic GLB, not Meshy)
-- Changed: model validated (4,620 tris, 3.5 x 2.552 x 2.85 m, Y-up, game-coordinate origin kept, 0 open edges, 57 separate
-  parts by design, 188 non-manifold edges where parts touch: warnings only, no defects). Spec/recipe/manifest entry MX-24; pipeline
-  gained prop validation (`keep_origin`, no rescale, named-material check, per-LOD simplify error); engine maps the GLB's named groups
-  (steel, wood, countertop) to engine materials (`pack.json uses.models.stallbody.materials`); `stall()` in market style suppresses only
-  posts, rails, counter board, legs and crates (kept hidden for the original look). Canopy, oilcloth, back panel, goods, collision, NPC
-  spots and RNG order untouched. Provenance: ChatGPT programmatic geometry, no third-party licence, no credit needed.
-- LODs (6k / 2.5k / 0.8k targets, max 9k / 4k / 1.2k) are made by CI (gltf-transform); numbers appear in the Pages build log and
-  `art-src/.../review/mx_stall_body_source_v1_model_report.json` after CI. A LOD over budget fails the build.
-- Tests: targeted test_stallbody (new) + full local suite passed (assets, hybrid, layout, models, parity, polyhaven, preview, runs,
-  sources, weather, winflow, xr, resolver). Automated tests only; no render of the stall yet; no real device.
-- Known: each stall body is a separate clone (about 3 draws x 22 market stalls), not GPU-instanced; wood uses the model colour until SH-11
-  oak planks exist. Original/remastered toggle restores the procedural stall exactly.
-- Deployment: pushed to main; Pages deploy and the Visual check run on their own. https://github.com/fluffystain/Mercado-VR-dev/actions
-- Blockers: user real-device check; fountain was closed earlier (Meshy-only default).
+## Latest task: MX-11A/B produce models + small people and pigeon pass (Mexican pilot)
+- MX-11A crate (2,204 tris) and MX-11B basket (2,688 tris, source above the 2,500 LOD0 max, so LOD0 is simplified to 1,500): validated as props
+  (Y-up, ground origin, groups container + produce). ChatGPT programmatic geometry, not Meshy; no credit needed. Used by mangos (baskets),
+  jitomates, aguacates, apples (crates): procedural piles/slabs suppressed (hidden original kept), models tile the same counter area at 0.855 m,
+  'produce' material swapped per stall type (colour + gloss/matte), per-fruit shade by vertex colour. Container colours are the model's own wood/wicker
+  until SH-11 / a wicker map exist. Other goods (limones, chiles, nopales, oranges...) unchanged. No random numbers drawn, layout checksum unchanged.
+- People (Mexican only, `E.style==='mx'`, src/sim/npc.part.js + skinned.part.js): per-person stable posture lean, arm hang, elbow bend, stride and
+  idle weight shift / head tilt (no RNG); gestures, phone, leash, umbrella, police/PI looks untouched. Skin palette 7 -> 10 tones (warmer mestizo range),
+  4 new shirt colours, slightly wider height range. Software-render check only showed no crash; I did not inspect the people close up.
+- Pigeons: a rigged GLB needs skinned LODs and animation infrastructure (vinish.dev Pigeon is 46k tris, 53 bones): deferred to ROADMAP #4.
+  Instead the existing pigeons (Mexican only) got a better mesh: iridescent neck, pale rump, wing bars, tail band, eye, pink legs; same behaviour.
+- LODs of the three props are made by CI. Their budget overrun is a warning (`lod_budget: warn`), not a build failure, because the optimiser limits are untested.
+- Tests: targeted test_produce (new), test_stallbody, assets, hybrid, layout, models, polyhaven, preview, runs, sources, weather, winflow, parity passed locally;
+  automated plus one software-rendered frame. No real device.
+- Commits: 649aca6 (produce) and the people/pigeon commit that follows. Deployment: Pages deploy and Visual check run on push. https://github.com/fluffystain/Mercado-VR-dev/actions
+- Blockers: user real-device check; stall/produce need a look in the CI sheets or preview.
 
 ## Recommended next task
-Look at the stall in the visual-review sheets / preview, then MX-11 produce displays (needs the user's model, brief in docs/briefs/BATCH-03-models.md).
-Preview: https://fluffystain.github.io/Mercado-VR-dev/#mercado (stalls along the market lanes; `?gfx=original` shows the old stalls, G key toggles).
+Look at the new stalls, produce, people and pigeons in the preview; fix whatever looks wrong (one focused visual pass). Preview:
+https://fluffystain.github.io/Mercado-VR-dev/#mercado (market lanes; `?gfx=original` or G shows the old look).

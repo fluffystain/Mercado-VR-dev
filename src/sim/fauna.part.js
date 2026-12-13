@@ -18,9 +18,22 @@ function updDog(dt){const d=dog;if(!d)return;d.timer-=dt;if(d.barkT>0)d.barkT-=d
  d.head.rotation.x=d.spd?0:.35+Math.sin(performance.now()/300)*.1;d.tail.rotation.z=Math.sin(performance.now()/120)*.4;
  const pd=Math.hypot(player.pos.x-d.root.position.x,player.pos.z-d.root.position.z);
  if(playing&&player.speed>2.2&&pd<6&&d.barkT<=0){d.barkT=3;toast(E.bark+' A dog barks at you for running.',1600);bark();}}
+/* Mexican-pilot pigeons: the same simple rig (body pitch, two wings) with a more bird-like coloured mesh: iridescent neck, pale rump, wing bars, tail band,
+   orange eye, pink legs and feet. Vertex colours, one material per tone, no extra draw calls beyond the old ones. A rigged GLB (vinish.dev Pigeon) needs skinned LODs: see ROADMAP. */
+function pigeonParts(){const C=(g,hex)=>{g=g.index?g.toNonIndexed():g;const c=new THREE.Color(hex),n=g.attributes.position.count,a=new Float32Array(n*3);for(let i=0;i<n;i++){a[i*3]=c.r;a[i*3+1]=c.g;a[i*3+2]=c.b;}g.setAttribute('color',new THREE.BufferAttribute(a,3));if(g.attributes.uv)g.deleteAttribute('uv');return g;};
+ const S=(r,sx,sy,sz,x,y,z,hex)=>C(new THREE.SphereGeometry(r,10,8).scale(sx,sy,sz).translate(x,y,z),hex);
+ const body=mergeGeometries([S(1,.07,.066,.115,0,.092,0,'#7b8591'),S(1,.058,.055,.06,0,.1,.07,'#8a93a0'),S(1,.04,.04,.05,0,.138,.085,'#3f6d63'),S(1,.052,.03,.05,0,.1,-.09,'#d8dbe0'),
+  S(.036,1,1,1.05,0,.168,.1,'#7a8490'),S(.007,1,1,1,.028,.173,.118,'#e07a1c'),S(.007,1,1,1,-.028,.173,.118,'#e07a1c'),
+  C(new THREE.ConeGeometry(.011,.032,5).rotateX(Math.PI/2).translate(0,.162,.142),'#33302e'),S(.011,1,1,1,0,.172,.13,'#e8e8e8'),
+  C(new THREE.BoxGeometry(.055,.008,.1).rotateX(-.25).translate(0,.1,-.15),'#59606b'),C(new THREE.BoxGeometry(.057,.009,.02).rotateX(-.25).translate(0,.093,-.2),'#2a2d33'),
+  C(new THREE.CylinderGeometry(.004,.004,.06,4).translate(.022,.03,.02),'#c0627a'),C(new THREE.CylinderGeometry(.004,.004,.06,4).translate(-.022,.03,.02),'#c0627a'),
+  C(new THREE.BoxGeometry(.016,.004,.03).translate(.022,.002,.03),'#c0627a'),C(new THREE.BoxGeometry(.016,.004,.03).translate(-.022,.002,.03),'#c0627a')],false);
+ const wing=mergeGeometries([C(new THREE.BoxGeometry(.12,.008,.09).translate(.06,0,0),'#6f7883'),C(new THREE.BoxGeometry(.03,.009,.09).translate(.045,0,0),'#2f333a'),C(new THREE.BoxGeometry(.05,.009,.08).translate(.1,0,-.01),'#4b525c')],false);
+ return{body,wing};}
 const pigeons=[];if(E.birds){const BB=E.birds,duck=BB.kind==='duck';const pm=new THREE.MeshStandardMaterial({color:duck?0x7a5a3a:0x7d8590,roughness:.8});const bg=mergeGeometries([new THREE.SphereGeometry(1,10,8).scale(.075,.07,.12).translate(0,.09,0),new THREE.SphereGeometry(.042,8,6).translate(0,.16,.09),new THREE.ConeGeometry(.012,.03,5).rotateX(Math.PI/2).translate(0,.155,.135),new THREE.BoxGeometry(.06,.01,.09).translate(0,.1,-.14)],false);
  const wg=new THREE.BoxGeometry(.12,.008,.09).translate(.06,0,0);
- for(let i=0;i<BB.n;i++){const g=new THREE.Group();g.add(new THREE.Mesh(bg,pm));const wl=new THREE.Mesh(wg,pm),wr=new THREE.Mesh(wg,pm);wl.position.set(.05,.12,0);wr.position.set(-.05,.12,0);wr.rotation.y=Math.PI;g.add(wl,wr);
+ const NP=!duck&&E.style==='mx'?pigeonParts():null,pmx=NP?[1,.9,1.1].map(k=>new THREE.MeshStandardMaterial({color:new THREE.Color(k,k,k),vertexColors:true,roughness:.78})):null;
+ for(let i=0;i<BB.n;i++){const g=new THREE.Group(),bm=NP?pmx[i%3]:pm;g.add(new THREE.Mesh(NP?NP.body:bg,bm));const wl=new THREE.Mesh(NP?NP.wing:wg,bm),wr=new THREE.Mesh(NP?NP.wing:wg,bm);wl.position.set(.05,.12,0);wr.position.set(-.05,.12,0);wr.rotation.y=Math.PI;g.add(wl,wr);
   const a=R()*TAU,r=rr(BB.r0,BB.r1);g.position.set(BB.x+Math.sin(a)*r,duck?-.02:0,BB.z+Math.cos(a)*r);g.rotation.y=R()*TAU;if(duck){wl.visible=wr.visible=false;}scene.add(g);pigeons.push({g,wl,wr,st:duck?'swim':'ground',t:R()*5,from:new THREE.Vector3(),to:new THREE.Vector3(),ft:0});}}
 function updPigeons(dt){const BB=E.birds;for(const p of pigeons){p.t-=dt;const dx=p.g.position.x-player.pos.x,dz=p.g.position.z-player.pos.z,pd=Math.hypot(dx,dz);
  if(p.st==='swim'){if(p.t<0){p.t=rr(2,5);p.g.rotation.y+=rr(-1.2,1.2);}if(pd<3)p.g.rotation.y=Math.atan2(dx,dz);const sp=pd<3?.6:.15;p.g.position.x+=Math.sin(p.g.rotation.y)*sp*dt;p.g.position.z+=Math.cos(p.g.rotation.y)*sp*dt;const ox=p.g.position.x-BB.x,oz=p.g.position.z-BB.z,od=Math.hypot(ox,oz);if(od>3){p.g.position.x=BB.x+ox/od*3;p.g.position.z=BB.z+oz/od*3;p.g.rotation.y+=Math.PI*.6;}p.g.children[0].rotation.x=Math.sin(performance.now()/400+p.t)*.08;continue;}

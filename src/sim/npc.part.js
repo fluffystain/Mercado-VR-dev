@@ -89,6 +89,14 @@ class Char{
   b.hips.position.y=.95-.03*a*Math.abs(sp);b.hips.rotation.y=sp*.1*a;b.spine.rotation.y=-sp*.13*a;b.hips.rotation.z=cp*.03*a;
   b.uaL.rotation.x=sp*.42*a;b.uaR.rotation.x=-sp*.42*a;b.faL.rotation.x=-.12-.3*Math.max(0,-sp)*a;b.faR.rotation.x=-.12-.3*Math.max(0,sp)*a;
   b.uaL.rotation.z=.09;b.uaR.rotation.z=this.o.bag?-.15:-.09;
+  if(E.style==='mx'){/* individuality, Mexican pilot only (visual only, no random numbers drawn): each person gets a stable posture, arm hang, elbow bend, stride and idle sway */
+   if(this._ps===undefined){const h=Math.sin((this.phase+this.o.scale*100)*12.9898+78.233)*43758.5453;this._ps=h-Math.floor(h);const g=Math.sin(this._ps*937.1+3.7)*24634.6345;this._pq=g-Math.floor(g);}
+   const ps=this._ps-.5,pq=this._pq-.5,idle=1-a;
+   b.spine.rotation.x+=ps*.07+idle*.025;b.chest.rotation.z+=pq*.05;b.chest.rotation.y+=pq*.06*idle;b.neck.rotation.x+=ps*.05;
+   b.uaL.rotation.z+=pq*.07;b.uaR.rotation.z-=pq*.05;b.faL.rotation.x-=(ps+.5)*.16*idle;b.faR.rotation.x-=(pq+.5)*.16*idle;
+   b.uaL.rotation.x*=1+pq*.5;b.uaR.rotation.x*=1-pq*.5;b.ulL.rotation.x*=1+ps*.2;b.ulR.rotation.x*=1+ps*.2;
+   const sh=Math.sin(t*.35+this.phase*.2+ps*9);b.hips.rotation.z+=sh*.035*idle;b.hips.rotation.y+=sh*.04*idle;b.ulL.rotation.x+=Math.max(0,sh)*.1*idle;b.ulR.rotation.x+=Math.max(0,-sh)*.1*idle;   /* weight shift when standing */
+   b.head.rotation.z=pq*.07+Math.sin(t*.5+ps*7)*.015*idle;}
   b.chest.rotation.x=Math.sin(t*1.6+this.phase)*.015;b.hips.rotation.z+=Math.sin(t*.4+this.phase)*.02*(1-a);
   if(this.state==='browse')b.spine.rotation.x=.1;
   if(this.jogger&&s>1.5){b.faL.rotation.x=b.faR.rotation.x=-1.3;b.spine.rotation.x=.12;}
