@@ -68,6 +68,7 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
   visual:
+    permissions: { contents: write }   # pushes the review images to the visual-review branch (never to main)
     # Real three.js renders (headless Chrome, SwiftShader) of the BUILT site, with the deployed assets
     # (HDR sky, KTX2, models). Software rendering: a visual check, not a performance measurement.
     needs: build
@@ -94,6 +95,13 @@ jobs:
           for v in meshy procedural; do python tests/render.py --env mercado --cams church,fountain,fountain_close --wx fair --gfx remastered --extra fountain=$v --tag fountain-$v --out shots --wait 15000 || true; done
           for e in city woods suburb town; do python tests/render.py --env $e --cams 0,1 --wx fair --gfx original,remastered --out shots --wait 12000 || true; done
           python tests/contact_sheet.py shots sheets
+      - name: Publish the review images to the visual-review branch (readable without the Actions artifact store)
+        run: |
+          mkdir -p /tmp/rv && cp -r sheets /tmp/rv/ && mkdir -p /tmp/rv/models && cp public/assets/packs/mercado/models/*.glb /tmp/rv/models/ 2>/dev/null || true
+          cp -r /tmp/site/x/review /tmp/rv/ 2>/dev/null || true
+          cd /tmp/rv && git init -q && git checkout -q -b visual-review && git add -A
+          git -c user.name='mercado-visual-check[bot]' -c user.email='mercado-visual-check@users.noreply.github.com' commit -qm "Visual check for ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" visual-review
       - uses: actions/upload-artifact@v4
         with:
           name: visual-check
