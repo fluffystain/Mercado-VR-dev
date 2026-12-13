@@ -1,16 +1,16 @@
 # Poly Haven coverage of the asset manifest
 
-Generated 2026-12-13T16:32:07Z by tools/polyhaven/ph.py.
+Generated 2026-12-13T16:47:34Z by tools/polyhaven/ph.py.
 
 | | Entries |
 | --- | --- |
 | Manifest entries audited | 150 |
-| Poly Haven asset type (textures, HDRIs, models) | 59 |
+| Poly Haven asset type (textures, HDRIs, models) | 64 |
 | Strong match found | 22 |
-| Possible match (needs an artistic look) | 15 |
-| Searched, no suitable match | 21 |
+| Possible match (needs an artistic look) | 18 |
+| Searched, no suitable match | 23 |
 | Not yet searched | 1 |
-| Not a Poly Haven asset type | 91 |
+| Not a Poly Haven asset type | 86 |
 | Approved so far | 3 |
 
 ## By type
@@ -19,7 +19,7 @@ Generated 2026-12-13T16:32:07Z by tools/polyhaven/ph.py.
 | --- | --- | --- | --- | --- |
 | textures | 22 | 12 | 10 | 0 |
 | hdris | 7 | 5 | 1 | 0 |
-| models | 30 | 5 | 4 | 21 |
+| models | 35 | 5 | 7 | 23 |
 
 ## Entries
 
@@ -34,6 +34,9 @@ Generated 2026-12-13T16:32:07Z by tools/polyhaven/ph.py.
 | SH-09 | Footpaths, rural track (procedural 'grav | textures | possible | Grass Path 3 | 0.6 |
 | SH-10 | Tree trunks | textures | strong | Jolcham Oak Bark 01 | 0.725 |
 | SH-11 | Stall counters, benches, boardwalk | textures | strong | Oak Wood Planks | 0.661 |
+| SH-27 | Lollipop tree canopies | models | possible | Jacaranda Tree | 0.514 |
+| SH-28 | Cone trees | models | possible | Pine Tree 01 | 0.53 |
+| SH-29 | Box hedges | models | none | Mountainside | 0.398 |
 | SH-31 | Procedural sky (fair) | hdris | strong | Kloofendal 38d Partly Cloudy (Pure Sky) | 0.732 |
 | SH-32 | Procedural sky (overcast, drizzle, rain) | hdris | strong | Overcast Soil (Pure Sky) | 0.682 |
 | SH-33 | Procedural sky (mist) | hdris | strong | Kloofendal Misty Morning | 0.733 |
@@ -53,6 +56,7 @@ Generated 2026-12-13T16:32:07Z by tools/polyhaven/ph.py.
 | MX-04 | Roof and floor tiles | textures | strong | Terracotta Floor Tiles | 0.774 |
 | MX-07 | Box church front | models | none | Modular Factory Facade | 0.417 |
 | MX-08 | Cylinder fountain | models | none | Modular Fort 01 | 0.439 |
+| MX-12 | Plaza trees and pot plants | models | none | Jacaranda Tree | 0.48 |
 | MX-13 | Sphere-cluster trees | models | possible | Jacaranda Tree | 0.569 |
 | MX-14 | Procedural sky (clear) | hdris | strong | Kloofendal 43d Clear (Pure Sky) | 0.716 |
 | MX-14-QN | Alternative sky for comparison (?sky=qwa | hdris | not searched |  |  |
@@ -81,6 +85,7 @@ Generated 2026-12-13T16:32:07Z by tools/polyhaven/ph.py.
 | TN-16 | Box kiosk, benches, bins | models | none | Standing Chalkboard 01 | 0.454 |
 | LN-01 | Brick walls (procedural 'brick' set) | textures | possible | Yellow Bricks | 0.597 |
 | LN-02 | Stone dressings, banks | textures | possible | Medieval Blocks 06 | 0.551 |
+| LN-05 | Lollipop trees | models | possible | Jacaranda Tree | 0.516 |
 | LN-07 | None (traffic sound only) | models | none | Utility Box 02 | 0.399 |
 | LN-08 | Painted stripes only | models | none | Modular Chainlink Fence | 0.473 |
 | SH-75 | Procedural sky (clear) | hdris | strong | Pizzo Pernice (Pure Sky) | 0.661 |
@@ -95,10 +100,10 @@ Generated 2026-12-13T16:32:07Z by tools/polyhaven/ph.py.
 | bespoke atlas | 8 |
 | bespoke lettering | 8 |
 | shader effect | 8 |
-| alpha cards / shader grass | 7 |
 | procedural animation | 5 |
 | bespoke modular kit | 5 |
 | colour grading LUT | 5 |
 | stylised sky layer or backdrop: not an HDRI asset (could be cut from an approved HDRI later) | 3 |
 | engine system | 2 |
+| alpha cards / shader grass | 2 |
 | nothing to replace | 2 |

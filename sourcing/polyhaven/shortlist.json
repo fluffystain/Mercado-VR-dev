@@ -14000,5 +14000,1301 @@
    }
   ],
   "fit": "strong"
+ },
+ "MX-12": {
+  "type": "models",
+  "query": "Leaf-card texture atlas transparent background | Indian laurel fig | bougainvillea magenta bracts",
+  "shortlisted_at": "2026-12-13T16:47:23Z",
+  "candidates": [
+   {
+    "slug": "jacaranda_tree",
+    "name": "Jacaranda Tree",
+    "score": 0.48,
+    "search_score": 0.517,
+    "tag_overlap": 0.18,
+    "categories": [
+     "nature",
+     "plants",
+     "trees",
+     "collection: verdant_trail"
+    ],
+    "tags": [
+     "tree",
+     "natural",
+     "nature",
+     "green",
+     "plant",
+     "outdoor",
+     "leaf",
+     "botany",
+     "leaves",
+     "forest",
+     "jungle",
+     "foliage"
+    ],
+    "dimensions_mm": [
+     24169.849395751953,
+     18028.766632080078,
+     19829.095542430878
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Rob Tuytel",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/jacaranda_tree",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/jacaranda_tree.png",
+    "noun_match": true
+   },
+   {
+    "slug": "quiver_tree_01",
+    "name": "Quiver Tree 01",
+    "score": 0.455,
+    "search_score": 0.501,
+    "tag_overlap": 0.12,
+    "categories": [
+     "nature",
+     "plants",
+     "trees",
+     "collection: namaqualand"
+    ],
+    "tags": [
+     "karoo",
+     "south africa",
+     "desert",
+     "succulent",
+     "aloe"
+    ],
+    "dimensions_mm": [
+     1181.235671043396,
+     968.5054421424866,
+     2715.5103981494904
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "James Ray Cock",
+     "Dario Barresi",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/quiver_tree_01",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/quiver_tree_01.png",
+    "noun_match": false
+   },
+   {
+    "slug": "pachira_aquatica_01",
+    "name": "Pachira Aquatica 01",
+    "score": 0.451,
+    "search_score": 0.495,
+    "tag_overlap": 0.12,
+    "categories": [
+     "plants",
+     "nature",
+     "collection: smugglers_cove"
+    ],
+    "tags": [
+     "nature",
+     "plant",
+     "shrub",
+     "leaves",
+     "forest",
+     "jungle",
+     "outdoor",
+     "bush",
+     "green",
+     "leaf",
+     "botany"
+    ],
+    "dimensions_mm": [
+     6869.021415710449,
+     997.0420598983765,
+     1904.0735084563494
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Rob Tuytel",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/pachira_aquatica_01",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/pachira_aquatica_01.png",
+    "noun_match": true
+   },
+   {
+    "slug": "flower_gazania",
+    "name": "Flower Gazania",
+    "score": 0.444,
+    "search_score": 0.507,
+    "tag_overlap": 0.06,
+    "categories": [
+     "nature",
+     "plants",
+     "flowers",
+     "ground cover",
+     "collection: namaqualand"
+    ],
+    "tags": [
+     "karoo",
+     "outdoor",
+     "field",
+     "orange",
+     "botanical",
+     "floral",
+     "african",
+     "wildflower",
+     "daisy",
+     "south africa"
+    ],
+    "dimensions_mm": [
+     1578.87464761734,
+     810.1679384708405,
+     400.5459398031235
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "James Ray Cock",
+     "Jenelle van Heerden"
+    ],
+    "url": "https://polyhaven.com/a/flower_gazania",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/flower_gazania.png",
+    "noun_match": false
+   },
+   {
+    "slug": "tree_small_02",
+    "name": "Tree Small 02",
+    "score": 0.443,
+    "search_score": 0.461,
+    "tag_overlap": 0.18,
+    "categories": [
+     "nature",
+     "plants",
+     "trees",
+     "collection: verdant_trail"
+    ],
+    "tags": [
+     "tree",
+     "natural",
+     "nature",
+     "plant",
+     "outdoor",
+     "green",
+     "botany",
+     "leaf",
+     "leaves",
+     "forest",
+     "jungle",
+     "foliage"
+    ],
+    "dimensions_mm": [
+     2921.434998512268,
+     4292.873501777649,
+     4649.933725595474
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/tree_small_02",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/tree_small_02.png",
+    "noun_match": true
+   },
+   {
+    "slug": "dandelion_01",
+    "name": "Dandelion 01",
+    "score": 0.438,
+    "search_score": 0.474,
+    "tag_overlap": 0.12,
+    "categories": [
+     "plants",
+     "flowers",
+     "nature",
+     "ground cover"
+    ],
+    "tags": [
+     "plant",
+     "nature",
+     "green",
+     "shrub",
+     "outdoor",
+     "leaf",
+     "bush",
+     "botany",
+     "field",
+     "flower",
+     "meadow",
+     "foliage"
+    ],
+    "dimensions_mm": [
+     4214.337892830372,
+     257.75373727083206,
+     170.49064673483372
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Rob Tuytel",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/dandelion_01",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/dandelion_01.png",
+    "noun_match": true
+   }
+  ],
+  "fit": "none"
+ },
+ "SH-27": {
+  "type": "models",
+  "query": "Leaf-card texture atlas game trees | eight clusters oak | beech",
+  "shortlisted_at": "2026-12-13T16:47:24Z",
+  "candidates": [
+   {
+    "slug": "jacaranda_tree",
+    "name": "Jacaranda Tree",
+    "score": 0.514,
+    "search_score": 0.547,
+    "tag_overlap": 0.23,
+    "categories": [
+     "nature",
+     "plants",
+     "trees",
+     "collection: verdant_trail"
+    ],
+    "tags": [
+     "tree",
+     "natural",
+     "nature",
+     "green",
+     "plant",
+     "outdoor",
+     "leaf",
+     "botany",
+     "leaves",
+     "forest",
+     "jungle",
+     "foliage"
+    ],
+    "dimensions_mm": [
+     24169.849395751953,
+     18028.766632080078,
+     19829.095542430878
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Rob Tuytel",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/jacaranda_tree",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/jacaranda_tree.png",
+    "noun_match": true
+   },
+   {
+    "slug": "island_tree_01",
+    "name": "Island Tree 01",
+    "score": 0.482,
+    "search_score": 0.5,
+    "tag_overlap": 0.23,
+    "categories": [
+     "nature",
+     "plants",
+     "trees",
+     "collection: verdant_trail"
+    ],
+    "tags": [
+     "tree",
+     "natural",
+     "nature",
+     "green",
+     "plant",
+     "outdoor",
+     "leaf",
+     "botany",
+     "leaves",
+     "forest",
+     "bush",
+     "jungle"
+    ],
+    "dimensions_mm": [
+     12464.419603347778,
+     4818.506717681885,
+     5027.44660153985
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Rob Tuytel",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/island_tree_01",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/island_tree_01.png",
+    "noun_match": true
+   },
+   {
+    "slug": "island_tree_03",
+    "name": "Island Tree 03",
+    "score": 0.48,
+    "search_score": 0.496,
+    "tag_overlap": 0.23,
+    "categories": [
+     "nature",
+     "plants",
+     "trees"
+    ],
+    "tags": [
+     "tree",
+     "natural",
+     "nature",
+     "green",
+     "plant",
+     "outdoor",
+     "leaf",
+     "botany",
+     "leaves",
+     "forest",
+     "bush",
+     "jungle"
+    ],
+    "dimensions_mm": [
+     8489.88127708435,
+     2913.232445716858,
+     2615.518140606582
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Rob Tuytel",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/island_tree_03",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/island_tree_03.png",
+    "noun_match": true
+   },
+   {
+    "slug": "pine_tree_01",
+    "name": "Pine Tree 01",
+    "score": 0.476,
+    "search_score": 0.519,
+    "tag_overlap": 0.15,
+    "categories": [
+     "nature",
+     "plants",
+     "trees",
+     "collection: pine_forest"
+    ],
+    "tags": [
+     "pine",
+     "tree",
+     "needles",
+     "branches",
+     "woodland",
+     "coniferous",
+     "plants",
+     "geometry nodes",
+     "foliage",
+     "natural",
+     "trunk",
+     "bark"
+    ],
+    "dimensions_mm": [
+     26719.930171966553,
+     1300.55171251297,
+     17577.758572995663
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Rob Tuytel",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/pine_tree_01",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/pine_tree_01.png",
+    "noun_match": true
+   },
+   {
+    "slug": "quiver_tree_01",
+    "name": "Quiver Tree 01",
+    "score": 0.475,
+    "search_score": 0.517,
+    "tag_overlap": 0.15,
+    "categories": [
+     "nature",
+     "plants",
+     "trees",
+     "collection: namaqualand"
+    ],
+    "tags": [
+     "karoo",
+     "south africa",
+     "desert",
+     "succulent",
+     "aloe"
+    ],
+    "dimensions_mm": [
+     1181.235671043396,
+     968.5054421424866,
+     2715.5103981494904
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "James Ray Cock",
+     "Dario Barresi",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/quiver_tree_01",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/quiver_tree_01.png",
+    "noun_match": true
+   },
+   {
+    "slug": "root_cluster_01",
+    "name": "Root Cluster 01",
+    "score": 0.465,
+    "search_score": 0.532,
+    "tag_overlap": 0.08,
+    "categories": [
+     "nature",
+     "collection: verdant_trail",
+     "plants",
+     "ground cover"
+    ],
+    "tags": [
+     "root",
+     "tree",
+     "forest",
+     "foliage",
+     "bark",
+     "nature",
+     "plant",
+     "leaves",
+     "environment"
+    ],
+    "dimensions_mm": [
+     4122.708559036255,
+     2682.776689529419,
+     1509.2801377177238
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Jenelle van Heerden",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/root_cluster_01",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/root_cluster_01.png",
+    "noun_match": false
+   }
+  ],
+  "fit": "possible"
+ },
+ "SH-28": {
+  "type": "models",
+  "query": "Leaf-card texture atlas conifer branches | Scots pine yew sprays | even lighting",
+  "shortlisted_at": "2026-12-13T16:47:28Z",
+  "candidates": [
+   {
+    "slug": "pine_tree_01",
+    "name": "Pine Tree 01",
+    "score": 0.53,
+    "search_score": 0.579,
+    "tag_overlap": 0.21,
+    "categories": [
+     "nature",
+     "plants",
+     "trees",
+     "collection: pine_forest"
+    ],
+    "tags": [
+     "pine",
+     "tree",
+     "needles",
+     "branches",
+     "woodland",
+     "coniferous",
+     "plants",
+     "geometry nodes",
+     "foliage",
+     "natural",
+     "trunk",
+     "bark"
+    ],
+    "dimensions_mm": [
+     26719.930171966553,
+     1300.55171251297,
+     17577.758572995663
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Rob Tuytel",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/pine_tree_01",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/pine_tree_01.png",
+    "noun_match": true
+   },
+   {
+    "slug": "pine_sapling_medium",
+    "name": "Pine Sapling Medium",
+    "score": 0.518,
+    "search_score": 0.561,
+    "tag_overlap": 0.21,
+    "categories": [
+     "nature",
+     "plants",
+     "trees",
+     "collection: pine_forest"
+    ],
+    "tags": [
+     "woodland",
+     "needles",
+     "pine",
+     "tree",
+     "sapling",
+     "branches",
+     "environment",
+     "coniferous",
+     "plants",
+     "trunk",
+     "bark",
+     "geometry nodes"
+    ],
+    "dimensions_mm": [
+     22793.24197769165,
+     5462.29362487793,
+     11513.279110193253
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Rob Tuytel",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/pine_sapling_medium",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/pine_sapling_medium.png",
+    "noun_match": true
+   },
+   {
+    "slug": "fir_tree_01",
+    "name": "Fir Tree 01",
+    "score": 0.517,
+    "search_score": 0.559,
+    "tag_overlap": 0.21,
+    "categories": [
+     "nature",
+     "plants",
+     "trees",
+     "collection: pine_forest"
+    ],
+    "tags": [
+     "fir",
+     "tree",
+     "geometry nodes",
+     "woodland",
+     "needles",
+     "branches",
+     "environment",
+     "coniferous",
+     "plants",
+     "forest",
+     "tall",
+     "trunk"
+    ],
+    "dimensions_mm": [
+     26732.96093940735,
+     6541.954040527344,
+     19267.957717180252
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Rob Tuytel",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/fir_tree_01",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/fir_tree_01.png",
+    "noun_match": true
+   },
+   {
+    "slug": "fir_sapling",
+    "name": "Fir Sapling",
+    "score": 0.511,
+    "search_score": 0.55,
+    "tag_overlap": 0.21,
+    "categories": [
+     "nature",
+     "plants",
+     "trees",
+     "collection: pine_forest"
+    ],
+    "tags": [
+     "fir",
+     "sapling",
+     "small",
+     "tree",
+     "needles",
+     "woodland",
+     "branches",
+     "natural",
+     "green",
+     "environment",
+     "coniferous"
+    ],
+    "dimensions_mm": [
+     2742.7279949188232,
+     826.4130651950836,
+     1300.737977027893
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Rob Tuytel",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/fir_sapling",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/fir_sapling.png",
+    "noun_match": true
+   },
+   {
+    "slug": "pine_sapling_small",
+    "name": "Pine Sapling Small",
+    "score": 0.509,
+    "search_score": 0.547,
+    "tag_overlap": 0.21,
+    "categories": [
+     "nature",
+     "plants",
+     "trees",
+     "collection: pine_forest"
+    ],
+    "tags": [
+     "needles",
+     "tree",
+     "pine",
+     "woodland",
+     "branches",
+     "environment",
+     "coniferous",
+     "plants",
+     "sapling",
+     "trunk",
+     "bark",
+     "foliage"
+    ],
+    "dimensions_mm": [
+     2642.0599818229675,
+     770.349532365799,
+     1298.9574084058404
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Rob Tuytel",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/pine_sapling_small",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/pine_sapling_small.png",
+    "noun_match": true
+   },
+   {
+    "slug": "fir_sapling_medium",
+    "name": "Fir Sapling Medium",
+    "score": 0.503,
+    "search_score": 0.537,
+    "tag_overlap": 0.21,
+    "categories": [
+     "plants",
+     "nature",
+     "trees",
+     "collection: pine_forest"
+    ],
+    "tags": [
+     "fir",
+     "sapling",
+     "medium",
+     "needles",
+     "woodland",
+     "branches",
+     "environment",
+     "coniferous",
+     "tree",
+     "plants",
+     "foliage",
+     "geometry nodes"
+    ],
+    "dimensions_mm": [
+     26091.576099395752,
+     5434.919834136963,
+     9163.89086842537
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Rob Tuytel",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/fir_sapling_medium",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/fir_sapling_medium.png",
+    "noun_match": true
+   }
+  ],
+  "fit": "possible"
+ },
+ "SH-29": {
+  "type": "models",
+  "query": "Seamless tileable texture straight-on flat even lighting no",
+  "shortlisted_at": "2026-12-13T16:47:30Z",
+  "candidates": [
+   {
+    "slug": "mountainside",
+    "name": "Mountainside",
+    "score": 0.398,
+    "search_score": 0.458,
+    "tag_overlap": 0.0,
+    "categories": [
+     "nature",
+     "rocks",
+     "collection: verdant_trail"
+    ],
+    "tags": [
+     "cliff",
+     "rock face",
+     "formation",
+     "landscape",
+     "geology",
+     "rock",
+     "weathered",
+     "lichen",
+     "rocky surface",
+     "boulder",
+     "terrain",
+     "mountain"
+    ],
+    "dimensions_mm": [
+     10214.37692642212,
+     5254.634857177734,
+     10526.674702763557
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Dario Barresi",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/mountainside",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/mountainside.png",
+    "noun_match": false
+   },
+   {
+    "slug": "moon_rock_07",
+    "name": "Moon Rock 07",
+    "score": 0.394,
+    "search_score": 0.409,
+    "tag_overlap": 0.11,
+    "categories": [
+     "rocks",
+     "collection: moon",
+     "nature"
+    ],
+    "tags": [
+     "rough texture",
+     "lunar",
+     "dirty",
+     "regolith",
+     "dusted",
+     "extraterrestrial",
+     "space"
+    ],
+    "dimensions_mm": [
+     96.8347117304802,
+     73.83224368095398,
+     60.427604243159294
+    ],
+    "max_resolution": [
+     16384,
+     16384
+    ],
+    "authors": [
+     "Greg Zaal",
+     "Rico Cilliers",
+     "Jenelle van Heerden"
+    ],
+    "url": "https://polyhaven.com/a/moon_rock_07",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/moon_rock_07.png",
+    "noun_match": true
+   },
+   {
+    "slug": "mounted_fluorescent_lights",
+    "name": "Mounted Fluorescent Lights",
+    "score": 0.393,
+    "search_score": 0.408,
+    "tag_overlap": 0.11,
+    "categories": [
+     "collection: project_lighthouse",
+     "lighting",
+     "industrial"
+    ],
+    "tags": [
+     "workshop",
+     "fluorescent_tube",
+     "utility_lighting",
+     "garage_light",
+     "workshop_light",
+     "shed",
+     "garage"
+    ],
+    "dimensions_mm": [
+     912.1809005737305,
+     645.4365849494934,
+     35.35318718786584
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Ulan Cabanilla"
+    ],
+    "url": "https://polyhaven.com/a/mounted_fluorescent_lights",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/mounted_fluorescent_lights.png",
+    "noun_match": true
+   },
+   {
+    "slug": "moon_rock_04",
+    "name": "Moon Rock 04",
+    "score": 0.389,
+    "search_score": 0.402,
+    "tag_overlap": 0.11,
+    "categories": [
+     "rocks",
+     "collection: moon",
+     "nature"
+    ],
+    "tags": [
+     "rough texture",
+     "lunar",
+     "dirty",
+     "regolith",
+     "dusted",
+     "extraterrestrial",
+     "space"
+    ],
+    "dimensions_mm": [
+     119.77694556117058,
+     173.899844288826,
+     53.921069484204054
+    ],
+    "max_resolution": [
+     16384,
+     16384
+    ],
+    "authors": [
+     "Greg Zaal",
+     "Rico Cilliers",
+     "Jenelle van Heerden"
+    ],
+    "url": "https://polyhaven.com/a/moon_rock_04",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/moon_rock_04.png",
+    "noun_match": true
+   },
+   {
+    "slug": "security_light",
+    "name": "Security Light",
+    "score": 0.388,
+    "search_score": 0.401,
+    "tag_overlap": 0.11,
+    "categories": [
+     "lighting",
+     "industrial",
+     "collection: hidden_alley"
+    ],
+    "tags": [
+     "outdoor",
+     "exterior",
+     "alleyway",
+     "entrance",
+     "infrastructure"
+    ],
+    "dimensions_mm": [
+     323.14473390579224,
+     417.2230511903763,
+     530.9766530990601
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Maximilian Schuster"
+    ],
+    "url": "https://polyhaven.com/a/security_light",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/security_light.png",
+    "noun_match": true
+   },
+   {
+    "slug": "moon_rock_06",
+    "name": "Moon Rock 06",
+    "score": 0.386,
+    "search_score": 0.398,
+    "tag_overlap": 0.11,
+    "categories": [
+     "rocks",
+     "collection: moon",
+     "nature"
+    ],
+    "tags": [
+     "rough texture",
+     "lunar",
+     "dirty",
+     "regolith",
+     "dusted",
+     "extraterrestrial",
+     "space"
+    ],
+    "dimensions_mm": [
+     85.80135554075241,
+     91.83185920119286,
+     55.31582306139171
+    ],
+    "max_resolution": [
+     16384,
+     16384
+    ],
+    "authors": [
+     "Greg Zaal",
+     "Jenelle van Heerden",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/moon_rock_06",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/moon_rock_06.png",
+    "noun_match": true
+   }
+  ],
+  "fit": "none"
+ },
+ "LN-05": {
+  "type": "models",
+  "query": "Leaf-card texture atlas London plane trees | eight clusters large maple-like leaves | plus two patches mottled peeling bark",
+  "shortlisted_at": "2026-12-13T16:47:33Z",
+  "candidates": [
+   {
+    "slug": "jacaranda_tree",
+    "name": "Jacaranda Tree",
+    "score": 0.516,
+    "search_score": 0.563,
+    "tag_overlap": 0.2,
+    "categories": [
+     "nature",
+     "plants",
+     "trees",
+     "collection: verdant_trail"
+    ],
+    "tags": [
+     "tree",
+     "natural",
+     "nature",
+     "green",
+     "plant",
+     "outdoor",
+     "leaf",
+     "botany",
+     "leaves",
+     "forest",
+     "jungle",
+     "foliage"
+    ],
+    "dimensions_mm": [
+     24169.849395751953,
+     18028.766632080078,
+     19829.095542430878
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Rob Tuytel",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/jacaranda_tree",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/jacaranda_tree.png",
+    "noun_match": true
+   },
+   {
+    "slug": "bark_debris_01",
+    "name": "Bark Debris 01",
+    "score": 0.487,
+    "search_score": 0.576,
+    "tag_overlap": 0.05,
+    "categories": [
+     "nature",
+     "ground cover",
+     "plants",
+     "collection: namaqualand"
+    ],
+    "tags": [
+     "karoo",
+     "desert",
+     "dry",
+     "dead tree",
+     "stick"
+    ],
+    "dimensions_mm": [
+     1209.9905610084534,
+     674.5080053806305,
+     112.16003447771072
+    ],
+    "max_resolution": [
+     16384,
+     16384
+    ],
+    "authors": [
+     "Greg Zaal",
+     "Jenelle van Heerden"
+    ],
+    "url": "https://polyhaven.com/a/bark_debris_01",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/bark_debris_01.png",
+    "noun_match": false
+   },
+   {
+    "slug": "tree_stump_02",
+    "name": "Tree Stump 02",
+    "score": 0.479,
+    "search_score": 0.487,
+    "tag_overlap": 0.25,
+    "categories": [
+     "nature",
+     "plants",
+     "ground cover",
+     "trees",
+     "collection: pine_forest"
+    ],
+    "tags": [
+     "woodland",
+     "tree",
+     "stump",
+     "dead",
+     "environment",
+     "trunk",
+     "bark",
+     "forest",
+     "natural",
+     "forest floor",
+     "dry",
+     "dead tree"
+    ],
+    "dimensions_mm": [
+     1521.6976404190063,
+     1392.5331234931946,
+     522.0921486616135
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/tree_stump_02",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/tree_stump_02.png",
+    "noun_match": true
+   },
+   {
+    "slug": "root_cluster_01",
+    "name": "Root Cluster 01",
+    "score": 0.474,
+    "search_score": 0.537,
+    "tag_overlap": 0.1,
+    "categories": [
+     "nature",
+     "collection: verdant_trail",
+     "plants",
+     "ground cover"
+    ],
+    "tags": [
+     "root",
+     "tree",
+     "forest",
+     "foliage",
+     "bark",
+     "nature",
+     "plant",
+     "leaves",
+     "environment"
+    ],
+    "dimensions_mm": [
+     4122.708559036255,
+     2682.776689529419,
+     1509.2801377177238
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Jenelle van Heerden",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/root_cluster_01",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/root_cluster_01.png",
+    "noun_match": false
+   },
+   {
+    "slug": "island_tree_01",
+    "name": "Island Tree 01",
+    "score": 0.472,
+    "search_score": 0.495,
+    "tag_overlap": 0.2,
+    "categories": [
+     "nature",
+     "plants",
+     "trees",
+     "collection: verdant_trail"
+    ],
+    "tags": [
+     "tree",
+     "natural",
+     "nature",
+     "green",
+     "plant",
+     "outdoor",
+     "leaf",
+     "botany",
+     "leaves",
+     "forest",
+     "bush",
+     "jungle"
+    ],
+    "dimensions_mm": [
+     12464.419603347778,
+     4818.506717681885,
+     5027.44660153985
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Rob Tuytel",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/island_tree_01",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/island_tree_01.png",
+    "noun_match": true
+   },
+   {
+    "slug": "island_tree_03",
+    "name": "Island Tree 03",
+    "score": 0.46,
+    "search_score": 0.477,
+    "tag_overlap": 0.2,
+    "categories": [
+     "nature",
+     "plants",
+     "trees"
+    ],
+    "tags": [
+     "tree",
+     "natural",
+     "nature",
+     "green",
+     "plant",
+     "outdoor",
+     "leaf",
+     "botany",
+     "leaves",
+     "forest",
+     "bush",
+     "jungle"
+    ],
+    "dimensions_mm": [
+     8489.88127708435,
+     2913.232445716858,
+     2615.518140606582
+    ],
+    "max_resolution": [
+     8192,
+     8192
+    ],
+    "authors": [
+     "Rob Tuytel",
+     "Rico Cilliers"
+    ],
+    "url": "https://polyhaven.com/a/island_tree_03",
+    "licence": "CC0 1.0 (public domain)",
+    "thumb": "sourcing/polyhaven/thumbs/island_tree_03.png",
+    "noun_match": true
+   }
+  ],
+  "fit": "possible"
  }
 }

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T16:43:21Z",
+ "generated": "2026-12-13T16:47:34Z",
  "note": "Top candidates per asset, strong and possible fits only; bespoke artwork and approved assets are left out.",
  "batches": [
   {
@@ -242,6 +242,84 @@
    "title": "London high street",
    "items": [
     {
+     "id": "LN-05",
+     "group": "Trees and vegetation",
+     "replaces": "Lollipop trees",
+     "usedBy": "LN",
+     "type": "models",
+     "fit": "possible",
+     "alternate_default": false,
+     "query": "Leaf-card texture atlas London plane trees | eight clusters large maple-like leaves | plus two patches mottled peeling bark",
+     "candidates": [
+      {
+       "slug": "jacaranda_tree",
+       "name": "Jacaranda Tree",
+       "score": 0.516,
+       "thumb": "sourcing/polyhaven/thumbs/jacaranda_tree.png",
+       "url": "https://polyhaven.com/a/jacaranda_tree",
+       "dimensions_mm": [
+        24169.849395751953,
+        18028.766632080078,
+        19829.095542430878
+       ],
+       "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+       ],
+       "categories": [
+        "nature",
+        "plants",
+        "trees",
+        "collection: verdant_trail"
+       ]
+      },
+      {
+       "slug": "tree_stump_02",
+       "name": "Tree Stump 02",
+       "score": 0.479,
+       "thumb": "sourcing/polyhaven/thumbs/tree_stump_02.png",
+       "url": "https://polyhaven.com/a/tree_stump_02",
+       "dimensions_mm": [
+        1521.6976404190063,
+        1392.5331234931946,
+        522.0921486616135
+       ],
+       "authors": [
+        "Rob Tuytel"
+       ],
+       "categories": [
+        "nature",
+        "plants",
+        "ground cover",
+        "trees",
+        "collection: pine_forest"
+       ]
+      },
+      {
+       "slug": "island_tree_01",
+       "name": "Island Tree 01",
+       "score": 0.472,
+       "thumb": "sourcing/polyhaven/thumbs/island_tree_01.png",
+       "url": "https://polyhaven.com/a/island_tree_01",
+       "dimensions_mm": [
+        12464.419603347778,
+        4818.506717681885,
+        5027.44660153985
+       ],
+       "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+       ],
+       "categories": [
+        "nature",
+        "plants",
+        "trees",
+        "collection: verdant_trail"
+       ]
+      }
+     ]
+    },
+    {
      "id": "LN-01",
      "group": "Architectural materials",
      "replaces": "Brick walls (procedural 'brick' set)",
@@ -392,6 +470,7 @@
     }
    ],
    "approve_lines": [
+    "LN-05 = jacaranda_tree @2k",
     "LN-01 = yellow_bricks @2k",
     "LN-02 = medieval_blocks_06 @2k"
    ]
@@ -1144,6 +1223,161 @@
    "location": "shared",
    "title": "Shared (used in several locations)",
    "items": [
+    {
+     "id": "SH-27",
+     "group": "Trees and vegetation",
+     "replaces": "Lollipop tree canopies",
+     "usedBy": "WD, TN, LN",
+     "type": "models",
+     "fit": "possible",
+     "alternate_default": false,
+     "query": "Leaf-card texture atlas game trees | eight clusters oak | beech",
+     "candidates": [
+      {
+       "slug": "jacaranda_tree",
+       "name": "Jacaranda Tree",
+       "score": 0.514,
+       "thumb": "sourcing/polyhaven/thumbs/jacaranda_tree.png",
+       "url": "https://polyhaven.com/a/jacaranda_tree",
+       "dimensions_mm": [
+        24169.849395751953,
+        18028.766632080078,
+        19829.095542430878
+       ],
+       "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+       ],
+       "categories": [
+        "nature",
+        "plants",
+        "trees",
+        "collection: verdant_trail"
+       ]
+      },
+      {
+       "slug": "island_tree_01",
+       "name": "Island Tree 01",
+       "score": 0.482,
+       "thumb": "sourcing/polyhaven/thumbs/island_tree_01.png",
+       "url": "https://polyhaven.com/a/island_tree_01",
+       "dimensions_mm": [
+        12464.419603347778,
+        4818.506717681885,
+        5027.44660153985
+       ],
+       "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+       ],
+       "categories": [
+        "nature",
+        "plants",
+        "trees",
+        "collection: verdant_trail"
+       ]
+      },
+      {
+       "slug": "island_tree_03",
+       "name": "Island Tree 03",
+       "score": 0.48,
+       "thumb": "sourcing/polyhaven/thumbs/island_tree_03.png",
+       "url": "https://polyhaven.com/a/island_tree_03",
+       "dimensions_mm": [
+        8489.88127708435,
+        2913.232445716858,
+        2615.518140606582
+       ],
+       "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+       ],
+       "categories": [
+        "nature",
+        "plants",
+        "trees"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "SH-28",
+     "group": "Trees and vegetation",
+     "replaces": "Cone trees",
+     "usedBy": "WD, TN",
+     "type": "models",
+     "fit": "possible",
+     "alternate_default": false,
+     "query": "Leaf-card texture atlas conifer branches | Scots pine yew sprays | even lighting",
+     "candidates": [
+      {
+       "slug": "pine_tree_01",
+       "name": "Pine Tree 01",
+       "score": 0.53,
+       "thumb": "sourcing/polyhaven/thumbs/pine_tree_01.png",
+       "url": "https://polyhaven.com/a/pine_tree_01",
+       "dimensions_mm": [
+        26719.930171966553,
+        1300.55171251297,
+        17577.758572995663
+       ],
+       "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+       ],
+       "categories": [
+        "nature",
+        "plants",
+        "trees",
+        "collection: pine_forest"
+       ]
+      },
+      {
+       "slug": "pine_sapling_medium",
+       "name": "Pine Sapling Medium",
+       "score": 0.518,
+       "thumb": "sourcing/polyhaven/thumbs/pine_sapling_medium.png",
+       "url": "https://polyhaven.com/a/pine_sapling_medium",
+       "dimensions_mm": [
+        22793.24197769165,
+        5462.29362487793,
+        11513.279110193253
+       ],
+       "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+       ],
+       "categories": [
+        "nature",
+        "plants",
+        "trees",
+        "collection: pine_forest"
+       ]
+      },
+      {
+       "slug": "fir_tree_01",
+       "name": "Fir Tree 01",
+       "score": 0.517,
+       "thumb": "sourcing/polyhaven/thumbs/fir_tree_01.png",
+       "url": "https://polyhaven.com/a/fir_tree_01",
+       "dimensions_mm": [
+        26732.96093940735,
+        6541.954040527344,
+        19267.957717180252
+       ],
+       "authors": [
+        "Rob Tuytel",
+        "Rico Cilliers"
+       ],
+       "categories": [
+        "nature",
+        "plants",
+        "trees",
+        "collection: pine_forest"
+       ]
+      }
+     ]
+    },
     {
      "id": "SH-10",
      "group": "Trees and vegetation",
@@ -2237,6 +2471,8 @@
     }
    ],
    "approve_lines": [
+    "SH-27 = jacaranda_tree @2k",
+    "SH-28 = pine_tree_01 @2k",
     "SH-10 = jolcham_oak_bark_01 @2k",
     "SH-56 = painted_wooden_bench @2k",
     "SH-55 = street_lamp_01 @2k",

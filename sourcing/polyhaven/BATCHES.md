@@ -1,6 +1,6 @@
 # Poly Haven approval batches
 
-Generated 2026-12-13T16:43:21Z. Review on the preview's batch page (preview/batches.html): untick or switch candidates, then one button opens the approval issue for the whole batch.
+Generated 2026-12-13T16:47:34Z. Review on the preview's batch page (preview/batches.html): untick or switch candidates, then one button opens the approval issue for the whole batch.
 
 ## Mexican market (3 assets)
 
@@ -10,10 +10,11 @@ Generated 2026-12-13T16:43:21Z. Review on the preview's batch page (preview/batc
 | MX-04 | Ground materials | Roof and floor tiles | [Terracotta Floor Tiles](https://polyhaven.com/a/terracotta_floor_tiles) (0.77) | strong | [Patterned Terracotta Tiling](https://polyhaven.com/a/patterned_terracotta_tiling), [Brown Floor Tilles](https://polyhaven.com/a/brown_floor_tiles) |
 | MX-14 | Skies (HDRI) | Procedural sky (clear) | [Kloofendal 43d Clear (Pure Sky)](https://polyhaven.com/a/kloofendal_43d_clear_puresky) (0.72) | strong | [Pizzo Pernice (Pure Sky)](https://polyhaven.com/a/pizzo_pernice_puresky), [Qwantani Noon (Pure Sky)](https://polyhaven.com/a/qwantani_noon_puresky) |
 
-## London high street (2 assets)
+## London high street (3 assets)
 
 | ID | Group | Replaces | Top candidate | Fit | Alternatives |
 | --- | --- | --- | --- | --- | --- |
+| LN-05 | Trees and vegetation | Lollipop trees | [Jacaranda Tree](https://polyhaven.com/a/jacaranda_tree) (0.52) | possible | [Tree Stump 02](https://polyhaven.com/a/tree_stump_02), [Island Tree 01](https://polyhaven.com/a/island_tree_01) |
 | LN-01 | Architectural materials | Brick walls (procedural 'brick' set) | [Yellow Bricks](https://polyhaven.com/a/yellow_bricks) (0.60) | possible | [Yellow Brick](https://polyhaven.com/a/yellow_brick), [Yellow Stone Wall](https://polyhaven.com/a/yellow_stone_wall) |
 | LN-02 | Architectural materials | Stone dressings, banks | [Medieval Blocks 06](https://polyhaven.com/a/medieval_blocks_06) (0.55) | possible | [Stone Brick Wall 001](https://polyhaven.com/a/stone_brick_wall_001), [Medieval Blocks 03](https://polyhaven.com/a/medieval_blocks_03) |
 
@@ -42,10 +43,12 @@ Generated 2026-12-13T16:43:21Z. Review on the preview's batch page (preview/batc
 | TN-02 | Architectural materials | Town centre stone buildings | [Stone Block Wall](https://polyhaven.com/a/stone_block_wall) (0.58) | possible | [Medieval Blocks 06](https://polyhaven.com/a/medieval_blocks_06), [Stone Wall 05](https://polyhaven.com/a/stone_wall_05) |
 | TN-03 | Architectural materials | Rendered houses | [Concrete Wall 001](https://polyhaven.com/a/concrete_wall_001) (0.48) | possible | [Beige Wall 002](https://polyhaven.com/a/beige_wall_002), [Beige Wall 001](https://polyhaven.com/a/beige_wall_001) |
 
-## Shared (used in several locations) (15 assets)
+## Shared (used in several locations) (17 assets)
 
 | ID | Group | Replaces | Top candidate | Fit | Alternatives |
 | --- | --- | --- | --- | --- | --- |
+| SH-27 | Trees and vegetation | Lollipop tree canopies | [Jacaranda Tree](https://polyhaven.com/a/jacaranda_tree) (0.51) | possible | [Island Tree 01](https://polyhaven.com/a/island_tree_01), [Island Tree 03](https://polyhaven.com/a/island_tree_03) |
+| SH-28 | Trees and vegetation | Cone trees | [Pine Tree 01](https://polyhaven.com/a/pine_tree_01) (0.53) | possible | [Pine Sapling Medium](https://polyhaven.com/a/pine_sapling_medium), [Fir Tree 01](https://polyhaven.com/a/fir_tree_01) |
 | SH-10 | Trees and vegetation | Tree trunks | [Jolcham Oak Bark 01](https://polyhaven.com/a/jolcham_oak_bark_01) (0.72) | strong | [Bark Brown 02](https://polyhaven.com/a/bark_brown_02), [Bark Brown 01](https://polyhaven.com/a/bark_brown_01) |
 | SH-56 | Benches and street furniture | Box benches | [Painted Wooden Bench](https://polyhaven.com/a/painted_wooden_bench) (0.52) | possible | [Modular Street Seating](https://polyhaven.com/a/modular_street_seating), [Wooden Picnic Table](https://polyhaven.com/a/wooden_picnic_table) |
 | SH-55 | Benches and street furniture | Lamp posts (London style and others) | [Street Lamp 01](https://polyhaven.com/a/street_lamp_01) (0.59) | strong | [Street Lamp 02](https://polyhaven.com/a/street_lamp_02), [Vintage Oil Lamp](https://polyhaven.com/a/vintage_oil_lamp) |
