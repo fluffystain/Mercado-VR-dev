@@ -1,30 +1,27 @@
 # Model candidates from other libraries
 
-Generated 2026-12-13T18:04:45Z by tools/sourcing/models.py. Licences: CC0 and CC BY only (CC BY-SA flagged).
+Generated 2026-12-13T18:09:20Z by tools/sourcing/models.py. Licences: CC0 and CC BY only (CC BY-SA flagged).
 
 ## Birds
 
 | Slot | Candidate | Supplier | Creator | Licence | Triangles | Textures | Rig / clips | Size |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | SH-BIRD-PIGEON | [Pigeon](https://sketchfab.com/3d-models/none-5884a0f5200c44ceaa7d0399bea577f9) | sketchfab | FourthGreen | CC BY 4.0 | 1482 | 1 | 1 clips | 0.5 MB |
+| SH-BIRD-PIGEON | [Pigeon](https://vinish.dev/free-3d-models/birds) | vinish.dev | vinish.dev | CC BY 4.0 | 46062 | 7 | 53 bones / 6 clips | 2.3 MB |
+| SH-BIRD-PIGEON | [Demo pigeon](https://sketchfab.com/3d-models/none-869b3e61e59f415a870fb1c63d2e7e1c) | sketchfab | Roeland Van Sichem De Combe | CC BY 4.0 | 7686 | 4 | 0 clips | 0.7 MB |
 | SH-BIRD-PIGEON | [Animated Bird, Pigeon](https://sketchfab.com/3d-models/none-797d27b68af3453e865149435df6aa30) | sketchfab | dudecon | CC BY 4.0 | 710 | 1 | 5 clips | 2.8 MB |
-| SH-BIRD-PIGEON | [Musician Cucurrucucu](https://sketchfab.com/3d-models/none-f349a34377ce41a5988743ce360f5144) | sketchfab | orqgamer | CC BY 4.0 | 14328 | 1 | 1 clips | 1.4 MB |
-| SH-BIRD-PIGEON | [Download Beatdown City Survivors For PC](https://sketchfab.com/3d-models/none-58dfde2df4894ce59a95127398bf5544) | sketchfab | RudeViper1553 | CC BY 4.0 | 2860 | 1 | 4 clips | 1.2 MB |
+| SH-BIRD-SMALL | [House Sparrow](https://vinish.dev/free-3d-models/birds) | vinish.dev | vinish.dev | CC BY 4.0 | 47279 | 7 | 52 bones / 6 clips | 2.3 MB |
+| SH-BIRD-SMALL | [Crow](https://vinish.dev/free-3d-models/birds) | vinish.dev | vinish.dev | CC BY 4.0 | 52495 | 7 | 52 bones / 6 clips | 2.6 MB |
+| SH-BIRD-SMALL | [African ostrich (Revised version)](https://sketchfab.com/3d-models/none-0999e676453e4562a7777cd006125738) | sketchfab | Andrey | CC BY 4.0 | 159261 | 5 | 1 clips | 24.9 MB |
 | SH-BIRD-SMALL | [Lowpoly bird (Robin)](https://sketchfab.com/3d-models/none-e8083fd21a73438ca67b90307e6931e5) | sketchfab | Poliko | CC BY 4.0 | 454 | 1 | 1 clips | 1.2 MB |
-| SH-BIRD-SMALL | [Bat](https://sketchfab.com/3d-models/none-28af38de4d2c401d809148c7f63a73f9) | sketchfab | matisosanimation | CC BY 4.0 | 5232 | 2 | 1 clips | 1.2 MB |
-| SH-BIRD-SMALL | [LowPoly humming-bird animated](https://sketchfab.com/3d-models/none-abc35c5c30fc44c282188c3065a6daf0) | sketchfab | alexi.smnd | CC BY 4.0 | 2032 | 2 | 1 clips | 0.8 MB |
-| SH-BIRD-SMALL | [Sparrow - Quirky Series](https://sketchfab.com/3d-models/none-289e7db66cfa45fbbe7624b8f48f6c8c) | sketchfab | Omabuarts Studio | CC BY 4.0 | 2006 | 1 | 18 clips | 0.4 MB |
 
 ## Animals
 
 | Slot | Candidate | Supplier | Creator | Licence | Triangles | Textures | Rig / clips | Size |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SH-DOG | [Christmas Pit](https://sketchfab.com/3d-models/none-63347bd2324b40d1b62d1e762c362399) | sketchfab | ghosttacticsb03 | CC BY 4.0 | 50000 | 3 | 6 clips | 13.7 MB |
 | SH-DOG | [Free Shar Pei Animated Dog](https://sketchfab.com/3d-models/none-ed151fd59a894b3290d9eee3f716f0bf) | sketchfab | Artsiom Savelyeu | CC BY 4.0 | 3440 | 1 | 3 clips | 0.8 MB |
-| SH-DOG | [Terror Engine - Decayed](https://sketchfab.com/3d-models/none-4792f83017064239b0d6a902d5266e9b) | sketchfab | Jazba | CC BY 4.0 | 4968 | 4 | 5 clips | 7.3 MB |
-| SH-DOG | [Terror Engine - Medusa](https://sketchfab.com/3d-models/none-ca8cb5485de84c4ea4642240ea8307fc) | sketchfab | Jazba | CC BY 4.0 | 19904 | 2 | 5 clips | 9.1 MB |
-| SH-DOG | [Slendytubbies III - Unit 437](https://sketchfab.com/3d-models/none-33bcbc4e444744ddb63926269c1eff71) | sketchfab | Jazba | CC BY 4.0 | 5491 | 3 | 5 clips | 10.6 MB |
-| SH-SQUIRREL | [Chipmunk_LowPoly](https://sketchfab.com/3d-models/none-75fe529fa9054e628c663a37ac3435ee) | sketchfab | P-Vi.Art | CC BY 4.0 | 3658 | 0 | 0 clips | 0.2 MB |
-| SH-SQUIRREL | [Captain Nutbeard The Squirrel Pirate](https://sketchfab.com/3d-models/none-e5593a55f4a34b83937722fb010c29c7) | sketchfab | Ar3Designer | CC BY 4.0 | 120000 | 1 | 0 clips | 7.8 MB |
+| SH-DOG | [Lowpoly Dogs for background props](https://sketchfab.com/3d-models/none-876367539de44a1daa0ef13bda77c76d) | sketchfab | TrentPierce | CC BY 4.0 | 113846 | 11 | 0 clips | 10.3 MB |
 
 ## Vehicles
 
@@ -34,33 +31,33 @@ Generated 2026-12-13T18:04:45Z by tools/sourcing/models.py. Licences: CC0 and CC
 | SH-59 | [Bicycle](https://sketchfab.com/3d-models/none-25aa85eeba944baea33ce5cde985ca49) | sketchfab | Lyskilde | CC BY 4.0 | 20864 | 6 | 0 clips | 12.2 MB |
 | SH-59 | [Bicycle](https://sketchfab.com/3d-models/none-197dd882a69846e0825e80566996cbba) | sketchfab | TheDrone | CC BY 4.0 | 39940 | 6 | 0 clips | 4.7 MB |
 | SH-59 | [Vintage Bicycle](https://sketchfab.com/3d-models/none-1795f6e907634afda88fdaf45f67b279) | sketchfab | VladNeko | CC BY 4.0 | 49587 | 14 | 0 clips | 35.6 MB |
-| SH-58 | [Car Workshop](https://sketchfab.com/3d-models/none-36e7035eeccc4a98bfad7738e9221740) | sketchfab | FenixST | CC BY 4.0 | 2403 | 9 | 0 clips | 66.7 MB |
-| SH-58 | [Cartoon Lowpoly Small City Free Pack](https://sketchfab.com/3d-models/none-edd1c604e1e045a0a2a552ddd9a293e6) | sketchfab | antonmoek | CC BY 4.0 | 36930 | 1 | 0 clips | 3.1 MB |
-| SH-58 | [LOWPOLY STYLİZED GHETTO CİTY PACK](https://sketchfab.com/3d-models/none-837d0d13a7224ea5a08b1fdc83bef432) | sketchfab | canakdemir | CC BY 4.0 | 5425 | 6 | 0 clips | 1.9 MB |
-| SH-58 | [Free Low Poly Simple Urban City 3D Asset Pack](https://sketchfab.com/3d-models/none-310c806355814c3794f5e3022b38db85) | sketchfab | Syoma Pozdeev | CC BY 4.0 | 37780 | 1 | 0 clips | 2.6 MB |
+| SH-58 | [2013 Suzuki WagonR](https://sketchfab.com/3d-models/none-71112627f42342099ff95b59e7532663) | sketchfab | BHP3D | CC BY 4.0 | 72729 | 15 | 0 clips | 8.4 MB |
+| SH-58 | [2016 Volkswagen Polo](https://sketchfab.com/3d-models/none-bab77902c638427bb85e68b6762a481f) | sketchfab | BHP3D | CC BY 4.0 | 179345 | 24 | 0 clips | 14.8 MB |
+| SH-58 | [2020 Maruti Suzuki Alto 800](https://sketchfab.com/3d-models/none-dad66ee4a05a4f51bd0b9bf64ba6d4ef) | sketchfab | BHP3D | CC BY 4.0 | 633969 | 12 | 0 clips | 24.2 MB |
+| SH-58 | [2016 Maruti Suzuki Alto K10](https://sketchfab.com/3d-models/none-e45dbd5e86df4090abf1651e74447e1f) | sketchfab | BHP3D | CC BY 4.0 | 604441 | 20 | 0 clips | 27.6 MB |
 
 ## Street furniture
 
 | Slot | Candidate | Supplier | Creator | Licence | Triangles | Textures | Rig / clips | Size |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SH-56 | [Park bench (Game ready)](https://sketchfab.com/3d-models/none-fd4d821a9e5f46cab786d4530133fc30) | sketchfab | PT34 | CC BY 4.0 | 1952 | 3 | 0 clips | 8.6 MB |
 | SH-56 | [Park Bench](https://sketchfab.com/3d-models/none-2ee2bc87756d4bf0932d83ab860ddb8f) | sketchfab | RBG_illustrations | CC BY 4.0 | 2924 | 6 | 0 clips | 14.6 MB |
-| SH-56 | [Classic Park Bench (Low Poly)](https://sketchfab.com/3d-models/none-01a5b64427984632bb44242da3813bb1) | sketchfab | Berk Gedik | CC BY 4.0 | 4796 | 9 | 0 clips | 22.2 MB |
 | SH-56 | [Wooden Park Bench](https://sketchfab.com/3d-models/none-e53ad46c604c44e59a98bad27041cb19) | sketchfab | TheMadraver | CC BY 4.0 | 714 | 3 | 0 clips | 13.1 MB |
 | SH-56 | [Simple Park Bench](https://sketchfab.com/3d-models/none-378cd6e6f505493aa8e22f68db1cabec) | sketchfab | Pippa | CC BY 4.0 | 2864 | 3 | 0 clips | 2.8 MB |
-| SH-55 | [Low-Poly Lamp Post](https://sketchfab.com/3d-models/none-c466684e819a4428b6d8ed50537615e4) | sketchfab | Memorie | CC BY 4.0 | 1304 | 4 | 0 clips | 2.2 MB |
-| SH-55 | [Victorian Lamp Post #2](https://sketchfab.com/3d-models/none-c4c987c8e9c24969964749f1312ca3e1) | sketchfab | overburn401 | CC BY 4.0 | 6911 | 1 | 0 clips | 0.5 MB |
 | SH-55 | [Vintage lamp post](https://sketchfab.com/3d-models/none-56f6dcb3865144cd84e049ca6a736fae) | sketchfab | dasmodal | CC BY 4.0 | 8170 | 6 | 0 clips | 21.0 MB |
 | SH-55 | [Street Lamp Winter](https://sketchfab.com/3d-models/none-0436d29dd2c44b74a27d4aee5f031796) | sketchfab | Adam.White | CC BY 4.0 | 13300 | 5 | 0 clips | 45.6 MB |
+| SH-55 | [Street lamp post with a light fixture](https://sketchfab.com/3d-models/none-8dc6e0e14e11483f84b7bc79621297c2) | sketchfab | mcbragin1 | CC BY 4.0 | 18200 | 3 | 0 clips | 2.2 MB |
+| SH-55 | [Street Lamp](https://sketchfab.com/3d-models/none-152055979ddd48669529f5d4f5f3543c) | sketchfab | Yni Viar | CC BY 4.0 | 800 | 10 | 0 clips | 9.9 MB |
 | SH-57 | [Android Phone - Xiaomi Redmi 9](https://sketchfab.com/3d-models/none-d7252504503247888784eed1af7f61b0) | sketchfab | Miguel Adão | CC BY 4.0 | 4896 | 12 | 1 clips | 5.9 MB |
-| SH-57 | [Phone Box Low](https://sketchfab.com/3d-models/none-6051df01fb0d4770ae6b42e35e6730bd) | sketchfab | Batuhan13 | CC BY 4.0 | 2774 | 11 | 0 clips | 24.9 MB |
-| SH-57 | [Trash Can](https://sketchfab.com/3d-models/none-f61aeec14ff441abb0f6add5485a2e90) | sketchfab | Lyskilde | CC BY 4.0 | 3920 | 6 | 0 clips | 4.5 MB |
-| SH-57 | [Japanese public phone](https://sketchfab.com/3d-models/none-ef8e005698264e48a7ba28e5738e6d7f) | sketchfab | javileria | CC BY 4.0 | 15638 | 6 | 0 clips | 32.7 MB |
+| SH-57 | [Litter Bin #3](https://sketchfab.com/3d-models/none-1497fe8531fe41249fea4d045d0b5b61) | sketchfab | aecoviz | CC BY 4.0 | 650 | 3 | 0 clips | 6.0 MB |
+| SH-57 | [Litter Bin #2d](https://sketchfab.com/3d-models/none-e3421c4732dc4cc180c9546cf7666361) | sketchfab | aecoviz | CC BY 4.0 | 542 | 3 | 0 clips | 5.6 MB |
+| SH-57 | [Litter Bin #2a](https://sketchfab.com/3d-models/none-dcdb7cdb649946e6be36538ce49ea414) | sketchfab | aecoviz | CC BY 4.0 | 542 | 3 | 0 clips | 5.6 MB |
 
 ## People
 
 | Slot | Candidate | Supplier | Creator | Licence | Triangles | Textures | Rig / clips | Size |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | NPC-ADULT | [Human 3D model scanned with iPhone X](https://sketchfab.com/3d-models/none-73e467dfc8a04914bb314a9410077858) | sketchfab | in3D | CC BY 4.0 | 37210 | 1 | 1 clips | 3.5 MB |
-| NPC-ADULT | [VSS (Vintorez)](https://sketchfab.com/3d-models/none-10246c957a6443fba40cf542a36a38cf) | sketchfab | Ivaskiv Grigory | CC BY 4.0 | 13705 | 6 | 2 clips | 11.3 MB |
-| NPC-ADULT | [Bearded man - Low poly animated](https://sketchfab.com/3d-models/none-5718a53d18a142f686b1d9f02a637773) | sketchfab | Agor_2012 | CC BY 4.0 | 3480 | 3 | 10 clips | 25.6 MB |
-| NPC-ADULT | [Animated Female Fighter 3D Model – Rigged & Game](https://sketchfab.com/3d-models/none-f346fbd5280c40348c269f167c797220) | sketchfab | Maryapro | CC BY 4.0 | 31758 | 15 | 1 clips | 7.6 MB |
+| NPC-ADULT | [Your College Girlfriend Rigged CC5 Character](https://sketchfab.com/3d-models/none-450c4d7006f1413caa82260edad9a057) | sketchfab | XRProfXR | CC BY 4.0 | 86149 | 35 | 1 clips | 205.1 MB |
+| NPC-ADULT | [Mixed Adult Male](https://sketchfab.com/3d-models/none-959e9362c0174bc4a7f065f207524906) | sketchfab | iDuntthinkso | CC BY 4.0 | 115308 | 24 | 0 clips | 20.8 MB |
+| NPC-ADULT | [Spider-man-far-from-home-black-suit](https://sketchfab.com/3d-models/none-cc72797c9b0e4978980c23abe10b9b0e) | sketchfab | nabhoneel2000 | CC BY 4.0 | 28781 | 2 | 0 clips | 22.7 MB |
