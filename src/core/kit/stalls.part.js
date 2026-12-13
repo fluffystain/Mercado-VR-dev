@@ -65,20 +65,25 @@ function getVendMat(){if(vendMat)return vendMat;const t=ctex(128,176,(g,w,h)=>{g
 function getMapMat(title='WOODLAND TRAILS'){if(mapMats[title])return mapMats[title];const t=ctex(256,160,(g,w,h)=>{g.fillStyle='#e9e4cf';g.fillRect(0,0,w,h);g.fillStyle='#7aa86a';g.fillRect(8,30,w-16,h-38);g.strokeStyle='#e0c040';g.lineWidth=5;g.beginPath();g.moveTo(128,150);g.lineTo(128,95);g.lineTo(90,70);g.lineTo(60,40);g.moveTo(128,95);g.lineTo(175,70);g.lineTo(200,55);g.stroke();g.fillStyle='#4a86c6';g.beginPath();g.arc(200,60,14,0,TAU);g.fill();g.fillStyle='#c62828';g.beginPath();g.arc(128,145,6,0,TAU);g.fill();g.fillStyle='#2a3a1a';g.font='bold '+(title.length>16?15:20)+'px Arial, sans-serif';g.textAlign='center';g.fillText(title,w/2,22);});
  return mapMats[title]=mat({map:t,roughness:.6});}
 const stalls=[];
+function __stallBody(model,cx,cz,ry){if(!__slotRoot.parent)scene.add(__slotRoot);const o=model.clone(true);o.position.set(cx,0,cz);o.rotation.y=ry;__slotRoot.add(o);}
 function stall(cx,cz,ry,type,opt={}){
  const P=mat4(cx,0,cz,0,ry,0),st=opt.style||'market',food=opt.food||type==='tacos'||type==='elotes';const tc=opt.tarpC||pick(TARPC);
+ /* MX-24: with a stall-body model (posts, rails, counter, legs, crates) those procedural parts are suppressed (kept hidden for the
+    original look); canopy, oilcloth, back panel, goods, collision and random numbers run exactly as before. */
+ const SB=st==='market'&&__ASSETS.hasModelSlots()&&__ASSETS.model('stallbody'),sup=f=>{if(!SB)return f();__VS.suppress++;try{return f();}finally{__VS.suppress--;}};
  let zone=zoneL(P,-1.75,1.75,-1.35,.27),foot=zoneL(P,-1.75,1.75,-1.3,1.55),vendorPos=wp(P,0,-.42),noVendor=false,frontZ=1.6,spotZ=1.9,spotX=[-.95,0,.95],goods=true;
  const table=()=>{if(food){wbox(P,M.plaster,-1.5,1.5,0,.86,.3,1.1,pick(['#c62828','#1565c0','#2e7d32']),1);put(B(3.1,.03,.9),M.steel,P,0,.875,.7);}
-  else{const hm=pick(M.hule);put(B(3,.04,.8),M.wood,P,0,.82,.7);put(B(3.06,.012,.86),hm,P,0,.846,.7);put(B(3.06,.34,.012),hm,P,0,.68,1.13);for(const s of[-1,1])put(B(.012,.34,.86),hm,P,s*1.53,.68,.7);
-   for(const lx of[-1.4,1.4])for(const lz of[.36,1.04])put(C(.018,.018,.82,5),M.steel,P,lx,.41,lz);}
-  for(const sx of[-1,1]){if(R()<.5)put(B(.55,.4,.42),M.crate,P,sx*1.35,.2,-.95);else put(B(.55,.32,.4),M.gloss,P,sx*1.35,.16,-.95,0,0,0,1,1,1,pick(['#c62828','#1565c0','#f9a825','#2e7d32']));
-   if(R()<.6)put(B(.55,.4,.42),M.crate,P,sx*1.35,.6,-.95,0,rr(-.15,.15),0);obsL(P,sx*1.35-.3,sx*1.35+.3,-1.2,-.7);}
+  else{const hm=pick(M.hule);sup(()=>put(B(3,.04,.8),M.wood,P,0,.82,.7));put(B(3.06,.012,.86),hm,P,0,.846,.7);put(B(3.06,.34,.012),hm,P,0,.68,1.13);for(const s of[-1,1])put(B(.012,.34,.86),hm,P,s*1.53,.68,.7);
+   sup(()=>{for(const lx of[-1.4,1.4])for(const lz of[.36,1.04])put(C(.018,.018,.82,5),M.steel,P,lx,.41,lz);});}
+  for(const sx of[-1,1]){sup(()=>{if(R()<.5)put(B(.55,.4,.42),M.crate,P,sx*1.35,.2,-.95);else put(B(.55,.32,.4),M.gloss,P,sx*1.35,.16,-.95,0,0,0,1,1,1,pick(['#c62828','#1565c0','#f9a825','#2e7d32']));
+   if(R()<.6)put(B(.55,.4,.42),M.crate,P,sx*1.35,.6,-.95,0,rr(-.15,.15),0);});obsL(P,sx*1.35-.3,sx*1.35+.3,-1.2,-.7);}
   put(B(.24,.16,.008),pick(priceMats),P,rr(-1.2,1.2),1.0,1.07,-.3,0,0);obsL(P,-1.53,1.53,.27,1.14);};
  const signBoard=(y,z)=>{if(opt.sign)put(B(2.2,.42,.05),signMat(opt.sign[0],opt.sign[1],opt.sign[2]),P,0,y,z);};
  if(st==='market'){
-  for(const[x,z,h]of[[-1.75,-1.3,2.55],[1.75,-1.3,2.55],[-1.75,1.55,2.2],[1.75,1.55,2.2]])put(C(.022,.022,h,6),M.steel,P,x,h/2,z);
+  sup(()=>{for(const[x,z,h]of[[-1.75,-1.3,2.55],[1.75,-1.3,2.55],[-1.75,1.55,2.2],[1.75,1.55,2.2]])put(C(.022,.022,h,6),M.steel,P,x,h/2,z);
   put(C(.02,.02,3.5,6),M.steel,P,0,2.18,1.55,0,0,Math.PI/2);put(C(.02,.02,3.5,6),M.steel,P,0,2.53,-1.3,0,0,Math.PI/2);
-  for(const x of[-1.75,1.75])put(C(.02,.02,2.88,6),M.steel,P,x,2.36,.12,Math.PI/2+.122);
+  for(const x of[-1.75,1.75])put(C(.02,.02,2.88,6),M.steel,P,x,2.36,.12,Math.PI/2+.122);});
+  if(SB)__stallBody(SB,cx,cz,ry);
   if(opt.tarp??R()<.55)put(CANOPY,M.tarp,P,0,2.43,.12,.122,0,0,1,1,1,tc);else put(CANOPY,pick(M.awn),P,0,2.43,.12,.122);
   table();put(C(.15,.13,.45,10),M.gloss,P,.6,.225,-.75,0,0,0,1,1,1,pick(['#c62828','#1565c0']));
   if(opt.back){put(B(3.5,1.95,.02),M.tarp,P,0,1.3,-1.32,0,0,0,1,1,1,tc);sightObs.push(obsL(P,-1.75,1.75,-1.36,-1.26,{sight:true}));}}

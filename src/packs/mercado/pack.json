@@ -388,6 +388,28 @@
       }
      }
     }
+   },
+   "stallbody": {
+    "id": "MX-24",
+    "lod1": 14,
+    "lod2": 32,
+    "materials": {
+     "steel": {
+      "color": "#8ab1ae",
+      "roughness": 0.62,
+      "metalness": 0.3
+     },
+     "wood": {
+      "color": "#d2bfa5",
+      "roughness": 0.88
+     },
+     "countertop": {
+      "color": "#ddcdb4",
+      "roughness": 0.82,
+      "polygonOffset": 2
+     }
+    },
+    "notes": "MX-24 stall body for style 'market' (posts, rails, counter, legs, rear crates). Named material groups steel / wood / countertop (the model's own palette: teal steel, pale timber). The oilcloth, canopy, back panel, goods and all collision stay procedural. SH-11 oak planks (triplanar) replace the wood colour once delivered."
    }
   },
   "environment": {

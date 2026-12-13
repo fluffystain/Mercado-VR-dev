@@ -1,7 +1,7 @@
 {
  "version": 1,
  "source": "docs/asset-manifest.csv",
- "count": 155,
+ "count": 158,
  "assets": [
   {
    "id": "SH-01",
@@ -2609,6 +2609,23 @@
    "also": ".ktx2 prefiltered",
    "width": 4096,
    "height": 2048
+  },
+  {
+   "id": "MX-24",
+   "pack": "mercado",
+   "category": "Prop",
+   "file": "packs/mercado/models/mx_stall_body.glb",
+   "usedBy": "MX",
+   "replaces": "Box-built stall posts, rails, counter and crates",
+   "size": "LOD0 6k / LOD1 2.5k / LOD2 0.8k tris (max 9k / 4k / 1.2k)",
+   "format": "glTF binary, Meshopt; untextured, three named material groups (steel, wood, countertop)",
+   "alpha": "No",
+   "lod": "LOD0/1/2",
+   "source": "ChatGPT programmatic geometry (not Meshy); spec art-src/packs/mercado/models/mx_stall_body.spec.json",
+   "priority": "P1",
+   "prompt": "See docs/briefs/BATCH-03-models.md, MX-24.",
+   "trisBudget": 6000,
+   "spec": "art-src/packs/mercado/models/mx_stall_body.spec.json"
   }
  ]
 }

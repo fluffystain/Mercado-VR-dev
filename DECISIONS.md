@@ -17,3 +17,4 @@
   spend without approval.
 - NPCs: Rocketbox (MIT) / MakeHuman (CC0 output) recommended, Mixamo animations baked into own clips. (docs/research/NPC_AND_MESHY.md)
 - Heavy processing in CI (`pages.yml`, `visual.yml` separate so renders never block deploys).
+- MX-24 stall body: ChatGPT programmatic GLB (boxes/cylinders, named groups steel/wood/countertop), no Meshy. Only the structure is replaced; canopy, oilcloth, back panel, goods, collision stay procedural so per-stall variety and gameplay are kept. Procedural crates (random colours) are replaced by the model's four fixed crates.

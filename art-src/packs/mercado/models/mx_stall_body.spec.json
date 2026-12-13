@@ -1,0 +1,72 @@
+{
+ "id": "MX-24",
+ "title": "Mexican market stall body",
+ "kind": "prop",
+ "notes": "Game coordinates (src/core/kit/stalls.part.js, style 'market'). Metres, +Y up, origin at the stall origin on the ground; +Z faces customers. The canvas canopy, oilcloth, back panel, goods, collision and NPC positions stay in code.",
+ "keep_origin": true,
+ "dimensions": {
+  "size": [
+   3.5,
+   2.55,
+   2.85
+  ],
+  "tolerance": 0.03,
+  "bounds_x": [
+   -1.75,
+   1.75
+  ],
+  "bounds_z": [
+   -1.3,
+   1.55
+  ],
+  "materials": [
+   "steel",
+   "wood",
+   "countertop"
+  ],
+  "posts": {
+   "back_height": 2.55,
+   "front_height": 2.2
+  },
+  "rails": {
+   "front_y": 2.18,
+   "back_y": 2.53
+  },
+  "counter": {
+   "x": [
+    -1.5,
+    1.5
+   ],
+   "z": [
+    0.3,
+    1.1
+   ],
+   "top": [
+    0.82,
+    0.85
+   ]
+  },
+  "crates": "four at x +-1.35, z -0.95"
+ },
+ "collision": {
+  "note": "Unchanged, stays in code: counter x +-1.53, z 0.27-1.14; crates z -1.2..-0.7 at x +-1.35; vendor z -0.42."
+ },
+ "triangles": {
+  "source_max": 20000,
+  "lod0_target": 6000,
+  "lod0_max": 9000,
+  "lod1_target": 2500,
+  "lod1_max": 4000,
+  "lod2_target": 800,
+  "lod2_max": 1200,
+  "simplify_error": {
+   "lod0": 0.01,
+   "_lod1": 0.04,
+   "_lod2": 0.08
+  },
+  "use": {
+   "desktop": "LOD0 within 14 m, LOD1 to 32 m, LOD2 beyond",
+   "mobile and Quest 3": "LOD1 within 32 m, LOD2 beyond"
+  }
+ }
+}

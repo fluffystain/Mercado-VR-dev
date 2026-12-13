@@ -1,0 +1,22 @@
+{
+ "kind": "model",
+ "id": "MX-24",
+ "title": "Mexican market stall body",
+ "source": "art-src/packs/mercado/models/mx_stall_body_source_v1.glb",
+ "spec": "art-src/packs/mercado/models/mx_stall_body.spec.json",
+ "licence": {
+  "type": "Generated for this project",
+  "author": "ChatGPT (programmatic geometry)",
+  "tool": "ChatGPT code-built GLB (trimesh), not Meshy",
+  "generated": "2026-12-13",
+  "credit": ""
+ },
+ "notes": "Programmatic geometry written by ChatGPT from the MX-24 brief (docs/briefs/BATCH-03-models.md): boxes and cylinders in three named material groups (steel, wood, countertop). No generative-AI mesh, no Meshy, no third-party licence.",
+ "provenance": {
+  "brief": "docs/briefs/BATCH-03-models.md (MX-24)",
+  "generator": "ChatGPT, programmatic 3D modelling (Python trimesh), no Meshy",
+  "file": "mx_stall_body_source_v1.glb",
+  "delivered_by": "fluffystain",
+  "delivered": "2026-12-13"
+ }
+}

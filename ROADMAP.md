@@ -3,7 +3,7 @@
 Phase rule: finish the Mexican marketplace pilot before upgrading other environments.
 
 1. **Mexican pilot next visible win** (fountain MX-08 closed: Meshy-only default). Candidate: stall body MX-24 / produce MX-11.
-2. Mexican pilot visible wins, in order: stall body MX-24 and produce display MX-11 (briefs in
+2. Mexican pilot visible wins, in order: (MX-24 stall body done) produce display MX-11 (briefs in
    docs/briefs/BATCH-03-models.md; user generates in Meshy/ChatGPT), church portal MX-07a, approve Poly Haven
    Mexican batch (preview/batches.html), tune sunny lighting/skin tones/wet cobbles on real devices.
 3. Incremental asset cache: hash(inputs)+recipe version -> skip unchanged in `build_all.py`, `process_model.py`,
@@ -17,3 +17,5 @@ Phase rule: finish the Mexican marketplace pilot before upgrading other environm
 8. Other four environments: Poly Haven location batches, bespoke models, per-location lighting.
 9. Meshy API client, dry-run only until user approves Pro plan.
 10. Real-device validation pass (user-performed).
+
+11. Stall bodies: GPU-instance or merge the 22 clones (draw calls); SH-11 oak planks on the wood group; extend to other packs' market stalls only after the pilot is approved.

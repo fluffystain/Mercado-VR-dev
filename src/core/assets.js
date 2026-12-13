@@ -434,12 +434,14 @@ export class AssetManager {
     if (!got.length) { this.info(slot, `${o.id}: no model file yet, procedural kept`); return; }
     let mat = null;
     if (o.material && o.material.type === 'triplanar') mat = await this._triplanar(o.material);
+    const named = o.materials ? this._namedMaterials(o.materials) : null;   // by the GLB's material-group names (MX-24: steel, wood, countertop)
     const { toCreasedNormals } = await import(addonURL('utils/BufferGeometryUtils.js')).catch(() => ({}));
     for (const s of got) s.traverse(m => {
       if (!m.isMesh) return;
       if (!m.geometry.attributes.normal && toCreasedNormals) m.geometry = toCreasedNormals(m.geometry, Math.PI / 6);
       else if (!m.geometry.attributes.normal) m.geometry.computeVertexNormals();
-      if (mat) m.material = mat;
+      const nm = named && named[m.material && m.material.name];
+      if (nm) m.material = nm; else if (mat) m.material = mat;
       m.castShadow = m.receiveShadow = true;
     });
     if (o.trim) for (const s of got) this._trim(s, o.trim);
@@ -457,6 +459,18 @@ export class AssetManager {
     root.name = 'slot:' + slot;
     this.models.set(slot, this._prepModel(root, o));
     this.info(slot, `${o.id}: ${got.length} LOD level(s)${mat ? ', triplanar ' + o.material.ashlar + '/' + (o.material.plain || o.material.ashlar) : ''}`);
+  }
+
+  /** Engine materials for the named material groups of a model: { name: { color, roughness, metalness, polygonOffset } }.
+   *  polygonOffset pushes a surface back so a procedural layer on top of it (the stall's oilcloth) always wins. */
+  _namedMaterials(spec) {
+    const out = {};
+    for (const [name, d] of Object.entries(spec)) {
+      const m = new THREE.MeshStandardMaterial({ color: new THREE.Color(d.color || 0xffffff), roughness: d.roughness ?? .8, metalness: d.metalness ?? 0 });
+      if (d.polygonOffset) { m.polygonOffset = true; m.polygonOffsetFactor = d.polygonOffset; m.polygonOffsetUnits = d.polygonOffset; }
+      m.name = name; out[name] = m;
+    }
+    return out;
   }
 
   /** Keep only part of a model (e.g. a fountain's carved column and bowls without its basin): triangles whose
