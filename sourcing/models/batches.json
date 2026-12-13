@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T18:09:20Z",
+ "generated": "2026-12-13T18:12:36Z",
  "batches": [
   {
    "title": "Birds",
@@ -13,7 +13,7 @@
       "rock dove pigeon",
       "city pigeon"
      ],
-     "searched_at": "2026-12-13T18:08:42Z",
+     "searched_at": "2026-12-13T18:11:57Z",
      "candidates": [
       {
        "supplier": "sketchfab",
@@ -112,7 +112,7 @@
         ],
         "copyright": "\"Pigeon\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
         "sha256": "872acf11c18735c5841f752db0ff09e237e5b227afd84d14f9b86805dd9889d9",
-        "fetched_at": "2026-12-13T18:09:19Z"
+        "fetched_at": "2026-12-13T18:12:36Z"
        }
       },
       {
@@ -283,7 +283,7 @@
         "extensions": [],
         "copyright": null,
         "sha256": "ff78202f081544e9cdef495c6abb71f2f9942e5cf2f017c50ae665633a6feff1",
-        "fetched_at": "2026-12-13T18:09:19Z"
+        "fetched_at": "2026-12-13T18:12:36Z"
        }
       },
       {
@@ -374,7 +374,7 @@
       "sparrow rigged animated",
       "small bird animated"
      ],
-     "searched_at": "2026-12-13T18:08:46Z",
+     "searched_at": "2026-12-13T18:12:00Z",
      "candidates": [
       {
        "supplier": "vinish.dev",
@@ -430,7 +430,7 @@
         ],
         "copyright": "\"House Sparrow\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
         "sha256": "83108a53abb1b592921b5cb1f4caac05fb20009bc3404d4fea99c8c1d2f60610",
-        "fetched_at": "2026-12-13T18:09:20Z"
+        "fetched_at": "2026-12-13T18:12:36Z"
        }
       },
       {
@@ -487,7 +487,7 @@
         ],
         "copyright": "\"Crow\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
         "sha256": "3c703732b064b2ae98d703963f1fbb2218750c737f7cc59819ba7c7039ae145f",
-        "fetched_at": "2026-12-13T18:09:20Z"
+        "fetched_at": "2026-12-13T18:12:36Z"
        }
       },
       {
@@ -573,56 +573,6 @@
         "mobile",
         "animal",
         "animated",
-        "rigged"
-       ],
-       "query": "small bird animated",
-       "score": 2.0
-      },
-      {
-       "supplier": "sketchfab",
-       "key": "28af38de4d2c401d809148c7f63a73f9",
-       "name": "Bat",
-       "url": "https://sketchfab.com/3d-models/none-28af38de4d2c401d809148c7f63a73f9",
-       "creator": "matisosanimation",
-       "creator_url": "https://sketchfab.com/matisosanimation",
-       "licence": "CC BY 4.0",
-       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-       "policy": "allowed (credit)",
-       "attribution": "\"Bat\" by matisosanimation on Sketchfab (CC BY 4.0)",
-       "download": "Sketchfab Download API (free account token)",
-       "formats": [
-        "glb",
-        "gltf",
-        "source",
-        "usdz"
-       ],
-       "triangles": 5232,
-       "vertices": 2622,
-       "animations": 1,
-       "textures": 2,
-       "size_bytes": 1228272,
-       "thumb": "https://media.sketchfab.com/models/28af38de4d2c401d809148c7f63a73f9/thumbnails/40db1f2bce68431b9ca7aacac47e3df9/c9093657d2394c398f7209689ae22dcc.jpeg",
-       "likes": 202,
-       "staffpick": false,
-       "tags": [
-        "flying",
-        "cute",
-        "bird",
-        "batman",
-        "small",
-        "bat",
-        "meme",
-        "wings",
-        "mammal",
-        "kawaii",
-        "bats",
-        "cheap",
-        "deadman",
-        "rigged-character",
-        "rigged-and-animation",
-        "maya",
-        "low-poly",
-        "simple",
         "rigged"
        ],
        "query": "small bird animated",
@@ -771,54 +721,8 @@
       "street dog animated",
       "labrador animated"
      ],
-     "searched_at": "2026-12-13T18:08:51Z",
+     "searched_at": "2026-12-13T18:12:05Z",
      "candidates": [
-      {
-       "supplier": "sketchfab",
-       "key": "63347bd2324b40d1b62d1e762c362399",
-       "name": "Christmas Pit",
-       "url": "https://sketchfab.com/3d-models/none-63347bd2324b40d1b62d1e762c362399",
-       "creator": "ghosttacticsb03",
-       "creator_url": "https://sketchfab.com/ghosttacticsb03",
-       "licence": "CC BY 4.0",
-       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-       "policy": "allowed (credit)",
-       "attribution": "\"Christmas Pit\" by ghosttacticsb03 on Sketchfab (CC BY 4.0)",
-       "download": "Sketchfab Download API (free account token)",
-       "formats": [
-        "glb",
-        "gltf",
-        "source",
-        "usdz"
-       ],
-       "triangles": 50000,
-       "vertices": 24998,
-       "animations": 6,
-       "textures": 3,
-       "size_bytes": 13680568,
-       "thumb": "https://media.sketchfab.com/models/63347bd2324b40d1b62d1e762c362399/thumbnails/041c4b8bf5854a649605578ebaa19c87/b851fe9b5adc4facbd198b07470e0428.jpeg",
-       "likes": 3,
-       "staffpick": false,
-       "tags": [
-        "dog",
-        "pet",
-        "quadruped",
-        "pitbull",
-        "christmas",
-        "holiday",
-        "reindeer",
-        "sweater",
-        "pbr",
-        "animated",
-        "rigged",
-        "santa-hat"
-       ],
-       "query": "dog rigged animated walk",
-       "score": 2.506,
-       "inspected": {
-        "note": "not downloaded: add the free SKETCHFAB_TOKEN secret"
-       }
-      },
       {
        "supplier": "sketchfab",
        "key": "ed151fd59a894b3290d9eee3f716f0bf",
@@ -923,7 +827,7 @@
       "squirrel rigged animated",
       "grey squirrel animated"
      ],
-     "searched_at": "2026-12-13T18:08:54Z",
+     "searched_at": "2026-12-13T18:12:09Z",
      "candidates": [],
      "refused": 0
     }
@@ -940,7 +844,7 @@
       "bicycle",
       "city bicycle realistic"
      ],
-     "searched_at": "2026-12-13T18:08:58Z",
+     "searched_at": "2026-12-13T18:12:13Z",
      "candidates": [
       {
        "supplier": "sketchfab",
@@ -1213,15 +1117,15 @@
       },
       {
        "supplier": "sketchfab",
-       "key": "d9c4d3b44b2e4e4aa24e360c9830c0a1",
-       "name": "Retro  bike",
-       "url": "https://sketchfab.com/3d-models/none-d9c4d3b44b2e4e4aa24e360c9830c0a1",
-       "creator": "annzep",
-       "creator_url": "https://sketchfab.com/annzep",
+       "key": "5ebd3720da554fa2a60e0fa280c5ae7a",
+       "name": "Dirt bicycle 3D Model",
+       "url": "https://sketchfab.com/3d-models/none-5ebd3720da554fa2a60e0fa280c5ae7a",
+       "creator": "Javier Martín Hidalgo",
+       "creator_url": "https://sketchfab.com/Jj.Mmhh",
        "licence": "CC BY 4.0",
        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
        "policy": "allowed (credit)",
-       "attribution": "\"Retro  bike\" by annzep on Sketchfab (CC BY 4.0)",
+       "attribution": "\"Dirt bicycle 3D Model\" by Javier Martín Hidalgo on Sketchfab (CC BY 4.0)",
        "download": "Sketchfab Download API (free account token)",
        "formats": [
         "glb",
@@ -1229,24 +1133,24 @@
         "source",
         "usdz"
        ],
-       "triangles": 579720,
-       "vertices": 289271,
+       "triangles": 204272,
+       "vertices": 104980,
        "animations": 0,
-       "textures": 0,
-       "size_bytes": 25277660,
-       "thumb": "https://media.sketchfab.com/models/d9c4d3b44b2e4e4aa24e360c9830c0a1/thumbnails/81b0f56442d948c4bdc97c207be6300e/15ed7b98bfe14c6bb97cf406af0de3fc.jpeg",
-       "likes": 1144,
-       "staffpick": true,
+       "textures": 9,
+       "size_bytes": 24297760,
+       "thumb": "https://media.sketchfab.com/models/5ebd3720da554fa2a60e0fa280c5ae7a/thumbnails/64cc645e71404271896c7a031d18ef26/78f4fb92d53c4b39b3e4519adab5db1d.jpeg",
+       "likes": 121,
+       "staffpick": false,
        "tags": [
         "bicycle",
-        "vintage",
-        "retro",
-        "flowers",
-        "xyz-school",
-        "xyzhomework"
+        "vehicles",
+        "dirt",
+        "substanceblender",
+        "substancepainter",
+        "3d"
        ],
        "query": "bicycle",
-       "score": 1.6
+       "score": 1.542
       }
      ],
      "refused": 0
@@ -1259,7 +1163,7 @@
       "hatchback car realistic low poly",
       "city car game ready"
      ],
-     "searched_at": "2026-12-13T18:09:01Z",
+     "searched_at": "2026-12-13T18:12:17Z",
      "candidates": [
       {
        "supplier": "sketchfab",
@@ -1270,7 +1174,7 @@
        "creator_url": "https://sketchfab.com/BHP3D",
        "licence": "CC BY 4.0",
        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-       "policy": "allowed (credit)",
+       "policy": "allowed (credit) | trademark: real brand (remove badges or prefer a generic model)",
        "attribution": "\"2013 Suzuki WagonR\" by BHP3D on Sketchfab (CC BY 4.0)",
        "download": "Sketchfab Download API (free account token)",
        "formats": [
@@ -1324,7 +1228,7 @@
        "creator_url": "https://sketchfab.com/BHP3D",
        "licence": "CC BY 4.0",
        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-       "policy": "allowed (credit)",
+       "policy": "allowed (credit) | trademark: real brand (remove badges or prefer a generic model)",
        "attribution": "\"2016 Volkswagen Polo\" by BHP3D on Sketchfab (CC BY 4.0)",
        "download": "Sketchfab Download API (free account token)",
        "formats": [
@@ -1378,7 +1282,7 @@
        "creator_url": "https://sketchfab.com/BHP3D",
        "licence": "CC BY 4.0",
        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-       "policy": "allowed (credit)",
+       "policy": "allowed (credit) | trademark: real brand (remove badges or prefer a generic model)",
        "attribution": "\"2020 Maruti Suzuki Alto 800\" by BHP3D on Sketchfab (CC BY 4.0)",
        "download": "Sketchfab Download API (free account token)",
        "formats": [
@@ -1432,7 +1336,7 @@
        "creator_url": "https://sketchfab.com/BHP3D",
        "licence": "CC BY 4.0",
        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-       "policy": "allowed (credit)",
+       "policy": "allowed (credit) | trademark: real brand (remove badges or prefer a generic model)",
        "attribution": "\"2016 Maruti Suzuki Alto K10\" by BHP3D on Sketchfab (CC BY 4.0)",
        "download": "Sketchfab Download API (free account token)",
        "formats": [
@@ -1687,7 +1591,7 @@
       "park bench",
       "wooden park bench"
      ],
-     "searched_at": "2026-12-13T18:09:05Z",
+     "searched_at": "2026-12-13T18:12:21Z",
      "candidates": [
       {
        "supplier": "sketchfab",
@@ -2008,7 +1912,7 @@
       "street lamp post",
       "victorian lamp post"
      ],
-     "searched_at": "2026-12-13T18:09:08Z",
+     "searched_at": "2026-12-13T18:12:25Z",
      "candidates": [
       {
        "supplier": "sketchfab",
@@ -2045,60 +1949,6 @@
        ],
        "query": "street lamp post",
        "score": 1.988,
-       "inspected": {
-        "note": "not downloaded: add the free SKETCHFAB_TOKEN secret"
-       }
-      },
-      {
-       "supplier": "sketchfab",
-       "key": "0436d29dd2c44b74a27d4aee5f031796",
-       "name": "Street Lamp Winter",
-       "url": "https://sketchfab.com/3d-models/none-0436d29dd2c44b74a27d4aee5f031796",
-       "creator": "Adam.White",
-       "creator_url": "https://sketchfab.com/Adam.White",
-       "licence": "CC BY 4.0",
-       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-       "policy": "allowed (credit)",
-       "attribution": "\"Street Lamp Winter\" by Adam.White on Sketchfab (CC BY 4.0)",
-       "download": "Sketchfab Download API (free account token)",
-       "formats": [
-        "glb",
-        "gltf",
-        "source",
-        "usdz"
-       ],
-       "triangles": 13300,
-       "vertices": 6802,
-       "animations": 0,
-       "textures": 5,
-       "size_bytes": 45625488,
-       "thumb": "https://media.sketchfab.com/models/0436d29dd2c44b74a27d4aee5f031796/thumbnails/392b705a6d1d47dd8e515dab2a551678/0131835bb0e94843b1827d824148e0cb.jpeg",
-       "likes": 60,
-       "staffpick": false,
-       "tags": [
-        "lamp",
-        "victorian",
-        "lights",
-        "winter",
-        "london",
-        "ice",
-        "scotland",
-        "snow",
-        "edwardian",
-        "christmas",
-        "used",
-        "england",
-        "edinburgh",
-        "outdoor",
-        "old",
-        "holidays",
-        "streetlight",
-        "icicles",
-        "emmisive",
-        "united-kingdom"
-       ],
-       "query": "victorian lamp post",
-       "score": 1.92,
        "inspected": {
         "note": "not downloaded: add the free SKETCHFAB_TOKEN secret"
        }
@@ -2176,7 +2026,10 @@
         "free"
        ],
        "query": "street lamp post",
-       "score": 1.908
+       "score": 1.908,
+       "inspected": {
+        "note": "not downloaded: add the free SKETCHFAB_TOKEN secret"
+       }
       },
       {
        "supplier": "sketchfab",
@@ -2343,6 +2196,57 @@
        ],
        "query": "victorian lamp post",
        "score": 1.858
+      },
+      {
+       "supplier": "sketchfab",
+       "key": "48a5128399554f42b3dd5ffef5121d50",
+       "name": "Streetlamp - 2048px²",
+       "url": "https://sketchfab.com/3d-models/none-48a5128399554f42b3dd5ffef5121d50",
+       "creator": "Mark Peters",
+       "creator_url": "https://sketchfab.com/mark-peters",
+       "licence": "CC BY 4.0",
+       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+       "policy": "allowed (credit)",
+       "attribution": "\"Streetlamp - 2048px²\" by Mark Peters on Sketchfab (CC BY 4.0)",
+       "download": "Sketchfab Download API (free account token)",
+       "formats": [
+        "glb",
+        "gltf",
+        "source",
+        "usdz"
+       ],
+       "triangles": 13432,
+       "vertices": 6756,
+       "animations": 0,
+       "textures": 3,
+       "size_bytes": 11168744,
+       "thumb": "https://media.sketchfab.com/models/48a5128399554f42b3dd5ffef5121d50/thumbnails/35094868911049e99315da1db5e17b45/8b6c59c347044a95b6224b6b8e688dfc.jpeg",
+       "likes": 29,
+       "staffpick": false,
+       "tags": [
+        "lamp",
+        "world",
+        "victorian",
+        "wooden",
+        "style",
+        "exterior",
+        "vintage",
+        "materials",
+        "urban",
+        "post",
+        "architectural",
+        "historical",
+        "heritage",
+        "equipment",
+        "rustic",
+        "night",
+        "furniture",
+        "arms",
+        "functional",
+        "outdoor"
+       ],
+       "query": "victorian lamp post",
+       "score": 1.858
       }
      ],
      "refused": 0
@@ -2356,62 +2260,8 @@
       "phone box",
       "litter bin street"
      ],
-     "searched_at": "2026-12-13T18:09:13Z",
+     "searched_at": "2026-12-13T18:12:30Z",
      "candidates": [
-      {
-       "supplier": "sketchfab",
-       "key": "d7252504503247888784eed1af7f61b0",
-       "name": "Android Phone - Xiaomi Redmi 9",
-       "url": "https://sketchfab.com/3d-models/none-d7252504503247888784eed1af7f61b0",
-       "creator": "Miguel Adão",
-       "creator_url": "https://sketchfab.com/theauditor",
-       "licence": "CC BY 4.0",
-       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-       "policy": "allowed (credit)",
-       "attribution": "\"Android Phone - Xiaomi Redmi 9\" by Miguel Adão on Sketchfab (CC BY 4.0)",
-       "download": "Sketchfab Download API (free account token)",
-       "formats": [
-        "glb",
-        "gltf",
-        "source",
-        "usdz"
-       ],
-       "triangles": 4896,
-       "vertices": 2476,
-       "animations": 1,
-       "textures": 12,
-       "size_bytes": 5877124,
-       "thumb": "https://media.sketchfab.com/models/d7252504503247888784eed1af7f61b0/thumbnails/e2fe355aed8147ccb28afb26faa4927c/238d28fbadba4ed09745542b18ca16f2.jpeg",
-       "likes": 74,
-       "staffpick": false,
-       "tags": [
-        "autodesk",
-        "pin",
-        "charger",
-        "usb",
-        "9",
-        "entrance",
-        "paper",
-        "tech",
-        "smartphone",
-        "plug",
-        "fbx",
-        "android",
-        "phone",
-        "box",
-        "manual",
-        "cape",
-        "redmi",
-        "downloadable",
-        "xiaomi",
-        "substance"
-       ],
-       "query": "phone box",
-       "score": 2.548,
-       "inspected": {
-        "note": "not downloaded: add the free SKETCHFAB_TOKEN secret"
-       }
-      },
       {
        "supplier": "sketchfab",
        "key": "1497fe8531fe41249fea4d045d0b5b61",
@@ -2539,7 +2389,10 @@
         "street"
        ],
        "query": "litter bin street",
-       "score": 2.208
+       "score": 2.208,
+       "inspected": {
+        "note": "not downloaded: add the free SKETCHFAB_TOKEN secret"
+       }
       },
       {
        "supplier": "sketchfab",
@@ -2692,6 +2545,41 @@
        ],
        "query": "litter bin street",
        "score": 2.202
+      },
+      {
+       "supplier": "sketchfab",
+       "key": "ef8e005698264e48a7ba28e5738e6d7f",
+       "name": "Japanese public phone",
+       "url": "https://sketchfab.com/3d-models/none-ef8e005698264e48a7ba28e5738e6d7f",
+       "creator": "javileria",
+       "creator_url": "https://sketchfab.com/javileria",
+       "licence": "CC BY 4.0",
+       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+       "policy": "allowed (credit)",
+       "attribution": "\"Japanese public phone\" by javileria on Sketchfab (CC BY 4.0)",
+       "download": "Sketchfab Download API (free account token)",
+       "formats": [
+        "glb",
+        "gltf",
+        "source",
+        "usdz"
+       ],
+       "triangles": 15638,
+       "vertices": 7872,
+       "animations": 0,
+       "textures": 6,
+       "size_bytes": 32749284,
+       "thumb": "https://media.sketchfab.com/models/ef8e005698264e48a7ba28e5738e6d7f/thumbnails/7f23bf415614421999197d68628fc763/a7601ddd18cd468d853116ba74550cdf.jpeg",
+       "likes": 120,
+       "staffpick": false,
+       "tags": [
+        "public",
+        "phone",
+        "box",
+        "japanese"
+       ],
+       "query": "phone box",
+       "score": 2.04
       }
      ],
      "refused": 0
@@ -2710,7 +2598,7 @@
       "realistic woman rigged game ready",
       "casual people rigged animated"
      ],
-     "searched_at": "2026-12-13T18:09:19Z",
+     "searched_at": "2026-12-13T18:12:35Z",
      "candidates": [
       {
        "supplier": "sketchfab",
@@ -2759,60 +2647,6 @@
       },
       {
        "supplier": "sketchfab",
-       "key": "450c4d7006f1413caa82260edad9a057",
-       "name": "Your College Girlfriend Rigged CC5 Character",
-       "url": "https://sketchfab.com/3d-models/none-450c4d7006f1413caa82260edad9a057",
-       "creator": "XRProfXR",
-       "creator_url": "https://sketchfab.com/pinckneyb",
-       "licence": "CC BY 4.0",
-       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-       "policy": "allowed (credit)",
-       "attribution": "\"Your College Girlfriend Rigged CC5 Character\" by XRProfXR on Sketchfab (CC BY 4.0)",
-       "download": "Sketchfab Download API (free account token)",
-       "formats": [
-        "glb",
-        "gltf",
-        "source",
-        "usdz"
-       ],
-       "triangles": 86149,
-       "vertices": 56341,
-       "animations": 1,
-       "textures": 35,
-       "size_bytes": 205100088,
-       "thumb": "https://media.sketchfab.com/models/450c4d7006f1413caa82260edad9a057/thumbnails/0b0cc9604a7341dea5a52e3fbaa2847f/4d53d1bfa7aa4274a351fbea567599aa.jpeg",
-       "likes": 31,
-       "staffpick": false,
-       "tags": [
-        "npc",
-        "game-ready",
-        "female-character",
-        "unreal-engine",
-        "idle-animation",
-        "rigged-character",
-        "animated-character",
-        "cc5",
-        "visual-novel",
-        "realtime-character",
-        "unity",
-        "blender",
-        "pbr",
-        "realistic-character",
-        "virtual-world",
-        "digital-human",
-        "college-student",
-        "casual-girl",
-        "character-creator-5",
-        "modern-character"
-       ],
-       "query": "realistic woman rigged game ready",
-       "score": 2.562,
-       "inspected": {
-        "note": "not downloaded: add the free SKETCHFAB_TOKEN secret"
-       }
-      },
-      {
-       "supplier": "sketchfab",
        "key": "959e9362c0174bc4a7f065f207524906",
        "name": "Mixed Adult Male",
        "url": "https://sketchfab.com/3d-models/none-959e9362c0174bc4a7f065f207524906",
@@ -2853,57 +2687,6 @@
        "inspected": {
         "note": "not downloaded: add the free SKETCHFAB_TOKEN secret"
        }
-      },
-      {
-       "supplier": "sketchfab",
-       "key": "cc72797c9b0e4978980c23abe10b9b0e",
-       "name": "Spider-man-far-from-home-black-suit",
-       "url": "https://sketchfab.com/3d-models/none-cc72797c9b0e4978980c23abe10b9b0e",
-       "creator": "nabhoneel2000",
-       "creator_url": "https://sketchfab.com/nabhoneel2000",
-       "licence": "CC BY 4.0",
-       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-       "policy": "allowed (credit)",
-       "attribution": "\"Spider-man-far-from-home-black-suit\" by nabhoneel2000 on Sketchfab (CC BY 4.0)",
-       "download": "Sketchfab Download API (free account token)",
-       "formats": [
-        "glb",
-        "gltf",
-        "source",
-        "usdz"
-       ],
-       "triangles": 28781,
-       "vertices": 15574,
-       "animations": 0,
-       "textures": 2,
-       "size_bytes": 22672980,
-       "thumb": "https://media.sketchfab.com/models/cc72797c9b0e4978980c23abe10b9b0e/thumbnails/1335dfcbef0849ee8efa353ac7cc195f/0e27de4dfaee4adcbcbfe1aaffeed7b6.jpeg",
-       "likes": 11,
-       "staffpick": false,
-       "tags": [
-        "short",
-        "film",
-        "suit",
-        "stealth",
-        "high",
-        "spider",
-        "marvel",
-        "comic",
-        "fan",
-        "cycle",
-        "from",
-        "superhero",
-        "ready",
-        "spiderman",
-        "far",
-        "realistic",
-        "tactical",
-        "cinematic",
-        "matte",
-        "idle"
-       ],
-       "query": "realistic man rigged game ready",
-       "score": 2.222
       },
       {
        "supplier": "sketchfab",
@@ -2954,7 +2737,10 @@
         "render"
        ],
        "query": "realistic woman rigged game ready",
-       "score": 1.948
+       "score": 1.948,
+       "inspected": {
+        "note": "not downloaded: add the free SKETCHFAB_TOKEN secret"
+       }
       },
       {
        "supplier": "sketchfab",
@@ -3095,6 +2881,107 @@
        ],
        "query": "realistic man rigged game ready",
        "score": 1.822
+      },
+      {
+       "supplier": "sketchfab",
+       "key": "8dd94f9b8f26475b94cc8fdd83447358",
+       "name": "Rigged Female Character in Blue Ruffle Dress",
+       "url": "https://sketchfab.com/3d-models/none-8dd94f9b8f26475b94cc8fdd83447358",
+       "creator": "florah",
+       "creator_url": "https://sketchfab.com/florah",
+       "licence": "CC BY 4.0",
+       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+       "policy": "allowed (credit)",
+       "attribution": "\"Rigged Female Character in Blue Ruffle Dress\" by florah on Sketchfab (CC BY 4.0)",
+       "download": "Sketchfab Download API (free account token)",
+       "formats": [
+        "glb",
+        "gltf",
+        "source",
+        "usdz"
+       ],
+       "triangles": 525954,
+       "vertices": 262488,
+       "animations": 0,
+       "textures": 4,
+       "size_bytes": 42427976,
+       "thumb": "https://media.sketchfab.com/models/8dd94f9b8f26475b94cc8fdd83447358/thumbnails/6ab27a93723f40e289a48077e6cb16ff/e004deea252947c49c0039f645fed59c.jpeg",
+       "likes": 13,
+       "staffpick": false,
+       "tags": [
+        "body",
+        "humanoid",
+        "avatar",
+        "full",
+        "white",
+        "high",
+        "standing",
+        "fashion",
+        "photorealistic",
+        "ready",
+        "dress",
+        "gown",
+        "realistic",
+        "woman",
+        "heels",
+        "elegant",
+        "couture",
+        "sheer",
+        "character",
+        "game"
+       ],
+       "query": "realistic woman rigged game ready",
+       "score": 1.726
+      },
+      {
+       "supplier": "sketchfab",
+       "key": "e7ee8173732144a5b370f5c38c1cdad7",
+       "name": "Nikki Obession",
+       "url": "https://sketchfab.com/3d-models/none-e7ee8173732144a5b370f5c38c1cdad7",
+       "creator": "matthi",
+       "creator_url": "https://sketchfab.com/horjmattias8",
+       "licence": "CC BY 4.0",
+       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+       "policy": "allowed (credit)",
+       "attribution": "\"Nikki Obession\" by matthi on Sketchfab (CC BY 4.0)",
+       "download": "Sketchfab Download API (free account token)",
+       "formats": [
+        "glb",
+        "gltf",
+        "source",
+        "usdz"
+       ],
+       "triangles": 431018,
+       "vertices": 215435,
+       "animations": 0,
+       "textures": 4,
+       "size_bytes": 47638332,
+       "thumb": "https://media.sketchfab.com/models/e7ee8173732144a5b370f5c38c1cdad7/thumbnails/e8d49e2ca75f4862b4210627370d865e/2e916b2d7c4543da953a37e11642f29d.jpeg",
+       "likes": 6,
+       "staffpick": false,
+       "tags": [
+        "body",
+        "fanart",
+        "humanoid",
+        "full",
+        "inspired",
+        "ready",
+        "realistic",
+        "movie",
+        "woman",
+        "cinematic",
+        "outfit",
+        "character",
+        "game",
+        "3d",
+        "blender",
+        "model",
+        "female",
+        "animation",
+        "rigged"
+       ],
+       "query": "realistic woman rigged game ready",
+       "score": 1.712
       }
      ],
      "refused": 0
